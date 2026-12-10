@@ -2,6 +2,8 @@ using System.Globalization;
 using System.Security.Claims;
 using KhittoktunPortal.Data;
 using KhittoktunPortal.Models;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,105 +11,116 @@ namespace KhittoktunPortal.Api;
 
 public static class PortalApi
 {
+    private const long MemberCodeGenerationLockKey = 824739101;
+
     public static void MapPortalApi(this WebApplication app)
     {
         var api = app.MapGroup("/api");
 
-        api.MapGet("/config", (IConfiguration configuration) =>
-            Results.Ok(new { portalEnabled = configuration.GetValue<bool>("Portal:Enabled") }));
-        api.MapGet("/auth/me", GetCurrentUserAsync);
-        api.MapPost("/auth/login", LoginAsync);
-        api.MapPost("/auth/logout", LogoutAsync).RequireAuthorization();
-        api.MapPost("/auth/change-password", ChangePasswordAsync).RequireAuthorization();
-
-        api.MapGet("/shareholder/dashboard", GetShareholderDashboardAsync)
-            .RequireAuthorization("PortalUser");
-
-        api.MapGet("/admin/dashboard", GetAdminDashboardAsync)
-            .RequireAuthorization("AdminOnly");
-        api.MapPut("/admin/financial-summary", UpdateFinancialSummaryAsync)
-            .RequireAuthorization("AdminOnly");
-        api.MapGet("/admin/users", GetUsersAsync)
-            .RequireAuthorization("AdminOnly");
-        api.MapPost("/admin/users", CreateUserAsync)
-            .RequireAuthorization("AdminOnly");
-        api.MapPost("/admin/import-financials", ImportFinancialsAsync)
-            .RequireAuthorization("AdminOnly");
+        api.MapGet("/auth/me", (ClaimsPrincipal principal, ApplicationDbContext database) =>
+            GetCurrentUserAsync(principal, database));
+        api.MapPost("/auth/login", (LoginRequest request, HttpContext httpContext, ApplicationDbContext database, IPasswordHasher<LoginUser> passwordHasher) =>
+            LoginAsync(request, httpContext, database, passwordHasher));
+        api.MapPost("/auth/logout", async (HttpContext httpContext) =>
+        {
+            await httpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            httpContext.Response.StatusCode = StatusCodes.Status204NoContent;
+        }).RequireAuthorization();
+        api.MapPost("/auth/change-password", (ChangePasswordRequest request, ClaimsPrincipal principal, ApplicationDbContext database, IPasswordHasher<LoginUser> passwordHasher) =>
+            ChangePasswordAsync(request, principal, database, passwordHasher)).RequireAuthorization();
+        api.MapGet("/admin/records", (string? financialYear, string? memberCode, ApplicationDbContext database) =>
+            GetRecordsAsync(financialYear, memberCode, database)).RequireAuthorization("AdminOnly");
+        api.MapGet("/admin/member-code/next", (ApplicationDbContext database) =>
+            GetNextMemberCodeAsync(database)).RequireAuthorization("AdminOnly");
+        api.MapPost("/admin/records", (FinancialRecordRequest request, ClaimsPrincipal principal, ApplicationDbContext database) =>
+            CreateRecordAsync(request, principal, database)).RequireAuthorization("AdminOnly");
+        api.MapPut("/admin/records/{id:long}", (long id, FinancialRecordRequest request, ClaimsPrincipal principal, ApplicationDbContext database) =>
+            UpdateRecordAsync(id, request, principal, database)).RequireAuthorization("AdminOnly");
+        api.MapDelete("/admin/records/{id:long}", (long id, ApplicationDbContext database) =>
+            DeleteRecordAsync(id, database)).RequireAuthorization("AdminOnly");
+        api.MapPost("/admin/import-financials", (HttpRequest request, ClaimsPrincipal principal, ApplicationDbContext database) =>
+            ImportFinancialsAsync(request, principal, database)).RequireAuthorization("AdminOnly");
     }
 
     private static async Task<IResult> GetCurrentUserAsync(
         ClaimsPrincipal principal,
-        UserManager<ApplicationUser> userManager)
+        ApplicationDbContext database)
     {
-        if (principal.Identity?.IsAuthenticated != true)
-        {
-            return Results.Ok(new { authenticated = false });
-        }
-
-        var user = await userManager.GetUserAsync(principal);
+        var user = await FindCurrentUserAsync(principal, database);
         if (user is null)
         {
             return Results.Ok(new { authenticated = false });
         }
 
-        var roles = await userManager.GetRolesAsync(user);
         return Results.Ok(new
         {
             authenticated = true,
-            email = user.Email,
+            username = user.Username,
             displayName = user.DisplayName,
-            roles,
-            isAdmin = roles.Contains("Admin"),
-            isShareholder = roles.Contains("Shareholder")
+            role = user.Role,
+            isAdmin = user.Role is "Admin" or "SuperAdmin"
         });
     }
 
     private static async Task<IResult> LoginAsync(
         LoginRequest request,
-        SignInManager<ApplicationUser> signInManager,
-        UserManager<ApplicationUser> userManager)
+        HttpContext httpContext,
+        ApplicationDbContext database,
+        IPasswordHasher<LoginUser> passwordHasher)
     {
-        if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password))
+        if (string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
         {
-            return Results.BadRequest(new { message = "Email and password are required." });
+            return Results.BadRequest(new { message = "Username and password are required." });
         }
 
-        var email = request.Email.Trim();
-        var result = await signInManager.PasswordSignInAsync(
-            email,
-            request.Password,
-            request.RememberMe,
-            lockoutOnFailure: true);
-
-        if (result.IsLockedOut)
-        {
-            return Results.Json(new { message = "Account is temporarily locked." }, statusCode: StatusCodes.Status423Locked);
-        }
-
-        if (!result.Succeeded)
+        var username = request.Username.Trim();
+        var user = await database.LoginUsers.SingleOrDefaultAsync(x => x.Username == username && x.IsActive);
+        if (user is null)
         {
             return Results.Unauthorized();
         }
 
-        var user = await userManager.FindByEmailAsync(email);
-        var roles = user is null ? [] : await userManager.GetRolesAsync(user);
-        var redirect = roles.Contains("Admin")
-            ? "/admin.html"
-            : roles.Contains("Shareholder") ? "/portal.html" : "/";
+        var verification = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
+        if (verification is PasswordVerificationResult.Failed)
+        {
+            return Results.Unauthorized();
+        }
 
-        return Results.Ok(new { redirect });
-    }
+        if (verification is PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            user.PasswordHash = passwordHasher.HashPassword(user, request.Password);
+            user.UpdatedAtUtc = DateTime.UtcNow;
+            await database.SaveChangesAsync();
+        }
 
-    private static async Task<IResult> LogoutAsync(SignInManager<ApplicationUser> signInManager)
-    {
-        await signInManager.SignOutAsync();
-        return Results.NoContent();
+        var claims = new[]
+        {
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString(CultureInfo.InvariantCulture)),
+            new Claim(ClaimTypes.Name, user.Username),
+            new Claim(ClaimTypes.Role, user.Role),
+            new Claim("display_name", user.DisplayName)
+        };
+        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        var principal = new ClaimsPrincipal(identity);
+        var properties = new AuthenticationProperties
+        {
+            IsPersistent = request.RememberMe,
+            ExpiresUtc = DateTimeOffset.UtcNow.AddHours(8)
+        };
+
+        await httpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal,
+            properties);
+
+        return Results.Ok(new { redirect = $"/AdminPortal?from=login&v={DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}" });
     }
 
     private static async Task<IResult> ChangePasswordAsync(
         ChangePasswordRequest request,
         ClaimsPrincipal principal,
-        UserManager<ApplicationUser> userManager)
+        ApplicationDbContext database,
+        IPasswordHasher<LoginUser> passwordHasher)
     {
         if (string.IsNullOrWhiteSpace(request.CurrentPassword) ||
             string.IsNullOrWhiteSpace(request.NewPassword) ||
@@ -116,129 +129,245 @@ public static class PortalApi
             return Results.BadRequest(new { message = "Password fields are required and must match." });
         }
 
-        var user = await userManager.GetUserAsync(principal);
+        var user = await FindCurrentUserAsync(principal, database);
         if (user is null)
         {
             return Results.Unauthorized();
         }
 
-        var result = await userManager.ChangePasswordAsync(user, request.CurrentPassword, request.NewPassword);
-        if (!result.Succeeded)
+        var currentPassword = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.CurrentPassword);
+        if (currentPassword is PasswordVerificationResult.Failed)
         {
-            return Results.BadRequest(new { message = string.Join(" ", result.Errors.Select(x => x.Description)) });
+            return Results.BadRequest(new { message = "The current password is incorrect." });
         }
 
+        user.PasswordHash = passwordHasher.HashPassword(user, request.NewPassword);
+        user.UpdatedAtUtc = DateTime.UtcNow;
+        await database.SaveChangesAsync();
         return Results.Ok(new { message = "Password changed." });
     }
 
-    private static async Task<IResult> GetShareholderDashboardAsync(
-        ClaimsPrincipal principal,
-        ApplicationDbContext database,
-        UserManager<ApplicationUser> userManager)
+    private static async Task<IResult> GetRecordsAsync(
+        string? financialYear,
+        string? memberCode,
+        ApplicationDbContext database)
     {
-        var user = await userManager.GetUserAsync(principal);
-        var summary = await database.FinancialSummaries.AsNoTracking().SingleAsync();
-        var history = await database.RevenueHistory.AsNoTracking().OrderBy(x => x.SortOrder).ToListAsync();
-        var records = user is null
-            ? []
-            : await database.ShareholderFinancialRecords.AsNoTracking()
-                .Where(x => x.ShareholderId == user.Id)
-                .OrderByDescending(x => x.FinancialYear)
-                .ToListAsync();
+        var query = database.FinancialRecords.AsNoTracking();
 
-        return Results.Ok(new { summary, history, records });
-    }
+        if (!string.IsNullOrWhiteSpace(financialYear))
+        {
+            var selectedYear = NormalizeFinancialPeriod(financialYear);
+            query = query.Where(x => x.FinancialYear == selectedYear);
+        }
 
-    private static async Task<IResult> GetAdminDashboardAsync(ApplicationDbContext database)
-    {
-        var summary = await database.FinancialSummaries.AsNoTracking().SingleAsync();
-        var auditLogs = await database.AuditLogs.AsNoTracking()
-            .OrderByDescending(x => x.CreatedAtUtc)
-            .Take(20)
+        if (!string.IsNullOrWhiteSpace(memberCode))
+        {
+            var selectedMemberCode = memberCode.Trim();
+            query = query.Where(x => x.MemberCode == selectedMemberCode);
+        }
+
+        var records = await query
+            .OrderByDescending(x => x.FinancialYear)
+            .ThenBy(x => x.MemberCode)
             .ToListAsync();
 
-        return Results.Ok(new { summary, auditLogs });
+        return Results.Ok(records);
     }
 
-    private static async Task<IResult> UpdateFinancialSummaryAsync(
-        FinancialSummaryRequest request,
+    private static async Task<IResult> GetNextMemberCodeAsync(ApplicationDbContext database)
+    {
+        return Results.Ok(new { memberCode = await NextMemberCodeAsync(database) });
+    }
+
+    private static async Task<IResult> CreateRecordAsync(
+        FinancialRecordRequest request,
         ClaimsPrincipal principal,
-        ApplicationDbContext database,
-        UserManager<ApplicationUser> userManager)
+        ApplicationDbContext database)
     {
-        if (request.TotalMoney < 0 || request.CurrentFyRevenue < 0 || request.LastFyRevenue < 0 || request.DueAmount < 0)
+        var validation = ValidateRecord(request, requireMemberCode: false);
+        if (validation is not null)
         {
-            return Results.BadRequest(new { message = "Financial values cannot be negative." });
+            return Results.BadRequest(new { message = validation });
         }
 
-        var summary = await database.FinancialSummaries.SingleAsync();
-        summary.TotalMoney = request.TotalMoney;
-        summary.CurrentFyRevenue = request.CurrentFyRevenue;
-        summary.LastFyRevenue = request.LastFyRevenue;
-        summary.DueAmount = request.DueAmount;
-        summary.IsDuePaid = request.IsDuePaid;
-        summary.UpdatedAtUtc = DateTime.UtcNow;
-        summary.UpdatedByUserId = userManager.GetUserId(principal);
-
-        database.AuditLogs.Add(new AuditLog
+        var currentUserId = CurrentUserId(principal);
+        if (currentUserId is null)
         {
-            Action = "Financial summary updated",
-            UserId = summary.UpdatedByUserId,
-            Details = $"Total={request.TotalMoney:C2}; CurrentFY={request.CurrentFyRevenue:C2}; DuePaid={request.IsDuePaid}",
-            CreatedAtUtc = DateTime.UtcNow
-        });
+            return Results.Unauthorized();
+        }
 
+        await using var transaction = await database.Database.BeginTransactionAsync();
+        await database.Database.ExecuteSqlRawAsync($"SELECT pg_advisory_xact_lock({MemberCodeGenerationLockKey});");
+
+        var memberCode = await NextMemberCodeAsync(database);
+        var record = new FinancialRecord();
+        ApplyRecordValues(record, request, memberCode);
+        record.ImportedAtUtc = DateTime.UtcNow;
+        record.ImportedByUserId = currentUserId.Value;
+        database.FinancialRecords.Add(record);
         await database.SaveChangesAsync();
-        return Results.Ok(summary);
+        await transaction.CommitAsync();
+
+        return Results.Ok(record);
     }
 
-    private static async Task<IResult> GetUsersAsync(UserManager<ApplicationUser> userManager)
+    private static async Task<IResult> UpdateRecordAsync(
+        long id,
+        FinancialRecordRequest request,
+        ClaimsPrincipal principal,
+        ApplicationDbContext database)
     {
-        var users = new List<UserResponse>();
-        foreach (var user in await userManager.Users.OrderBy(x => x.Email).ToListAsync())
+        var validation = ValidateRecord(request);
+        if (validation is not null)
         {
-            var roles = await userManager.GetRolesAsync(user);
-            users.Add(new UserResponse(user.Id, user.DisplayName, user.Email ?? string.Empty, roles));
+            return Results.BadRequest(new { message = validation });
         }
 
-        return Results.Ok(users);
+        var currentUserId = CurrentUserId(principal);
+        if (currentUserId is null)
+        {
+            return Results.Unauthorized();
+        }
+
+        var record = await database.FinancialRecords.SingleOrDefaultAsync(x => x.Id == id);
+        if (record is null)
+        {
+            return Results.NotFound(new { message = "The record was not found." });
+        }
+
+        if (!string.Equals(request.MemberCode?.Trim(), record.MemberCode, StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(request.Name?.Trim(), record.Name, StringComparison.OrdinalIgnoreCase))
+        {
+            return Results.BadRequest(new { message = "Member code and name cannot be changed when editing a record." });
+        }
+
+        var memberCode = record.MemberCode;
+        var financialYear = NormalizeFinancialPeriod(request.FinancialYear);
+        if (await database.FinancialRecords.AnyAsync(x =>
+                x.Id != id &&
+                x.MemberCode == memberCode &&
+                x.FinancialYear == financialYear))
+        {
+            return Results.Conflict(new { message = "A record already exists for this member and financial period." });
+        }
+
+        record.Branch = request.Branch.Trim();
+        record.FinancialYear = financialYear;
+        record.TotalAmount = request.TotalAmount;
+        record.UpdatedRevenueAmount = request.UpdatedRevenueAmount;
+        record.TotalRevenue = request.TotalRevenue;
+        record.ImportedAtUtc = DateTime.UtcNow;
+        record.ImportedByUserId = currentUserId.Value;
+        await database.SaveChangesAsync();
+
+        return Results.Ok(record);
     }
 
-    private static async Task<IResult> CreateUserAsync(
-        CreateUserRequest request,
-        UserManager<ApplicationUser> userManager)
+    private static async Task<IResult> DeleteRecordAsync(long id, ApplicationDbContext database)
     {
-        if (string.IsNullOrWhiteSpace(request.DisplayName) ||
-            string.IsNullOrWhiteSpace(request.Email) ||
-            string.IsNullOrWhiteSpace(request.TemporaryPassword))
+        var record = await database.FinancialRecords.SingleOrDefaultAsync(x => x.Id == id);
+        if (record is null)
         {
-            return Results.BadRequest(new { message = "Display name, email, and temporary password are required." });
+            return Results.NotFound(new { message = "The record was not found." });
         }
 
-        var email = request.Email.Trim();
-        var user = new ApplicationUser
-        {
-            UserName = email,
-            Email = email,
-            EmailConfirmed = true,
-            DisplayName = request.DisplayName.Trim()
-        };
+        database.FinancialRecords.Remove(record);
+        await database.SaveChangesAsync();
+        return Results.NoContent();
+    }
 
-        var result = await userManager.CreateAsync(user, request.TemporaryPassword);
-        if (!result.Succeeded)
+    private static string? ValidateRecord(FinancialRecordRequest request, bool requireMemberCode = true)
+    {
+        if (requireMemberCode && string.IsNullOrWhiteSpace(request.MemberCode))
         {
-            return Results.BadRequest(new { message = string.Join(" ", result.Errors.Select(x => x.Description)) });
+            return "Member code is required.";
         }
 
-        await userManager.AddToRoleAsync(user, "Shareholder");
-        return Results.Ok(new UserResponse(user.Id, user.DisplayName, user.Email ?? email, ["Shareholder"]));
+        if (string.IsNullOrWhiteSpace(request.Name))
+        {
+            return "Name is required.";
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Branch))
+        {
+            return "Branch is required.";
+        }
+
+        if (string.IsNullOrWhiteSpace(request.FinancialYear))
+        {
+            return "Financial period is required.";
+        }
+
+        if (!IsFinancialPeriod(request.FinancialYear))
+        {
+            return "Financial period must use YYYY-MM format, such as 2026-04 or 2026-10.";
+        }
+
+        return null;
+    }
+
+    private static string NormalizeFinancialPeriod(string value)
+    {
+        var normalized = value.Trim();
+        if (normalized.Length == 7 && normalized[4] == '-' &&
+            int.TryParse(normalized.AsSpan(0, 4), out var year) &&
+            int.TryParse(normalized.AsSpan(5, 2), out var month) &&
+            month is >= 1 and <= 12)
+        {
+            return $"{year:0000}-{month:00}";
+        }
+
+        return normalized;
+    }
+
+    private static bool IsFinancialPeriod(string value)
+    {
+        var normalized = NormalizeFinancialPeriod(value);
+        return normalized.Length == 7 && normalized[4] == '-' &&
+               int.TryParse(normalized.AsSpan(0, 4), out _) &&
+               int.TryParse(normalized.AsSpan(5, 2), out var month) &&
+               month is >= 1 and <= 12;
+    }
+
+    private static void ApplyRecordValues(FinancialRecord record, FinancialRecordRequest request, string memberCode)
+    {
+        record.MemberCode = memberCode;
+        record.Name = request.Name.Trim();
+        record.Branch = request.Branch.Trim();
+        record.FinancialYear = NormalizeFinancialPeriod(request.FinancialYear);
+        record.TotalAmount = request.TotalAmount;
+        record.UpdatedRevenueAmount = request.UpdatedRevenueAmount;
+        record.TotalRevenue = request.TotalRevenue;
+    }
+
+    private static async Task<string> NextMemberCodeAsync(ApplicationDbContext database)
+    {
+        var memberCodes = await database.FinancialRecords
+            .AsNoTracking()
+            .Where(x => x.MemberCode.StartsWith("KT-"))
+            .Select(x => x.MemberCode)
+            .Distinct()
+            .ToListAsync();
+
+        var highestNumber = 0;
+        foreach (var memberCode in memberCodes)
+        {
+            if (!memberCode.StartsWith("KT-", StringComparison.OrdinalIgnoreCase) ||
+                !int.TryParse(memberCode.AsSpan(3), NumberStyles.None, CultureInfo.InvariantCulture, out var number))
+            {
+                continue;
+            }
+
+            highestNumber = Math.Max(highestNumber, number);
+        }
+
+        return $"KT-{highestNumber + 1:0000}";
     }
 
     private static async Task<IResult> ImportFinancialsAsync(
         HttpRequest request,
         ClaimsPrincipal principal,
-        ApplicationDbContext database,
-        UserManager<ApplicationUser> userManager)
+        ApplicationDbContext database)
     {
         var form = await request.ReadFormAsync();
         var file = form.Files.GetFile("file");
@@ -253,6 +382,12 @@ public static class PortalApi
             return Results.BadRequest(new { message = "The CSV file has no data rows." });
         }
 
+        var currentUserId = CurrentUserId(principal);
+        if (currentUserId is null)
+        {
+            return Results.Unauthorized();
+        }
+
         await using var transaction = await database.Database.BeginTransactionAsync();
         var imported = 0;
 
@@ -260,64 +395,34 @@ public static class PortalApi
         {
             foreach (var row in rows)
             {
-                var email = Required(row, "Email");
-                var financialYear = Required(row, "FinancialYear");
-                var user = await userManager.FindByEmailAsync(email);
+                var memberCode = Required(row, "MemberCode", "Code", "Id");
+                var name = Required(row, "Name", "DisplayName");
+                var branch = Required(row, "Branch", "Location");
+                var financialYear = NormalizeFinancialPeriod(Required(row, "FinancialYear", "FY"));
 
-                if (user is null)
-                {
-                    var temporaryPassword = Required(row, "TemporaryPassword");
-                    user = new ApplicationUser
-                    {
-                        UserName = email,
-                        Email = email,
-                        EmailConfirmed = true,
-                        DisplayName = row.GetValueOrDefault("DisplayName")?.Trim() ?? email
-                    };
-
-                    var createResult = await userManager.CreateAsync(user, temporaryPassword);
-                    if (!createResult.Succeeded)
-                    {
-                        throw new InvalidOperationException(string.Join(" ", createResult.Errors.Select(x => x.Description)));
-                    }
-
-                    await userManager.AddToRoleAsync(user, "Shareholder");
-                }
-
-                if (!string.IsNullOrWhiteSpace(row.GetValueOrDefault("DisplayName")))
-                {
-                    user.DisplayName = row["DisplayName"].Trim();
-                }
-
-                var record = await database.ShareholderFinancialRecords
-                    .SingleOrDefaultAsync(x => x.ShareholderId == user.Id && x.FinancialYear == financialYear);
+                var record = await database.FinancialRecords.SingleOrDefaultAsync(x =>
+                    x.MemberCode == memberCode &&
+                    x.FinancialYear == financialYear);
 
                 if (record is null)
                 {
-                    record = new ShareholderFinancialRecord
+                    record = new FinancialRecord
                     {
-                        ShareholderId = user.Id,
+                        MemberCode = memberCode,
                         FinancialYear = financialYear
                     };
-                    database.ShareholderFinancialRecords.Add(record);
+                    database.FinancialRecords.Add(record);
                 }
 
-                record.TotalMoney = DecimalValue(row, "TotalMoney");
-                record.Revenue = DecimalValue(row, "Revenue");
-                record.DueAmount = DecimalValue(row, "DueAmount");
-                record.IsDuePaid = BoolValue(row, "IsDuePaid");
+                record.Name = name;
+                record.Branch = branch;
+                record.TotalAmount = DecimalValue(row, "TotalAmount", "TotalMoney");
+                record.UpdatedRevenueAmount = DecimalValue(row, "UpdatedRevenueAmount", "UpdatedRevenue", "Revenue");
+                record.TotalRevenue = DecimalValue(row, "TotalRevenue", "Revenue", "OctoberRevenue");
                 record.ImportedAtUtc = DateTime.UtcNow;
-                record.ImportedByUserId = userManager.GetUserId(principal);
+                record.ImportedByUserId = currentUserId.Value;
                 imported++;
             }
-
-            database.AuditLogs.Add(new AuditLog
-            {
-                Action = "Financial CSV imported",
-                UserId = userManager.GetUserId(principal),
-                Details = $"File={file.FileName}; Rows={imported}",
-                CreatedAtUtc = DateTime.UtcNow
-            });
 
             await database.SaveChangesAsync();
             await transaction.CommitAsync();
@@ -330,9 +435,26 @@ public static class PortalApi
         }
     }
 
-    private static string Required(IReadOnlyDictionary<string, string> row, string key)
+    private static async Task<LoginUser?> FindCurrentUserAsync(
+        ClaimsPrincipal principal,
+        ApplicationDbContext database)
     {
-        if (!row.TryGetValue(key, out var value) || string.IsNullOrWhiteSpace(value))
+        var id = CurrentUserId(principal);
+        return id is null
+            ? null
+            : await database.LoginUsers.SingleOrDefaultAsync(x => x.Id == id && x.IsActive);
+    }
+
+    private static int? CurrentUserId(ClaimsPrincipal principal)
+    {
+        var value = principal.FindFirstValue(ClaimTypes.NameIdentifier);
+        return int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id) ? id : null;
+    }
+
+    private static string Required(IReadOnlyDictionary<string, string> row, string key, params string[] aliases)
+    {
+        var value = Value(row, new[] { key }.Concat(aliases).ToArray());
+        if (string.IsNullOrWhiteSpace(value))
         {
             throw new InvalidOperationException($"CSV column '{key}' is required.");
         }
@@ -340,26 +462,37 @@ public static class PortalApi
         return value.Trim();
     }
 
-    private static decimal DecimalValue(IReadOnlyDictionary<string, string> row, string key)
+    private static string Value(IReadOnlyDictionary<string, string> row, params string[] keys)
     {
-        var value = row.GetValueOrDefault(key);
+        foreach (var key in keys)
+        {
+            if (row.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value))
+            {
+                return value.Trim();
+            }
+        }
+
+        return string.Empty;
+    }
+
+    private static decimal DecimalValue(IReadOnlyDictionary<string, string> row, params string[] keys)
+    {
+        var value = Value(row, keys);
         return string.IsNullOrWhiteSpace(value)
             ? 0
             : decimal.Parse(value, NumberStyles.Number, CultureInfo.InvariantCulture);
     }
 
-    private static bool BoolValue(IReadOnlyDictionary<string, string> row, string key)
-    {
-        var value = row.GetValueOrDefault(key);
-        return !string.IsNullOrWhiteSpace(value) &&
-            (value.Equals("true", StringComparison.OrdinalIgnoreCase) || value.Equals("yes", StringComparison.OrdinalIgnoreCase) || value == "1");
-    }
-
-    private sealed record LoginRequest(string Email, string Password, bool RememberMe = false);
+    private sealed record LoginRequest(string Username, string Password, bool RememberMe = false);
     private sealed record ChangePasswordRequest(string CurrentPassword, string NewPassword, string ConfirmPassword);
-    private sealed record FinancialSummaryRequest(decimal TotalMoney, decimal CurrentFyRevenue, decimal LastFyRevenue, decimal DueAmount, bool IsDuePaid);
-    private sealed record CreateUserRequest(string DisplayName, string Email, string TemporaryPassword);
-    private sealed record UserResponse(string Id, string DisplayName, string Email, IList<string> Roles);
+    private sealed record FinancialRecordRequest(
+        string? MemberCode,
+        string Name,
+        string Branch,
+        string FinancialYear,
+        decimal TotalAmount,
+        decimal UpdatedRevenueAmount,
+        decimal TotalRevenue);
 
     private static class CsvReader
     {

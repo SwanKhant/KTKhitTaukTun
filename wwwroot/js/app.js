@@ -1,34 +1,105 @@
 const translations = {
   en: {
-    company: "Company", history: "History", projects: "Projects", products: "Products", livestock: "Livestock", portalLogin: "Portal login", home: "Home", portal: "Portal",
-    heroEyebrow: "Global engineering", heroTitle: "Building what is next.", heroLead: "Technology, infrastructure and sustainable growth for a connected future.", exploreProjects: "Explore projects", ourStory: "Our story", storyTitle: "A practical history of progress.", storyLead: "We connect disciplined delivery with long-term thinking.",
+    company: "Company", companyFullName: "Livestock and Marine Products Co., Ltd.", contact: "Contact", roadmap: "Roadmap", futureProjects: "Future projects", futureProjectsLead: "What we are planning next.", fpFeedmillTitle: "Myit Kyi Nar Feedmill Project", fpBreederTitle: "Myit Kyi Nar Breeder Farm", fpHatcheryTitle: "Myit Kyi Nar Hatchery", fpLocation: "Location", fpCapacity: "Machine capacity", fpProduction: "Production", fpProducts: "Products", fpQuantity: "Quantity", fpBreed: "Breed", fpPlaceShwePyiThar: "Shwe Pyi Thar", fpPlaceMawPhaung: "Maw Phaung village", fpFeedmillCapacity: "5 ton/hr pellet, 10 ton/hr mesh form", fpFeedmillProduction: "15 ton/hr", fpFeedmillProducts: "Broiler feed, layer feed, cattle feed", fpHatcheryProduction: "265,000 day-old chicks (DOC) per month", fpHatcheryProducts: "Broiler chicks, layer chicks, native chicks", fpBreederQuantity: "8,000 × 3 farms", fpBreederBreed: "Layer parent stock, broiler parent stock", planned: "Planned", inDesign: "In design", concept: "Concept", futureMill: "Feed mill expansion", futureMillDescription: "More storage and milling capacity for growing demand.", futureFarm: "Smart farm monitoring", futureFarmDescription: "Sensors and records that help farms track feed use and flock health.", futureNetwork: "Regional distribution", futureNetworkDescription: "Closer delivery points so more farmers can reach KTT feed.", feedMillEyebrow: "KTT feed range", feedMillProducts: "Feed mill products", feedMillLead: "Feed for cattle, poultry and fish from our own mill.", askAboutProduct: "Ask about this product", catCattle: "Cattle", catHiChick: "Hi-Chick", catBroiler: "Broiler", catLayer: "Layer", catFish: "Fish", p103: "Concentrate feed for beef cattle. Crude protein min. 18%.", p211: "Starter crumble for Hi-Chick chicks.", p212: "Grower mini-pellet for Hi-Chick birds.", p311: "Pre-starter crumble for young broilers.", p312: "Starter mini-pellet for broilers.", p313: "Grower pellet feed for broilers.", p501: "Mash for layer chicks, day 1 to week 5.", p502: "Mash for growing layers, weeks 10 to 16.", p503: "Mash for laying hens.", p503c: "Concentrate to blend with locally sourced grain.", p504: "Mash for late layers, over 50 weeks.", p514: "Finisher feed for rohu and carp. Crude protein min. 19%.", tableEggs: "Table eggs", tableEggsDescription: "Fresh eggs from our layer houses.", broilerChicken: "Broiler chicken", broilerChickenDescription: "Broilers raised on KTT broiler feed.", dayOldChicks: "Day-old chicks", dayOldChicksDescription: "Healthy chicks for broiler and layer farms.", allRightsReserved: "All rights reserved.", history: "History", projects: "Projects", products: "Products", livestock: "Livestock", portalLogin: "Portal login", home: "Home", portal: "Portal",
+    slideShweboTitle: "Shwe Bo Feed Mill", slideShweboLead: "Our feed mill in the Shwebo industrial zone.", slideBellinTitle: "Bellin Feed Mill", slideBellinLead: "Our feed mill at the Bellin factory.", slideBreederTitle: "Breeder Farm", slideBreederLead: "Our parent-stock poultry farm in Ohm Daw village.", slideHatcheryTitle: "Hatchery", slideHatcheryLead: "Breeding and chick hatching at our Sagaing site.", slideChicksTitle: "Day-Old Chicks", slideChicksLead: "Quality day-old chicks for farmers across Myanmar.", heroEyebrow: "Feed mill and livestock", heroTitle: "Always Serving the Best Quality", heroLead: "KTT feed and livestock products for farmers in Myanmar.", exploreProjects: "Explore projects", ourStory: "Our story", storyTitle: "History", storyLead: "Khit Tauk Tun Company was founded in Shwe Bo by a young engineer. The purpose of the company is to give the best quality feed to Myanmar livestock farmers.", history1991Title: "KTT is founded", history1991Body: "KTT was founded together with the Shwe Bo feed mill factory, starting with small equipment and machinery.", history2012Title: "Breeder Farm and Hatchery", history2012Body: "The Breeder Farm and Hatchery were founded. KTT now serves farmers with not only the best quality feed, but also the best quality layer chicks and broiler chicks.", history2014Title: "Bellin Feed Mill", history2014Body: "The Bellin Feed Mill Factory was founded to serve a growing customer base. It produces 20 tons of feed per hour, alongside the Shwe Bo feed mill at 12 tons per hour.", history2026Title: "Among Myanmar’s largest", history2026Body: "KTT is now one of the largest feed mill companies in Myanmar, competing with the international giant brands. We are based in Shwe Bo, Bellin and Myit Kyi Nar for feed mills, and in Myit Kyi Nar and Sagaing for chicks.",
     companyFounded: "Company founded", companyFoundedBody: "A focused team began delivering reliable engineering services.", innovationHub: "Innovation hub", innovationHubBody: "New technology and automation capabilities expanded our reach.", globalExpansion: "Global expansion", globalExpansionBody: "Partnerships helped us support projects across markets.", buildingNext: "Building what is next", buildingNextBody: "Our next chapter combines infrastructure, energy and digital tools.",
-    activeDeployments: "Active deployments", currentProjects: "Current projects", currentProjectsLead: "Selected programs currently moving from plan to delivery.", inProgress: "In progress", phaseTwo: "Phase two", betaRollout: "Beta rollout", finalTesting: "Final testing", cityTechDescription: "Smart infrastructure for modern urban services.", ecoPowerDescription: "Renewable energy systems for resilient communities.", globalConnectDescription: "A secure platform for connected operations.", urbanLogisticsDescription: "Smarter movement of products and materials.",
+    activeDeployments: "Active deployments", currentProjects: "Current projects", currentProjectsLead: "Selected programs currently moving from plan to delivery.", cpShweboTitle: "Shwe Bo Feed Mill", cpBellinTitle: "Bellin Feed Mill", cpOhmdawBreederTitle: "Ohm Daw Breeder Farm", cpOhmdawHatcheryTitle: "Ohm Daw Hatchery", cpBroilerTitle: "Commercial Broiler Farm", cpLayerTitle: "Commercial Layer Farm", cpBuilt: "Built", cpCapacity: "Capacity", cpDetails: "Details", cpBirds: "Birds raised", cpDelivery: "Delivery", cpPlaceShwebo: "Shwe Bo Industrial Zone", cpPlaceBellin: "Bellin, Kyaukse", cpShweboCapacity: "10–12 ton/hr", cpShweboProduction: "12 ton/hr", cpShweboProducts: "Broiler feed, layer feed, cattle feed, fish feed", cpBellinCapacity: "20 ton/hr", cpBellinProduction: "20 ton/hr", cpBellinProducts: "Broiler feed, layer feed, cattle feed, fish feed", cpOhmdawCapacity: "1,000,000 chicks (broiler and layer) per month", cpOhmdawDetails: "High-quality hatching eggs, produced with GSI systems from the USA", cpBroilerBirds: "250,000", cpBroilerDelivery: "6,000 live chickens delivered across Mandalay daily", cpBroilerNote: "One of the largest broiler farms in Upper Myanmar.", cpLayerBirds: "120,000", cpLayerDelivery: "2,400,000 eggs per month, delivered across Mandalay daily", cpLayerNote: "One of the largest layer farms in Upper Myanmar.", inProgress: "In progress", phaseTwo: "Phase two", betaRollout: "Beta rollout", finalTesting: "Final testing", cityTechDescription: "Smart infrastructure for modern urban services.", ecoPowerDescription: "Renewable energy systems for resilient communities.", globalConnectDescription: "A secure platform for connected operations.", urbanLogisticsDescription: "Smarter movement of products and materials.",
     enterpriseCatalog: "Enterprise catalog", productsTitle: "Products and solutions", productsLead: "Practical tools designed for measurable outcomes.", smartGridDescription: "Monitoring and control for distributed energy systems.", ecoFabDescription: "Lower-impact materials for efficient construction.", alphaLinkDescription: "A digital workspace for connected teams.", techSecureDescription: "Security and visibility for critical operations.",
-    agritech: "Agritech", livestockProducts: "Livestock products", livestockLead: "Nutrition, automation and monitoring for healthier farms.", poultryFeed: "Poultry feed and premix", poultryFeedDescription: "Balanced nutrition for broiler and layer growth.", automatedFeeding: "Automated feeding", automatedFeedingDescription: "Reliable systems that reduce waste and labour.", farmHealth: "Farm health monitoring", farmHealthDescription: "Early signals for better farm decisions.", startConversation: "Start a conversation", agritechLead: "Tell us what you are building and we will help scope it.", contactUs: "Contact us", secureCompanyPortal: "Secure company portal", requestQuote: "Request a quote", yourName: "Your name", emailAddress: "Email address", message: "Message", sendInquiry: "Send inquiry", quoteSent: "Thank you. We will contact you soon.",
+    agritech: "Agritech", livestockProducts: "Livestock products", livestockLead: "Eggs, chicken and day-old chicks raised on KTT feed.", lsBroilerTitle: "Broiler Breed", lsLayerTitle: "Layer Breed", lsEthnicTitle: "Ethnic Chicken Breed", lsHychickTitle: "Hy-Chick Breed", lsBreedName: "Breed name", lsOrigin: "Origin", lsBenefits: "Benefits", lsEthnicName: "Native Chicken Breed", lsOriginUSA: "USA", lsOriginFrance: "France", lsOriginMyanmar: "Myanmar", lsBenGrowth: "Fast growth rate", lsBenFcr: "Excellent feed conversion ratio (FCR)", lsBenMeatYield: "High meat yield", lsBenBreast: "Large breast size", lsBenUniformity: "Good uniformity", lsBenLivability: "Good livability", lsBenIntensive: "Suitable for intensive farming", lsBenProcessing: "Good processing yield", lsBenEggProduction: "High egg production", lsBenEggQuality: "Good egg quality", lsBenFeedEff: "Good feed efficiency", lsBenAdapt: "Good adaptability", lsBenCalm: "Calm temperament", lsBenBrownEggs: "Large brown eggs", lsBenCycle: "Long production cycle", poultryFeed: "Poultry feed and premix", poultryFeedDescription: "Balanced nutrition for broiler and layer growth.", automatedFeeding: "Automated feeding", automatedFeedingDescription: "Reliable systems that reduce waste and labour.", farmHealth: "Farm health monitoring", farmHealthDescription: "Early signals for better farm decisions.", startConversation: "Start a conversation", agritechLead: "Call us to ask about prices and orders.", contactUs: "Contact us", getInTouch: "Get in touch", contactLead: "Call us to ask about feed, eggs, chicken and day-old chicks.", phone: "Phone", ourLocations: "Our locations", locBellin: "Bellin factory", regionMandalay: "Mandalay Region", locShwebo: "Shwebo industrial zone", regionSagaing: "Sagaing Region", secureCompanyPortal: "Secure company portal", emailAddress: "Email address", 
     securePortal: "Secure portal", signIn: "Sign in", loginDescription: "Use your company account to continue.", password: "Password", rememberMe: "Remember me", needAccess: "Need access? Contact an administrator.", financePortal: "Finance portal", changePassword: "Change password", shareholderPortal: "Shareholder portal", signOut: "Sign out", financialSummary: "Financial summary", readOnlyDescription: "Your financial information is read-only.", liveLedger: "Live ledger", totalAmountMoney: "Total amount", cumulativeFunds: "Cumulative funds", currentFyRevenue: "Current FY revenue", yearToDate: "Year to date", previousFyRevenue: "Previous FY revenue", auditedFinalized: "Audited and finalized", dueAmount: "Due amount", multiYearPerformance: "Multi-year performance", financialHistory: "Financial history", currency: "Currency", financialYear: "Financial year", revenue: "Revenue", status: "Status", importedRecords: "Imported records", myFinancialRecords: "My financial records", paid: "Paid", unpaid: "Unpaid", noData: "No data available.",
     adminPortal: "Admin portal", manageFinancialOverview: "Manage financial overview", changesVisible: "Changes are recorded in the audit trail.", companySummary: "Company summary", editCurrentValues: "Edit current values", totalCompanyFunds: "Total company funds", markDuePaid: "Mark due paid", saveFinancialValues: "Save financial values", newAccount: "New account", createShareholder: "Create shareholder", displayName: "Display name", temporaryPassword: "Temporary password", createShareholderAccount: "Create shareholder account", csvImport: "CSV import", importFinancialData: "Import financial data", csvHelp: "Columns: Email, DisplayName, TemporaryPassword, FinancialYear, TotalMoney, Revenue, DueAmount, IsDuePaid.", downloadTemplate: "Download template", importCsv: "Import CSV", accounts: "Accounts", currentUsers: "Current users", name: "Name", role: "Role", auditTrail: "Audit trail", recentChanges: "Recent changes", time: "Time", action: "Action", details: "Details", accountSecurity: "Account security", changePasswordTitle: "Change password", currentPassword: "Current password", newPassword: "New password", confirmNewPassword: "Confirm new password", updatePassword: "Update password", accessDenied: "Access denied", accessDeniedHeading: "You do not have permission to view this page.", accessDeniedDescription: "Return to the public site or sign in with another account.", returnHome: "Return home"
   },
   "my-MM": {
-    company: "ကုမ္ပဏီ", history: "သမိုင်း", projects: "စီမံကိန်းများ", products: "ထုတ်ကုန်များ", livestock: "မွေးမြူရေး", portalLogin: "Portal ဝင်ရန်", home: "ပင်မစာမျက်နှာ", portal: "Portal",
-    heroEyebrow: "ကမ္ဘာလုံးဆိုင်ရာ အင်ဂျင်နီယာလုပ်ငန်း", heroTitle: "အနာဂတ်ကို တည်ဆောက်နေသည်။", heroLead: "ချိတ်ဆက်ထားသော အနာဂတ်အတွက် နည်းပညာ၊ အခြေခံအဆောက်အအုံနှင့် ရေရှည်တိုးတက်မှု။", exploreProjects: "စီမံကိန်းများကြည့်ရန်", ourStory: "ကျွန်ုပ်တို့၏သမိုင်း", storyTitle: "တိုးတက်မှု၏ လက်တွေ့သမိုင်း", storyLead: "စနစ်တကျအကောင်အထည်ဖော်မှုနှင့် ရေရှည်အမြင်ကို ပေါင်းစပ်ထားပါသည်။",
+    company: "ကုမ္ပဏီ", companyFullName: "မွေးမြူရေးနှင့် ရေထွက်ကုန်ပစ္စည်း ကုမ္ပဏီလီမိတက်", contact: "ဆက်သွယ်ရန်", roadmap: "လမ်းပြမြေပုံ", futureProjects: "အနာဂတ်စီမံကိန်းများ", futureProjectsLead: "ကျွန်ုပ်တို့ နောက်ထပ်စီစဉ်နေသည်များ။", fpFeedmillTitle: "မြစ်ကြီးနား အစာစက် စီမံကိန်း", fpBreederTitle: "မြစ်ကြီးနား မျိုးကြက်ခြံ", fpHatcheryTitle: "မြစ်ကြီးနား သားဖောက်ရုံ", fpLocation: "တည်နေရာ", fpCapacity: "စက်စွမ်းအား", fpProduction: "ထုတ်လုပ်မှု", fpProducts: "ထုတ်ကုန်များ", fpQuantity: "ပမာဏ", fpBreed: "မျိုးစိတ်", fpPlaceShwePyiThar: "ရွှေပြည်သာ", fpPlaceMawPhaung: "မော်ဖောင်းကျေးရွာ", fpFeedmillCapacity: "5 ton/hr Pellet, 10 ton/hr Mesh Form", fpFeedmillProduction: "15 ton/hr", fpFeedmillProducts: "အသားတိုးကြက်စာ၊ ဥစားကြက်စာ၊ နွားစာ", fpHatcheryProduction: "265,000 DOC/month", fpHatcheryProducts: "အသားတိုးကြက်ပေါက်၊ ဥစားကြက်ပေါက်၊ တိုင်းရင်းကြက်ပေါက်", fpBreederQuantity: "8,000 × 3 ခြံ", fpBreederBreed: "ဥစားကြက် မိဘမျိုးကြက်၊ အသားတိုးကြက် မိဘမျိုးကြက်", planned: "စီစဉ်ထားသည်", inDesign: "ဒီဇိုင်းဆွဲနေသည်", concept: "စိတ်ကူးအဆင့်", futureMill: "အစာစက် တိုးချဲ့ခြင်း", futureMillDescription: "တိုးလာသော လိုအပ်ချက်အတွက် သိုလှောင်မှုနှင့် ကြိတ်ခွဲနိုင်စွမ်း တိုးမြှင့်ခြင်း။", futureFarm: "စမတ်ခြံ စောင့်ကြည့်စနစ်", futureFarmDescription: "အစာသုံးစွဲမှုနှင့် ကြက်များ၏ ကျန်းမာရေးကို ခြေရာခံနိုင်သော အာရုံခံကိရိယာနှင့် မှတ်တမ်းများ။", futureNetwork: "ဒေသအလိုက် ဖြန့်ဖြူးရေး", futureNetworkDescription: "လယ်သမားများ KTT အစာကို ပိုမိုလွယ်ကူစွာ ရယူနိုင်ရန် ပို့ဆောင်ရေးနေရာများ ပိုမိုနီးကပ်စေခြင်း။", feedMillEyebrow: "KTT အစာအမျိုးအစားများ", feedMillProducts: "အစာစက်ထုတ်ကုန်များ", feedMillLead: "ကျွန်ုပ်တို့၏ အစာစက်မှ နွား၊ ကြက်နှင့် ငါးအတွက် အစာများ။", askAboutProduct: "ဤထုတ်ကုန်အကြောင်း မေးရန်", catCattle: "နွား", catHiChick: "Hi-Chick", catBroiler: "အသားကြက်", catLayer: "ဥကြက်", catFish: "ငါး", p103: "အသားနွားအတွက် အာဟာရဖြည့်စာ။ ပရိုတင်း အနည်းဆုံး ၁၈%။", p211: "Hi-Chick ကြက်ငယ်များအတွက် ကြက်ငယ်စာ (Crumble)။", p212: "Hi-Chick ကြက်လတ်များအတွက် ကြက်လတ်စာ (Mini-Pellet)။", p311: "အသားတိုးကြက်ငယ်များအတွက် ကြက်ငယ်စာ (Crumble)။", p312: "အသားတိုးကြက်လတ်များအတွက် ကြက်လတ်စာ (Mini-Pellet)။", p313: "အသားတိုးကြက်ကြီးများအတွက် ကြက်ကြီးစာ (Pellet)။", p501: "ဥကြက်မ ကြက်ငယ်များအတွက် (၁ ရက်မှ ၅ ပတ်) အမှုန့်စာ။", p502: "ကြီးထွားလာသော ဥကြက်မများအတွက် (၁၀ ပတ်မှ ၁၆ ပတ်) အမှုန့်စာ။", p503: "ဥဥနေသော ကြက်မများအတွက် အမှုန့်စာ။", p503c: "ဒေသထွက် ကုန်ကြမ်းများနှင့် ရောစပ်ရန် အာဟာရဖြည့်စာ။", p504: "၅၀ ပတ်ကျော် ဥကြက်မအိုများအတွက် အမှုန့်စာ။", p514: "Rohu နှင့် Carp ငါးများအတွက် ငါးကြီးစာ။ ပရိုတင်း အနည်းဆုံး ၁၉%။", tableEggs: "စားပွဲတင် ကြက်ဥ", tableEggsDescription: "ကျွန်ုပ်တို့၏ ဥကြက်ခြံများမှ လတ်ဆတ်သော ကြက်ဥများ။", broilerChicken: "အသားကြက်", broilerChickenDescription: "KTT အသားတိုးကြက်စာဖြင့် မွေးမြူထားသော အသားကြက်များ။", dayOldChicks: "ကြက်ပေါက်စ", dayOldChicksDescription: "အသားကြက်နှင့် ဥကြက်ခြံများအတွက် ကျန်းမာသော ကြက်ပေါက်စများ။", allRightsReserved: "မူပိုင်ခွင့်အားလုံး ရယူပြီး။", history: "သမိုင်း", projects: "စီမံကိန်းများ", products: "ထုတ်ကုန်များ", livestock: "မွေးမြူရေး", portalLogin: "Portal ဝင်ရန်", home: "ပင်မစာမျက်နှာ", portal: "Portal",
+    slideShweboTitle: "ရွှေဘို အစာစက်", slideShweboLead: "ရွှေဘိုစက်မှုဇုန်ရှိ ကျွန်ုပ်တို့၏ အစာစက်။", slideBellinTitle: "ဘယ်လင်း အစာစက်", slideBellinLead: "ဘယ်လင်းစက်ရုံရှိ ကျွန်ုပ်တို့၏ အစာစက်။", slideBreederTitle: "မျိုးကြက်ခြံ", slideBreederLead: "Ohm Daw ကျေးရွာရှိ ကျွန်ုပ်တို့၏ မျိုးကြက်မွေးမြူရေးခြံ။", slideHatcheryTitle: "သားဖောက်ရုံ", slideHatcheryLead: "စစ်ကိုင်းတိုင်းဒေသကြီးရှိ ကျွန်ုပ်တို့၏ မျိုးကြက်မွေးမြူရေးနှင့် သားဖောက်လုပ်ငန်း။", slideChicksTitle: "ကြက်ပေါက်စများ", slideChicksLead: "မြန်မာနိုင်ငံရှိ လယ်သမားများအတွက် အရည်အသွေးမြင့် ကြက်ပေါက်စများ။", heroEyebrow: "အစာစက်နှင့် မွေးမြူရေး", heroTitle: "အမြဲတမ်း အကောင်းဆုံးအရည်အသွေးဖြင့် ဝန်ဆောင်ပေးနေပါသည်။", heroLead: "မြန်မာနိုင်ငံရှိ လယ်သမားများအတွက် KTT အစာနှင့် မွေးမြူရေးထုတ်ကုန်များ။", exploreProjects: "စီမံကိန်းများကြည့်ရန်", ourStory: "ကျွန်ုပ်တို့၏သမိုင်း", storyTitle: "သမိုင်း", storyLead: "Khit Tauk Tun ကုမ္ပဏီကို ရွှေဘိုမြို့တွင် လူငယ်အင်ဂျင်နီယာတစ်ဦးက တည်ထောင်ခဲ့ပါသည်။ ကုမ္ပဏီ၏ ရည်ရွယ်ချက်မှာ မြန်မာနိုင်ငံရှိ မွေးမြူရေးလယ်သမားများအတွက် အရည်အသွေးအကောင်းဆုံး အစာများ ပေးအပ်ရန် ဖြစ်ပါသည်။", history1991Title: "KTT စတင်တည်ထောင်ခြင်း", history1991Body: "ရွှေဘိုအစာစက်ရုံနှင့်အတူ KTT ကို တည်ထောင်ခဲ့ပြီး ကိရိယာနှင့် စက်ယန္တရားအသေးစားများဖြင့် စတင်ခဲ့ပါသည်။", history2012Title: "မျိုးကြက်ခြံနှင့် သားဖောက်ရုံ", history2012Body: "မျိုးကြက်ခြံနှင့် သားဖောက်ရုံကို တည်ထောင်ခဲ့ပါသည်။ ယခုအခါ KTT သည် အရည်အသွေးအကောင်းဆုံး အစာများသာမက အရည်အသွေးအကောင်းဆုံး ဥကြက်ကလေးများနှင့် အသားကြက်ကလေးများကိုပါ လယ်သမားများအတွက် ဝန်ဆောင်ပေးနေပါသည်။", history2014Title: "ဘယ်လင်း အစာစက်", history2014Body: "ဖောက်သည်အရေအတွက် တိုးပွားလာသဖြင့် ၎င်းတို့ကို ဝန်ဆောင်ပေးနိုင်ရန် ဘယ်လင်းအစာစက်ရုံကို တည်ထောင်ခဲ့ပါသည်။ ဘယ်လင်းစက်ရုံသည် တစ်နာရီလျှင် အစာ တန် ၂၀ ထုတ်လုပ်ပြီး ရွှေဘိုအစာစက်ရုံသည် တစ်နာရီလျှင် တန် ၁၂ ထုတ်လုပ်ပါသည်။", history2026Title: "မြန်မာနိုင်ငံ၏ အကြီးဆုံးများထဲမှ တစ်ခု", history2026Body: "KTT သည် ယခုအခါ မြန်မာနိုင်ငံရှိ အကြီးဆုံး အစာစက်ကုမ္ပဏီများထဲမှ တစ်ခုဖြစ်ပြီး နိုင်ငံတကာ ကြီးမားသော အမှတ်တံဆိပ်များနှင့် ယှဉ်ပြိုင်နေပါသည်။ အစာစက်အတွက် ရွှေဘို၊ ဘယ်လင်းနှင့် မြစ်ကြီးနားတို့တွင်ရော၊ ကြက်ကလေးများအတွက် မြစ်ကြီးနားနှင့် စစ်ကိုင်းတို့တွင်ပါ အခြေစိုက်လျက်ရှိပါသည်။",
     companyFounded: "ကုမ္ပဏီစတင်တည်ထောင်ခြင်း", companyFoundedBody: "ယုံကြည်စိတ်ချရသော အင်ဂျင်နီယာဝန်ဆောင်မှုများကို စတင်ပေးခဲ့ပါသည်။", innovationHub: "တီထွင်မှုဗဟိုဌာန", innovationHubBody: "နည်းပညာနှင့် အလိုအလျောက်စနစ်များကို တိုးချဲ့ခဲ့ပါသည်။", globalExpansion: "ကမ္ဘာလုံးဆိုင်ရာတိုးချဲ့မှု", globalExpansionBody: "မိတ်ဖက်များနှင့်အတူ စျေးကွက်များစွာကို ဝန်ဆောင်မှုပေးခဲ့ပါသည်။", buildingNext: "အနာဂတ်ကို တည်ဆောက်နေသည်", buildingNextBody: "အခြေခံအဆောက်အအုံ၊ စွမ်းအင်နှင့် ဒစ်ဂျစ်တယ်ကိရိယာများကို ပေါင်းစပ်နေပါသည်။",
-    activeDeployments: "လက်ရှိအကောင်အထည်ဖော်မှုများ", currentProjects: "လက်ရှိစီမံကိန်းများ", currentProjectsLead: "အစီအစဉ်မှ လက်တွေ့အကောင်အထည်ဖော်မှုသို့ ရွေ့လျားနေသော အစီအစဉ်များ။", inProgress: "လုပ်ဆောင်နေဆဲ", phaseTwo: "အဆင့်နှစ်", betaRollout: "စမ်းသပ်အသုံးပြုနေဆဲ", finalTesting: "နောက်ဆုံးစမ်းသပ်မှု", cityTechDescription: "ခေတ်မီမြို့ပြဝန်ဆောင်မှုများအတွက် စမတ်အခြေခံအဆောက်အအုံ။", ecoPowerDescription: "ခံနိုင်ရည်ရှိသော လူမှုအသိုင်းအဝိုင်းများအတွက် ပြန်လည်အသုံးပြုနိုင်သော စွမ်းအင်။", globalConnectDescription: "ချိတ်ဆက်လုပ်ငန်းများအတွက် လုံခြုံသော ပလက်ဖောင်း။", urbanLogisticsDescription: "ကုန်ပစ္စည်းနှင့် ပစ္စည်းများကို ပိုမိုထိရောက်စွာ ရွှေ့ပြောင်းခြင်း။",
+    activeDeployments: "လက်ရှိအကောင်အထည်ဖော်မှုများ", currentProjects: "လက်ရှိစီမံကိန်းများ", currentProjectsLead: "အစီအစဉ်မှ လက်တွေ့အကောင်အထည်ဖော်မှုသို့ ရွေ့လျားနေသော အစီအစဉ်များ။", cpShweboTitle: "ရွှေဘို အစာစက်", cpBellinTitle: "ဘယ်လင်း အစာစက်", cpOhmdawBreederTitle: "Ohm Daw မျိုးကြက်ခြံ", cpOhmdawHatcheryTitle: "Ohm Daw သားဖောက်ရုံ", cpBroilerTitle: "စီးပွားဖြစ် အသားတိုးကြက်ခြံ", cpLayerTitle: "စီးပွားဖြစ် ဥစားကြက်ခြံ", cpBuilt: "တည်ဆောက်သည့်နှစ်", cpCapacity: "စွမ်းဆောင်ရည်", cpDetails: "အသေးစိတ်", cpBirds: "မွေးမြူထားသော ကြက်", cpDelivery: "ပို့ဆောင်မှု", cpPlaceShwebo: "ရွှေဘို စက်မှုဇုန်", cpPlaceBellin: "ဘယ်လင်း၊ ကျောက်ဆည်", cpShweboCapacity: "10–12 ton/hr", cpShweboProduction: "12 ton/hr", cpShweboProducts: "အသားတိုးကြက်စာ၊ ဥစားကြက်စာ၊ နွားစာ၊ ငါးစာ", cpBellinCapacity: "20 ton/hr", cpBellinProduction: "20 ton/hr", cpBellinProducts: "အသားတိုးကြက်စာ၊ ဥစားကြက်စာ၊ အစာနူ၊ နွားစာ၊ ငါးစာ", cpOhmdawCapacity: "တစ်လလျှင် ကြက်ပေါက် 1,000,000 (အသားတိုးနှင့် ဥစားကြက်)", cpOhmdawDetails: "GSI စနစ်များ (အမေရိကန်) ဖြင့် အရည်အသွေးမြင့် မျိုးကြက်ဥများ ထုတ်လုပ်သည်", cpBroilerBirds: "250,000 ကောင်", cpBroilerDelivery: "နေ့စဉ် မန္တလေးတစ်ဝန်းသို့ အသက်ရှင်ကြက် 6,000 ကောင် ပို့ဆောင်သည်", cpBroilerNote: "အထက်မြန်မာပြည်ရှိ အကြီးဆုံး အသားတိုးကြက်ခြံများထဲမှ တစ်ခု။", cpLayerBirds: "120,000 ကောင်", cpLayerDelivery: "တစ်လလျှင် ကြက်ဥ 2,400,000 ကို နေ့စဉ် မန္တလေးတစ်ဝန်းသို့ ပို့ဆောင်သည်", cpLayerNote: "အထက်မြန်မာပြည်ရှိ အကြီးဆုံး ဥစားကြက်ခြံများထဲမှ တစ်ခု။", inProgress: "လုပ်ဆောင်နေဆဲ", phaseTwo: "အဆင့်နှစ်", betaRollout: "စမ်းသပ်အသုံးပြုနေဆဲ", finalTesting: "နောက်ဆုံးစမ်းသပ်မှု", cityTechDescription: "ခေတ်မီမြို့ပြဝန်ဆောင်မှုများအတွက် စမတ်အခြေခံအဆောက်အအုံ။", ecoPowerDescription: "ခံနိုင်ရည်ရှိသော လူမှုအသိုင်းအဝိုင်းများအတွက် ပြန်လည်အသုံးပြုနိုင်သော စွမ်းအင်။", globalConnectDescription: "ချိတ်ဆက်လုပ်ငန်းများအတွက် လုံခြုံသော ပလက်ဖောင်း။", urbanLogisticsDescription: "ကုန်ပစ္စည်းနှင့် ပစ္စည်းများကို ပိုမိုထိရောက်စွာ ရွှေ့ပြောင်းခြင်း။",
     enterpriseCatalog: "လုပ်ငန်းသုံးစာရင်း", productsTitle: "ထုတ်ကုန်နှင့် ဖြေရှင်းချက်များ", productsLead: "တိုင်းတာနိုင်သော ရလဒ်များအတွက် ဖန်တီးထားသော ကိရိယာများ။", smartGridDescription: "ဖြန့်ဝေထားသော စွမ်းအင်စနစ်များကို စောင့်ကြည့်ထိန်းချုပ်ခြင်း။", ecoFabDescription: "ထိရောက်သော ဆောက်လုပ်ရေးအတွက် သဘာဝပတ်ဝန်းကျင်ထိခိုက်မှုနည်းသော ပစ္စည်းများ။", alphaLinkDescription: "ချိတ်ဆက်အဖွဲ့များအတွက် ဒစ်ဂျစ်တယ်လုပ်ငန်းခွင်။", techSecureDescription: "အရေးကြီးလုပ်ငန်းများအတွက် လုံခြုံရေးနှင့် မြင်သာမှု။",
-    agritech: "စိုက်ပျိုးမွေးမြူရေးနည်းပညာ", livestockProducts: "မွေးမြူရေးထုတ်ကုန်များ", livestockLead: "ကျန်းမာသောမွေးမြူရေးအတွက် အာဟာရ၊ အလိုအလျောက်စနစ်နှင့် စောင့်ကြည့်မှု။", poultryFeed: "ကြက်စာနှင့် premix", poultryFeedDescription: "အသားစားကြက်နှင့် ဥစားကြက်များအတွက် အာဟာရမျှတမှု။", automatedFeeding: "အလိုအလျောက်အစာကျွေးစနစ်", automatedFeedingDescription: "အလေအလွင့်နှင့် လုပ်အားကို လျှော့ချနိုင်သော စနစ်များ။", farmHealth: "မွေးမြူရေးကျန်းမာရေးစောင့်ကြည့်မှု", farmHealthDescription: "မွေးမြူရေးဆုံးဖြတ်ချက်များအတွက် အစောပိုင်းအချက်ပြမှုများ။", startConversation: "ဆက်သွယ်စကားပြောရန်", agritechLead: "သင်တည်ဆောက်နေသည့်အရာကို ပြောပြပါ။", contactUs: "ဆက်သွယ်ရန်", secureCompanyPortal: "လုံခြုံသောကုမ္ပဏီ Portal", requestQuote: "စျေးနှုန်းတောင်းရန်", yourName: "သင့်အမည်", emailAddress: "အီးမေးလ်", message: "စာ", sendInquiry: "မေးမြန်းချက်ပို့ရန်", quoteSent: "ကျေးဇူးတင်ပါသည်။ မကြာမီ ဆက်သွယ်ပါမည်။",
+    agritech: "စိုက်ပျိုးမွေးမြူရေးနည်းပညာ", livestockProducts: "မွေးမြူရေးထုတ်ကုန်များ", livestockLead: "KTT အစာဖြင့် မွေးမြူထားသော ကြက်ဥ၊ ကြက်သားနှင့် ကြက်ပေါက်စများ။", lsBroilerTitle: "အသားတိုးကြက်မျိုး", lsLayerTitle: "ဥစားကြက်မျိုး", lsEthnicTitle: "တိုင်းရင်းကြက်မျိုး", lsHychickTitle: "Hy-Chick ကြက်မျိုး", lsBreedName: "မျိုးစိတ်အမည်", lsOrigin: "မူလနိုင်ငံ", lsBenefits: "အားသာချက်များ", lsEthnicName: "တိုင်းရင်းကြက်မျိုး", lsOriginUSA: "အမေရိကန်", lsOriginFrance: "ပြင်သစ်", lsOriginMyanmar: "မြန်မာ", lsBenGrowth: "ကြီးထွားနှုန်း မြန်ဆန်ခြင်း", lsBenFcr: "အစာပြောင်းလဲနှုန်း (FCR) အလွန်ကောင်းမွန်ခြင်း", lsBenMeatYield: "အသားထွက်နှုန်း မြင့်မားခြင်း", lsBenBreast: "ရင်သားအသား ကြီးမားခြင်း", lsBenUniformity: "အရွယ်အစား ညီညာမှု ကောင်းမွန်ခြင်း", lsBenLivability: "အသက်ရှင်ရှင်သန်မှုနှုန်း ကောင်းမွန်ခြင်း", lsBenIntensive: "Intensive farming စနစ်နှင့် သင့်လျော်ခြင်း", lsBenProcessing: "ပြုပြင်ထုတ်လုပ်မှု ထွက်ရှိနှုန်း ကောင်းမွန်ခြင်း", lsBenEggProduction: "ဥထွက်နှုန်း မြင့်မားခြင်း", lsBenEggQuality: "ဥအရည်အသွေး ကောင်းမွန်ခြင်း", lsBenFeedEff: "အစာအသုံးချမှု ထိရောက်ခြင်း", lsBenAdapt: "ပတ်ဝန်းကျင်နှင့် လိုက်လျောညီထွေမှု ကောင်းမွန်ခြင်း", lsBenCalm: "အကျင့်စရိုက် ငြိမ်သက်ခြင်း", lsBenBrownEggs: "အညိုရောင် ဥကြီးများ ဥခြင်း", lsBenCycle: "ဥဥချိန် ကာလ ရှည်ကြာခြင်း", poultryFeed: "ကြက်စာနှင့် premix", poultryFeedDescription: "အသားစားကြက်နှင့် ဥစားကြက်များအတွက် အာဟာရမျှတမှု။", automatedFeeding: "အလိုအလျောက်အစာကျွေးစနစ်", automatedFeedingDescription: "အလေအလွင့်နှင့် လုပ်အားကို လျှော့ချနိုင်သော စနစ်များ။", farmHealth: "မွေးမြူရေးကျန်းမာရေးစောင့်ကြည့်မှု", farmHealthDescription: "မွေးမြူရေးဆုံးဖြတ်ချက်များအတွက် အစောပိုင်းအချက်ပြမှုများ။", startConversation: "ဆက်သွယ်စကားပြောရန်", agritechLead: "စျေးနှုန်းနှင့် မှာယူမှုအကြောင်း မေးမြန်းရန် ဖုန်းခေါ်ပါ။", contactUs: "ဆက်သွယ်ရန်", getInTouch: "ဆက်သွယ်ပါ", contactLead: "ကျွန်ုပ်တို့၏ အစာ၊ ကြက်ဥ၊ ကြက်သားနှင့် ကြက်ပေါက်စများအကြောင်း မေးမြန်းရန် ဖုန်းခေါ်ပါ။", phone: "ဖုန်း", ourLocations: "ကျွန်ုပ်တို့၏ တည်နေရာများ", locBellin: "ဘယ်လင်းစက်ရုံ", regionMandalay: "မန္တလေးတိုင်းဒေသကြီး", locShwebo: "ရွှေဘိုစက်မှုဇုန်", regionSagaing: "စစ်ကိုင်းတိုင်းဒေသကြီး", secureCompanyPortal: "လုံခြုံသောကုမ္ပဏီ Portal", emailAddress: "အီးမေးလ်", 
     securePortal: "လုံခြုံသော Portal", signIn: "ဝင်ရောက်ရန်", loginDescription: "ကုမ္ပဏီအကောင့်ဖြင့် ဆက်လက်လုပ်ဆောင်ပါ။", password: "စကားဝှက်", rememberMe: "မှတ်ထားရန်", needAccess: "ဝင်ရောက်ခွင့်လိုပါက စီမံခန့်ခွဲသူကို ဆက်သွယ်ပါ။", financePortal: "ဘဏ္ဍာရေး Portal", changePassword: "စကားဝှက်ပြောင်းရန်", shareholderPortal: "ရှယ်ယာရှင် Portal", signOut: "ထွက်ရန်", financialSummary: "ဘဏ္ဍာရေးအနှစ်ချုပ်", readOnlyDescription: "သင့်ဘဏ္ဍာရေးအချက်အလက်ကို ဖတ်ရှုရန်သာဖြစ်သည်။", liveLedger: "လက်ရှိမှတ်တမ်း", totalAmountMoney: "စုစုပေါင်းငွေ", cumulativeFunds: "စုစုပေါင်းရန်ပုံငွေ", currentFyRevenue: "လက်ရှိဘဏ္ဍာရေးနှစ်ဝင်ငွေ", yearToDate: "ယနေ့အထိ", previousFyRevenue: "ယခင်ဘဏ္ဍာရေးနှစ်ဝင်ငွေ", auditedFinalized: "စစ်ဆေးပြီး အတည်ပြုထားသည်", dueAmount: "ပေးရန်ငွေ", multiYearPerformance: "နှစ်စဉ်ရလဒ်များ", financialHistory: "ဘဏ္ဍာရေးမှတ်တမ်း", currency: "ငွေကြေး", financialYear: "ဘဏ္ဍာရေးနှစ်", revenue: "ဝင်ငွေ", status: "အခြေအနေ", importedRecords: "တင်သွင်းထားသောမှတ်တမ်းများ", myFinancialRecords: "ကျွန်ုပ်၏ဘဏ္ဍာရေးမှတ်တမ်းများ", paid: "ပေးပြီး", unpaid: "မပေးရသေး", noData: "အချက်အလက်မရှိပါ။",
     adminPortal: "စီမံခန့်ခွဲသူ Portal", manageFinancialOverview: "ဘဏ္ဍာရေးအနှစ်ချုပ်စီမံရန်", changesVisible: "ပြောင်းလဲမှုများကို audit မှတ်တမ်းတွင် သိမ်းဆည်းသည်။", companySummary: "ကုမ္ပဏီအနှစ်ချုပ်", editCurrentValues: "လက်ရှိတန်ဖိုးများပြင်ရန်", totalCompanyFunds: "ကုမ္ပဏီရန်ပုံငွေစုစုပေါင်း", markDuePaid: "ပေးရန်ငွေပေးပြီးဟု မှတ်ရန်", saveFinancialValues: "ဘဏ္ဍာရေးတန်ဖိုးများသိမ်းရန်", newAccount: "အကောင့်အသစ်", createShareholder: "ရှယ်ယာရှင်ဖန်တီးရန်", displayName: "ပြသမည့်အမည်", temporaryPassword: "ယာယီစကားဝှက်", createShareholderAccount: "ရှယ်ယာရှင်အကောင့်ဖန်တီးရန်", csvImport: "CSV တင်သွင်းမှု", importFinancialData: "ဘဏ္ဍာရေးအချက်အလက်တင်သွင်းရန်", csvHelp: "ကော်လံများ: Email, DisplayName, TemporaryPassword, FinancialYear, TotalMoney, Revenue, DueAmount, IsDuePaid.", downloadTemplate: "နမူနာဒေါင်းလုဒ်", importCsv: "CSV တင်သွင်းရန်", accounts: "အကောင့်များ", currentUsers: "လက်ရှိအသုံးပြုသူများ", name: "အမည်", role: "အခန်းကဏ္ဍ", auditTrail: "Audit မှတ်တမ်း", recentChanges: "လတ်တလောပြောင်းလဲမှုများ", time: "အချိန်", action: "လုပ်ဆောင်ချက်", details: "အသေးစိတ်", accountSecurity: "အကောင့်လုံခြုံရေး", changePasswordTitle: "စကားဝှက်ပြောင်းရန်", currentPassword: "လက်ရှိစကားဝှက်", newPassword: "စကားဝှက်အသစ်", confirmNewPassword: "စကားဝှက်အသစ်အတည်ပြုရန်", updatePassword: "စကားဝှက်ပြောင်းရန်", accessDenied: "ဝင်ရောက်ခွင့်မရှိပါ", accessDeniedHeading: "ဤစာမျက်နှာကို ကြည့်ရှုခွင့်မရှိပါ။", accessDeniedDescription: "ပင်မစာမျက်နှာသို့ ပြန်သွားပါ သို့မဟုတ် အခြားအကောင့်ဖြင့် ဝင်ပါ။", returnHome: "ပင်မစာမျက်နှာသို့ပြန်ရန်"
   }
 };
 
-const state = { culture: localStorage.getItem("khittoktun-culture") || "en", portal: null };
+const extraTranslations = {
+  en: {
+    securePortal: "Secure company login",
+    loginDescription: "Use your username and password to continue.",
+    adminPortal: "Shareholder data",
+    manageFinancialOverview: "Manage shareholder records",
+    importFinancialData: "Import shareholder data",
+    changesVisible: "Import CSV data and keep each financial-year snapshot.",
+    csvHelp: "Columns: MemberCode, Name, Branch, FinancialYear, TotalAmount, UpdatedRevenueAmount, TotalRevenue.",
+    username: "Username",
+    records: "Records",
+    currentRecords: "Current financial records",
+    memberCode: "Member code",
+    branch: "Branch",
+    financialYear: "Financial period",
+    updatedRevenueAmount: "Updated revenue",
+    totalRevenue: "Total revenue",
+    actions: "Actions",
+    addRecord: "Add record",
+    editRecord: "Edit record",
+    deleteRecord: "Delete record",
+    recordEditor: "Record editor",
+    saveRecord: "Save record",
+    cancel: "Cancel",
+    close: "Close",
+    deleteRecordConfirm: "Delete this record?",
+    recordAdded: "Record added.",
+    recordUpdated: "Record updated.",
+    recordDeleted: "Record deleted.",
+    financialYearFilter: "Financial period",
+    memberHistory: "Member history",
+    memberHistoryDescription: "All financial-year records for this member.",
+    viewHistory: "View history",
+    noFinancialYears: "No financial years"
+  },
+  "my-MM": {
+    securePortal: "လုံခြုံသောကုမ္ပဏီဝင်ရောက်မှု",
+    loginDescription: "ဆက်လက်လုပ်ဆောင်ရန် အသုံးပြုသူအမည်နှင့် စကားဝှက်ကို အသုံးပြုပါ။",
+    adminPortal: "ရှယ်ယာရှင်အချက်အလက်",
+    manageFinancialOverview: "ရှယ်ယာရှင်မှတ်တမ်းများ စီမံရန်",
+    importFinancialData: "ရှယ်ယာရှင်အချက်အလက် တင်သွင်းရန်",
+    changesVisible: "CSV အချက်အလက်များကို တင်သွင်းပြီး ဘဏ္ဍာရေးနှစ်အလိုက် မှတ်တမ်းများကို သိမ်းဆည်းပါ။",
+    csvHelp: "ကော်လံများ: MemberCode, Name, Branch, FinancialYear, TotalAmount, UpdatedRevenueAmount, TotalRevenue။",
+    username: "အသုံးပြုသူအမည်",
+    records: "မှတ်တမ်းများ",
+    currentRecords: "လက်ရှိဘဏ္ဍာရေးမှတ်တမ်းများ",
+    memberCode: "အဖွဲ့ဝင်ကုဒ်",
+    branch: "ဌာနခွဲ",
+    financialYear: "ဘဏ္ဍာရေးကာလ",
+    updatedRevenueAmount: "ပြင်ဆင်ပြီးဝင်ငွေ",
+    totalRevenue: "ဝင်ငွေစုစုပေါင်း",
+    actions: "လုပ်ဆောင်ချက်များ",
+    addRecord: "မှတ်တမ်းအသစ်ထည့်ရန်",
+    editRecord: "မှတ်တမ်းပြင်ရန်",
+    deleteRecord: "မှတ်တမ်းဖျက်ရန်",
+    recordEditor: "မှတ်တမ်းပြင်ဆင်ရန်",
+    saveRecord: "မှတ်တမ်းသိမ်းရန်",
+    cancel: "ပယ်ဖျက်ရန်",
+    close: "ပိတ်ရန်",
+    deleteRecordConfirm: "ဤမှတ်တမ်းကို ဖျက်မည်လား။",
+    recordAdded: "မှတ်တမ်းထည့်ပြီးပါပြီ။",
+    recordUpdated: "မှတ်တမ်းပြင်ပြီးပါပြီ။",
+    recordDeleted: "မှတ်တမ်းဖျက်ပြီးပါပြီ။",
+    financialYearFilter: "ဘဏ္ဍာရေးကာလ",
+    memberHistory: "အဖွဲ့ဝင်မှတ်တမ်း",
+    memberHistoryDescription: "ဤအဖွဲ့ဝင်၏ ဘဏ္ဍာရေးနှစ်အလိုက် မှတ်တမ်းများ။",
+    viewHistory: "မှတ်တမ်းကြည့်ရန်",
+    noFinancialYears: "ဘဏ္ဍာရေးနှစ် မရှိပါ"
+  }
+};
+
+const state = { culture: localStorage.getItem("khittoktun-culture") || "en" };
 
 function languageKey() {
   return state.culture === "my-MM" ? "my-MM" : "en";
 }
 
 function t(key) {
-  return translations[languageKey()][key] || translations.en[key] || key;
+  return extraTranslations[languageKey()][key] || translations[languageKey()][key] || translations.en[key] || key;
 }
 
 function applyTranslations() {
@@ -36,18 +107,20 @@ function applyTranslations() {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = t(element.dataset.i18n);
   });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
+  });
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.classList.toggle("active", button.dataset.language === state.culture);
   });
+  const yearPlaceholder = document.querySelector("#financial-year-filter option[value='']");
+  if (yearPlaceholder) yearPlaceholder.textContent = t("noFinancialYears");
 }
 
 function setCulture(culture) {
   state.culture = culture === "my-MM" ? "my-MM" : "en";
   localStorage.setItem("khittoktun-culture", state.culture);
   applyTranslations();
-  if (state.portal) {
-    renderPortal(state.portal);
-  }
 }
 
 async function api(url, options = {}) {
@@ -96,20 +169,6 @@ function showMessage(id, message, type = "error") {
   element.hidden = !message;
 }
 
-async function setupAuthNavigation() {
-  const actions = document.getElementById("auth-actions");
-  if (!actions) return;
-  try {
-    const config = await api("/api/config");
-    if (!config.portalEnabled) return;
-    const user = await currentUser();
-    if (!user.authenticated) return;
-    actions.innerHTML = user.isAdmin
-      ? `<a class="button button-small" href="/admin.html">${escapeHtml(t("adminPortal"))}</a>`
-      : `<a class="button button-small" href="/portal.html">${escapeHtml(t("shareholderPortal"))}</a>`;
-  } catch { /* The public page remains usable while the API is unavailable. */ }
-}
-
 function setupLogout() {
   document.querySelectorAll("[data-logout]").forEach((button) => {
     button.addEventListener("click", async () => {
@@ -126,8 +185,9 @@ async function setupLogin() {
     event.preventDefault();
     showMessage("login-error", "");
     try {
-      const result = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ email: document.getElementById("login-email").value, password: document.getElementById("login-password").value, rememberMe: document.getElementById("login-remember").checked }) });
-      window.location.href = result.redirect || "/";
+      const result = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ username: document.getElementById("login-username").value, password: document.getElementById("login-password").value, rememberMe: document.getElementById("login-remember").checked }) });
+      const redirectUrl = result.redirect || `/AdminPortal?from=login&v=${Date.now()}`;
+      window.location.replace(redirectUrl);
     } catch (error) {
       showMessage("login-error", error.message || t("invalidCredentials"));
     }
@@ -138,97 +198,119 @@ async function requireUser(role) {
   try {
     const user = await currentUser();
     if (!user.authenticated) {
-      window.location.href = `/login.html?returnUrl=${encodeURIComponent(window.location.pathname)}`;
+      window.location.href = `/login?returnUrl=${encodeURIComponent(window.location.pathname)}`;
       return null;
     }
     if (role === "Admin" && !user.isAdmin) {
-      window.location.href = "/access-denied.html";
+      window.location.href = "/login";
       return null;
     }
     return user;
   } catch {
-    window.location.href = "/login.html";
+    window.location.href = "/login";
     return null;
   }
 }
 
-function renderPortal(data) {
-  state.portal = data;
-  const currency = document.getElementById("currency-select")?.value || "USD";
-  const summary = data.summary || {};
-  document.getElementById("portal-total").textContent = money(summary.totalMoney, currency);
-  document.getElementById("portal-current").textContent = money(summary.currentFyRevenue, currency);
-  document.getElementById("portal-last").textContent = money(summary.lastFyRevenue, currency);
-  document.getElementById("portal-due").textContent = money(summary.dueAmount, currency);
-  document.getElementById("portal-due-status").textContent = summary.isDuePaid ? t("paid") : t("unpaid");
-
-  const history = document.getElementById("history-table");
-  history.innerHTML = (data.history || []).map((item) => `<tr><td>${escapeHtml(item.financialYear)}</td><td>${money(item.revenue, currency)}</td><td><span class="status-pill">${escapeHtml(t(item.status) === item.status ? item.status : t(item.status))}</span></td></tr>`).join("") || `<tr><td colspan="3">${escapeHtml(t("noData"))}</td></tr>`;
-  const records = data.records || [];
-  const recordsPanel = document.getElementById("personal-records-panel");
-  recordsPanel.hidden = records.length === 0;
-  document.getElementById("personal-records-table").innerHTML = records.map((item) => `<tr><td>${escapeHtml(item.financialYear)}</td><td>${money(item.totalMoney, currency)}</td><td>${money(item.revenue, currency)}</td><td>${money(item.dueAmount, currency)}</td></tr>`).join("");
-}
-
-async function setupPortal() {
-  if (!document.body.dataset.page || document.body.dataset.page !== "portal") return;
-  const user = await requireUser();
-  if (!user) return;
-  document.getElementById("portal-user").textContent = user.displayName || user.email;
-  try {
-    renderPortal(await api("/api/shareholder/dashboard"));
-    document.getElementById("currency-select").addEventListener("change", () => renderPortal(state.portal));
-  } catch (error) {
-    showMessage("portal-error", error.message);
-  }
-}
-
-function fillSummary(summary) {
-  document.getElementById("summary-total").value = summary.totalMoney ?? 0;
-  document.getElementById("summary-current").value = summary.currentFyRevenue ?? 0;
-  document.getElementById("summary-last").value = summary.lastFyRevenue ?? 0;
-  document.getElementById("summary-due").value = summary.dueAmount ?? 0;
-  document.getElementById("summary-paid").checked = Boolean(summary.isDuePaid);
-}
-
-function renderUsers(users) {
-  document.getElementById("users-table").innerHTML = users.map((user) => `<tr><td>${escapeHtml(user.displayName)}</td><td>${escapeHtml(user.email)}</td><td>${escapeHtml((user.roles || []).join(", "))}</td></tr>`).join("") || `<tr><td colspan="3">${escapeHtml(t("noData"))}</td></tr>`;
-}
-
-function renderAudit(logs) {
-  document.getElementById("audit-table").innerHTML = logs.map((log) => `<tr><td>${escapeHtml(formatDate(log.createdAtUtc))}</td><td>${escapeHtml(log.action)}</td><td>${escapeHtml(log.details)}</td></tr>`).join("") || `<tr><td colspan="3">${escapeHtml(t("noData"))}</td></tr>`;
-}
+let adminRecords = [];
+let selectedFinancialYear = null;
 
 async function setupAdmin() {
   if (document.body.dataset.page !== "admin") return;
+  if (window.location.search) {
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
   const user = await requireUser("Admin");
   if (!user) return;
+
+  const financialYearFilter = document.getElementById("financial-year-filter");
+  const visibleRecords = () => selectedFinancialYear
+    ? adminRecords.filter((record) => record.financialYear === selectedFinancialYear)
+    : [];
+
+  const refreshFinancialYearFilter = () => {
+    if (!financialYearFilter) return;
+    const years = [...new Set(adminRecords.map((record) => record.financialYear).filter(Boolean))]
+      .sort((left, right) => right.localeCompare(left, undefined, { numeric: true }));
+    if (!years.includes(selectedFinancialYear)) selectedFinancialYear = years[0] ?? "";
+    financialYearFilter.innerHTML = years.length
+      ? years.map((year) => `<option value="${escapeHtml(year)}">${escapeHtml(year)}</option>`).join("")
+      : `<option value="">${escapeHtml(t("noFinancialYears"))}</option>`;
+    financialYearFilter.value = selectedFinancialYear;
+  };
+
+  const refreshRecords = async () => {
+    adminRecords = await api("/api/admin/records");
+    refreshFinancialYearFilter();
+    renderFinancialRecords(visibleRecords());
+  };
+
   try {
-    const [dashboard, users] = await Promise.all([api("/api/admin/dashboard"), api("/api/admin/users")]);
-    fillSummary(dashboard.summary);
-    renderAudit(dashboard.auditLogs);
-    renderUsers(users);
+    await refreshRecords();
   } catch (error) {
     showMessage("admin-error", error.message);
   }
 
-  document.getElementById("summary-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    try {
-      const summary = await api("/api/admin/financial-summary", { method: "PUT", body: JSON.stringify({ totalMoney: Number(document.getElementById("summary-total").value), currentFyRevenue: Number(document.getElementById("summary-current").value), lastFyRevenue: Number(document.getElementById("summary-last").value), dueAmount: Number(document.getElementById("summary-due").value), isDuePaid: document.getElementById("summary-paid").checked }) });
-      fillSummary(summary);
-      showMessage("admin-result", t("saveFinancialValues"), "success");
-    } catch (error) { showMessage("admin-error", error.message); }
+  document.getElementById("add-record")?.addEventListener("click", () => { void openRecordModal(); });
+  document.getElementById("record-modal-close")?.addEventListener("click", closeRecordModal);
+  document.getElementById("record-modal-cancel")?.addEventListener("click", closeRecordModal);
+  financialYearFilter?.addEventListener("change", (event) => {
+    selectedFinancialYear = event.target.value;
+    renderFinancialRecords(visibleRecords());
+  });
+  document.getElementById("member-history-close")?.addEventListener("click", closeMemberHistoryModal);
+  document.getElementById("member-history-cancel")?.addEventListener("click", closeMemberHistoryModal);
+  document.getElementById("member-history-table")?.addEventListener("click", (event) => {
+    const editButton = event.target.closest("[data-history-edit]");
+    if (!editButton) return;
+    const record = adminRecords.find((item) => String(item.id) === editButton.dataset.historyEdit);
+    if (!record) return;
+    closeMemberHistoryModal();
+    openRecordModal(record);
   });
 
-  document.getElementById("user-form").addEventListener("submit", async (event) => {
+  document.getElementById("record-form")?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    showMessage("record-form-error", "");
+    const id = document.getElementById("record-id").value;
+    const payload = readRecordForm();
     try {
-      await api("/api/admin/users", { method: "POST", body: JSON.stringify({ displayName: document.getElementById("user-name").value, email: document.getElementById("user-email").value, temporaryPassword: document.getElementById("user-password").value }) });
-      event.target.reset();
-      renderUsers(await api("/api/admin/users"));
-      showMessage("admin-result", t("createShareholderAccount"), "success");
-    } catch (error) { showMessage("admin-error", error.message); }
+      await api(id ? `/api/admin/records/${encodeURIComponent(id)}` : "/api/admin/records", {
+        method: id ? "PUT" : "POST",
+        body: JSON.stringify(payload)
+      });
+      closeRecordModal();
+      showMessage("admin-result", t(id ? "recordUpdated" : "recordAdded"), "success");
+      await refreshRecords();
+    } catch (error) {
+      showMessage("record-form-error", error.message);
+    }
+  });
+
+  document.getElementById("records-table")?.addEventListener("click", async (event) => {
+    const historyButton = event.target.closest("[data-record-history]");
+    if (historyButton) {
+      openMemberHistory(historyButton.dataset.recordHistory);
+      return;
+    }
+
+    const editButton = event.target.closest("[data-record-edit]");
+    if (editButton) {
+      const record = adminRecords.find((item) => String(item.id) === editButton.dataset.recordEdit);
+      if (record) openRecordModal(record);
+      return;
+    }
+
+    const deleteButton = event.target.closest("[data-record-delete]");
+    if (!deleteButton) return;
+    if (!window.confirm(t("deleteRecordConfirm"))) return;
+    try {
+      await api(`/api/admin/records/${encodeURIComponent(deleteButton.dataset.recordDelete)}`, { method: "DELETE" });
+      showMessage("admin-result", t("recordDeleted"), "success");
+      await refreshRecords();
+    } catch (error) {
+      showMessage("admin-error", error.message);
+    }
   });
 
   document.getElementById("csv-form").addEventListener("submit", async (event) => {
@@ -241,18 +323,100 @@ async function setupAdmin() {
       const result = await api("/api/admin/import-financials", { method: "POST", body: formData });
       event.target.reset();
       showMessage("admin-result", result.message, "success");
-      renderUsers(await api("/api/admin/users"));
+      await refreshRecords();
     } catch (error) { showMessage("admin-error", error.message); }
   });
 
   document.getElementById("csv-template").addEventListener("click", () => {
-    const csv = "Email,DisplayName,TemporaryPassword,FinancialYear,TotalMoney,Revenue,DueAmount,IsDuePaid\nshareholder@example.com,Example Shareholder,ChangeMe123!,FY2026-27,100000,50000,5000,false\n";
+    const csv = "MemberCode,Name,Branch,FinancialYear,TotalAmount,UpdatedRevenueAmount,TotalRevenue\nKT-0001,Example Member,Mandalay,2026-04,100000,50000,50000\nKT-0001,Example Member,Mandalay,2026-10,100000,80000,80000\n";
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
     link.download = "financial-import-template.csv";
     link.click();
     URL.revokeObjectURL(link.href);
   });
+}
+
+async function openRecordModal(record = null) {
+  const modal = document.getElementById("record-modal");
+  if (!modal) return;
+  const memberCodeInput = document.getElementById("record-member-code");
+  const nameInput = document.getElementById("record-name");
+  document.getElementById("record-id").value = record?.id ?? "";
+  memberCodeInput.value = record?.memberCode ?? "";
+  memberCodeInput.readOnly = true;
+  nameInput.value = record?.name ?? "";
+  nameInput.readOnly = Boolean(record);
+  document.getElementById("record-branch").value = record?.branch ?? "";
+  document.getElementById("record-financial-year").value = record?.financialYear ?? "";
+  document.getElementById("record-total-amount").value = record?.totalAmount ?? 0;
+  document.getElementById("record-updated-revenue").value = record?.updatedRevenueAmount ?? 0;
+  document.getElementById("record-total-revenue").value = record?.totalRevenue ?? 0;
+  document.getElementById("record-modal-title").textContent = t(record ? "editRecord" : "addRecord");
+  showMessage("record-form-error", "");
+  if (typeof modal.showModal === "function") modal.showModal();
+  else modal.setAttribute("open", "");
+  if (!record) {
+    memberCodeInput.value = "...";
+    try {
+      const nextCode = await api("/api/admin/member-code/next");
+      memberCodeInput.value = nextCode.memberCode;
+    } catch (error) {
+      memberCodeInput.value = "";
+      showMessage("record-form-error", error.message);
+    }
+  }
+  (record ? document.getElementById("record-branch") : nameInput).focus();
+}
+
+function closeRecordModal() {
+  const modal = document.getElementById("record-modal");
+  if (!modal) return;
+  if (typeof modal.close === "function") modal.close();
+  else modal.removeAttribute("open");
+}
+
+function openMemberHistory(memberCode) {
+  const modal = document.getElementById("member-history-modal");
+  const table = document.getElementById("member-history-table");
+  if (!modal || !table) return;
+
+  const records = adminRecords
+    .filter((record) => record.memberCode === memberCode)
+    .sort((left, right) => right.financialYear.localeCompare(left.financialYear, undefined, { numeric: true }));
+  const editLabel = escapeHtml(t("editRecord"));
+  document.getElementById("member-history-title").textContent = `${t("memberHistory")}: ${memberCode}`;
+  table.innerHTML = records.map((record) => `<tr><td>${escapeHtml(record.financialYear)}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.updatedRevenueAmount || 0).toLocaleString()}</td><td>${Number(record.totalRevenue || 0).toLocaleString()}</td><td>${escapeHtml(record.name)}</td><td>${escapeHtml(record.branch)}</td><td><button class="icon-button" type="button" data-history-edit="${escapeHtml(record.id)}" title="${editLabel}" aria-label="${editLabel}"><span aria-hidden="true">✎</span></button></td></tr>`).join("") || `<tr><td colspan="7">${escapeHtml(t("noData"))}</td></tr>`;
+  if (typeof modal.showModal === "function") modal.showModal();
+  else modal.setAttribute("open", "");
+}
+
+function closeMemberHistoryModal() {
+  const modal = document.getElementById("member-history-modal");
+  if (!modal) return;
+  if (typeof modal.close === "function") modal.close();
+  else modal.removeAttribute("open");
+}
+
+function readRecordForm() {
+  return {
+    memberCode: document.getElementById("record-member-code").value,
+    name: document.getElementById("record-name").value,
+    branch: document.getElementById("record-branch").value,
+    financialYear: document.getElementById("record-financial-year").value,
+    totalAmount: Number(document.getElementById("record-total-amount").value || 0),
+    updatedRevenueAmount: Number(document.getElementById("record-updated-revenue").value || 0),
+    totalRevenue: Number(document.getElementById("record-total-revenue").value || 0)
+  };
+}
+
+function renderFinancialRecords(records) {
+  const table = document.getElementById("records-table");
+  if (!table) return;
+  const editLabel = escapeHtml(t("editRecord"));
+  const deleteLabel = escapeHtml(t("deleteRecord"));
+  const historyLabel = escapeHtml(t("viewHistory"));
+  table.innerHTML = records.map((record) => `<tr><td>${escapeHtml(record.memberCode)}</td><td>${escapeHtml(record.name)}</td><td>${escapeHtml(record.branch)}</td><td>${escapeHtml(record.financialYear)}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.updatedRevenueAmount || 0).toLocaleString()}</td><td>${Number(record.totalRevenue || 0).toLocaleString()}</td><td><div class="record-actions"><button class="icon-button" type="button" data-record-history="${escapeHtml(record.memberCode)}" title="${historyLabel}" aria-label="${historyLabel}"><span aria-hidden="true">◷</span></button><button class="icon-button" type="button" data-record-edit="${escapeHtml(record.id)}" title="${editLabel}" aria-label="${editLabel}"><span aria-hidden="true">✎</span></button><button class="icon-button icon-button-danger" type="button" data-record-delete="${escapeHtml(record.id)}" title="${deleteLabel}" aria-label="${deleteLabel}"><span aria-hidden="true">🗑</span></button></div></td></tr>`).join("") || `<tr><td colspan="8">${escapeHtml(t("noData"))}</td></tr>`;
 }
 
 async function setupPasswordChange() {
@@ -273,16 +437,37 @@ async function setupPasswordChange() {
   });
 }
 
-function setupQuote() {
-  const dialog = document.getElementById("quote-dialog");
-  if (!dialog) return;
-  document.querySelectorAll("[data-open-quote]").forEach((button) => button.addEventListener("click", () => dialog.showModal()));
-  document.getElementById("quote-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    document.getElementById("quote-result").textContent = t("quoteSent");
-    document.getElementById("quote-result").className = "form-result success";
-    event.target.reset();
+function setupCleanSectionNavigation() {
+  const sectionLinks = [...document.querySelectorAll('a[href^="/"]')].filter((link) => {
+    const path = link.getAttribute("href").replace(/^\/+|\/+$/g, "");
+    return path && document.getElementById(path);
   });
+
+  const scrollToPath = (path, behavior = "smooth") => {
+    const sectionId = path.replace(/^\/+|\/+$/g, "") || "home";
+    const section = document.getElementById(sectionId);
+    if (!section) return false;
+    section.scrollIntoView({ behavior, block: "start" });
+    return true;
+  };
+
+  sectionLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const path = link.getAttribute("href");
+      if (!scrollToPath(path)) return;
+      event.preventDefault();
+      window.history.pushState({}, "", path);
+      document.getElementById("mobile-menu")?.classList.add("hidden");
+      document.getElementById("mobile-menu-btn")?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  window.addEventListener("popstate", () => scrollToPath(window.location.pathname));
+
+  const currentPath = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  if (currentPath && currentPath !== "index.html") {
+    window.setTimeout(() => scrollToPath(currentPath, "auto"), 0);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -290,11 +475,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-language]").forEach((button) => button.addEventListener("click", () => setCulture(button.dataset.language)));
   const year = document.getElementById("current-year");
   if (year) year.textContent = new Date().getFullYear();
-  setupAuthNavigation();
   setupLogout();
   setupLogin();
-  setupPortal();
   setupAdmin();
   setupPasswordChange();
-  setupQuote();
+  setupCleanSectionNavigation();
 });

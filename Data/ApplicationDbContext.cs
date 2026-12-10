@@ -1,47 +1,32 @@
 using KhittoktunPortal.Models;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace KhittoktunPortal.Data;
 
 public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-    : IdentityDbContext<ApplicationUser>(options)
+    : DbContext(options)
 {
-    public DbSet<FinancialSummary> FinancialSummaries => Set<FinancialSummary>();
-    public DbSet<RevenueHistory> RevenueHistory => Set<RevenueHistory>();
-    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
-
-    private DbSet<T> Set<T>()
-    {
-        throw new NotImplementedException();
-    }
-
-
-    public DbSet<ShareholderFinancialRecord> ShareholderFinancialRecords => Set<ShareholderFinancialRecord>();
+    public DbSet<LoginUser> LoginUsers => Set<LoginUser>();
+    public DbSet<FinancialRecord> FinancialRecords => Set<FinancialRecord>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
-        base.OnModelCreating(builder);
-
-        builder.Entity<FinancialSummary>().Property(x => x.TotalMoney).HasPrecision(18, 2);
-        builder.Entity<FinancialSummary>().Property(x => x.CurrentFyRevenue).HasPrecision(18, 2);
-        builder.Entity<FinancialSummary>().Property(x => x.LastFyRevenue).HasPrecision(18, 2);
-        builder.Entity<FinancialSummary>().Property(x => x.DueAmount).HasPrecision(18, 2);
-        builder.Entity<RevenueHistory>().Property(x => x.Revenue).HasPrecision(18, 2);
-        builder.Entity<ShareholderFinancialRecord>().Property(x => x.TotalMoney).HasPrecision(18, 2);
-        builder.Entity<ShareholderFinancialRecord>().Property(x => x.Revenue).HasPrecision(18, 2);
-        builder.Entity<ShareholderFinancialRecord>().Property(x => x.DueAmount).HasPrecision(18, 2);
-        builder.Entity<ShareholderFinancialRecord>()
-            .HasIndex(x => new { x.ShareholderId, x.FinancialYear })
+        builder.Entity<LoginUser>().ToTable("LoginUsers");
+        builder.Entity<LoginUser>()
+            .HasIndex(x => x.Username)
             .IsUnique();
+
+        builder.Entity<FinancialRecord>().ToTable("FinancialRecords");
+        builder.Entity<FinancialRecord>().Property(x => x.TotalAmount).HasPrecision(18, 2);
+        builder.Entity<FinancialRecord>().Property(x => x.UpdatedRevenueAmount).HasPrecision(18, 2);
+        builder.Entity<FinancialRecord>().Property(x => x.TotalRevenue).HasPrecision(18, 2);
+        builder.Entity<FinancialRecord>()
+            .HasIndex(x => new { x.MemberCode, x.FinancialYear })
+            .IsUnique();
+        builder.Entity<FinancialRecord>()
+            .HasOne(x => x.ImportedByUser)
+            .WithMany()
+            .HasForeignKey(x => x.ImportedByUserId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
-}
-
-public class DbSet<T>
-{
-}
-
-
-public class IdentityDbContext<T>
-{
 }

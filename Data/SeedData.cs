@@ -15,96 +15,169 @@ public static class SeedData
         var provider = scope.ServiceProvider;
         var database = provider.GetRequiredService<ApplicationDbContext>();
         await database.Database.EnsureCreatedAsync();
+        await EnsureFinancialRecordSchemaAsync(database);
 
-        var roleManager = provider.GetRequiredService<RoleManager<IdentityRole>>();
-        foreach (var role in new[] { "Admin", "Shareholder" })
+        var passwordHasher = provider.GetRequiredService<IPasswordHasher<LoginUser>>();
+        var adminUsername = configuration["Admin:Username"] ?? "admin";
+        await EnsureUserAsync(
+            database,
+            passwordHasher,
+            adminUsername,
+            configuration["Admin:Password"] ?? Environment.GetEnvironmentVariable("KHITTOKTUN_ADMIN_PASSWORD"),
+            "Administrator",
+            "Admin",
+            environment);
+        await EnsureUserAsync(
+            database,
+            passwordHasher,
+            configuration["SuperAdmin:Username"] ?? "superadmin",
+            configuration["SuperAdmin:Password"] ?? Environment.GetEnvironmentVariable("KHITTOKTUN_SUPERADMIN_PASSWORD"),
+            "Super Administrator",
+            "SuperAdmin",
+            environment);
+
+        if (environment.IsDevelopment())
         {
-            if (!await roleManager.RoleExistsAsync(role))
+            var admin = await database.LoginUsers.SingleAsync(x => x.Username == adminUsername);
+            var octoberRecord = await database.FinancialRecords.SingleOrDefaultAsync(x =>
+                x.MemberCode == "EXAMPLE-001" && x.FinancialYear == "2026-10");
+            if (octoberRecord is null)
             {
-                var result = await roleManager.CreateAsync(new IdentityRole(role));
-                if (!result.Succeeded)
+                octoberRecord = new FinancialRecord
                 {
-                    throw new InvalidOperationException(string.Join("; ", result.Errors.Select(x => x.Description)));
-                }
+                    MemberCode = "EXAMPLE-001",
+                    Name = "Example Member",
+                    Branch = "Mandalay",
+                    FinancialYear = "2026-10",
+                    TotalAmount = 100_000m,
+                    UpdatedRevenueAmount = 80_000m,
+                    TotalRevenue = 80_000m,
+                    ImportedAtUtc = DateTime.UtcNow,
+                    ImportedByUserId = admin.Id
+                };
+                database.FinancialRecords.Add(octoberRecord);
             }
+            else
+            {
+                octoberRecord.FinancialYear = "2026-10";
+                octoberRecord.Branch = "Mandalay";
+            }
+
+            if (!await database.FinancialRecords.AnyAsync(x =>
+                    x.MemberCode == "EXAMPLE-001" && x.FinancialYear == "2026-04"))
+            {
+                database.FinancialRecords.Add(new FinancialRecord
+                {
+                    MemberCode = "EXAMPLE-001",
+                    Name = "Example Member",
+                    Branch = "Mandalay",
+                    FinancialYear = "2026-04",
+                    TotalAmount = 100_000m,
+                    UpdatedRevenueAmount = 50_000m,
+                    TotalRevenue = 50_000m,
+                    ImportedAtUtc = DateTime.UtcNow,
+                    ImportedByUserId = admin.Id
+                });
+            }
+
+            await database.SaveChangesAsync();
+        }
+    }
+
+    private static async Task EnsureFinancialRecordSchemaAsync(ApplicationDbContext database)
+    {
+        // The project uses EnsureCreated rather than migrations. Keep existing local
+        // databases aligned when the financial-period uniqueness rule changes.
+        await database.Database.ExecuteSqlRawAsync("""
+            ALTER TABLE "FinancialRecords"
+            ADD COLUMN IF NOT EXISTS "FinancialYear" text NOT NULL DEFAULT '2026';
+            ALTER TABLE "FinancialRecords"
+            ADD COLUMN IF NOT EXISTS "Branch" text NOT NULL DEFAULT '';
+            UPDATE "FinancialRecords"
+            SET "Branch" = 'Mandalay'
+            WHERE "MemberCode" = 'EXAMPLE-001' AND COALESCE("Branch", '') = '';
+            DO $$
+            BEGIN
+                IF EXISTS (
+                    SELECT 1
+                    FROM information_schema.columns
+                    WHERE table_schema = current_schema()
+                      AND table_name = 'FinancialRecords'
+                      AND column_name = 'AsOfDate'
+                ) THEN
+                    UPDATE "FinancialRecords"
+                    SET "FinancialYear" = LEFT("FinancialYear", 4) || '-' ||
+                        LPAD((EXTRACT(MONTH FROM "AsOfDate")::int)::text, 2, '0')
+                    WHERE "FinancialYear" ~ '^[0-9][0-9][0-9][0-9]$'
+                       OR "FinancialYear" ~ '^[0-9][0-9][0-9][0-9]-[0-9][0-9]$';
+                    ALTER TABLE "FinancialRecords" DROP COLUMN "AsOfDate";
+                END IF;
+            END $$;
+            """);
+
+        var duplicates = await database.FinancialRecords
+            .AsNoTracking()
+            .GroupBy(x => new { x.MemberCode, x.FinancialYear })
+            .Where(group => group.Count() > 1)
+            .Select(group => new { group.Key.MemberCode, group.Key.FinancialYear, Count = group.Count() })
+            .ToListAsync();
+
+        if (duplicates.Count > 0)
+        {
+            var details = string.Join(", ", duplicates.Select(x => $"{x.MemberCode}/{x.FinancialYear} ({x.Count})"));
+            throw new InvalidOperationException($"Duplicate member/financial-period records must be resolved before startup: {details}");
         }
 
-        var userManager = provider.GetRequiredService<UserManager<ApplicationUser>>();
-        var adminEmail = configuration["Admin:Email"]
-            ?? Environment.GetEnvironmentVariable("KHITTOKTUN_ADMIN_EMAIL")
-            ?? "admin@alphainnovations.local";
-        var adminPassword = configuration["Admin:Password"]
-            ?? Environment.GetEnvironmentVariable("KHITTOKTUN_ADMIN_PASSWORD");
+        await database.Database.ExecuteSqlRawAsync("""
+            DROP INDEX IF EXISTS "IX_FinancialRecords_MemberCode_FinancialYear";
+            DROP INDEX IF EXISTS "IX_FinancialRecords_MemberCode_FinancialYear_AsOfDate";
+            CREATE UNIQUE INDEX IF NOT EXISTS "IX_FinancialRecords_MemberCode_FinancialYear"
+                ON "FinancialRecords" ("MemberCode", "FinancialYear");
+            """);
+    }
 
-        if (string.IsNullOrWhiteSpace(adminPassword))
+    private static async Task EnsureUserAsync(
+        ApplicationDbContext database,
+        IPasswordHasher<LoginUser> passwordHasher,
+        string username,
+        string? password,
+        string displayName,
+        string role,
+        IWebHostEnvironment environment)
+    {
+        if (string.IsNullOrWhiteSpace(password))
         {
             if (!environment.IsDevelopment())
             {
-                throw new InvalidOperationException(
-                    "Set KHITTOKTUN_ADMIN_PASSWORD before starting the application outside Development.");
+                throw new InvalidOperationException($"Set a password for the {role} account before starting the application.");
             }
 
-            adminPassword = "ChangeMe123!";
-            Console.WriteLine("WARNING: Development admin password is ChangeMe123!. Change it before deployment.");
+            password = "ChangeMe123!";
+            Console.WriteLine($"WARNING: Development {role} password is ChangeMe123!. Change it before deployment.");
         }
 
-        var admin = await userManager.FindByEmailAsync(adminEmail);
-        if (admin is null)
+        var user = await database.LoginUsers.SingleOrDefaultAsync(x => x.Username == username);
+        if (user is null)
         {
-            // Preserve the existing development account when the company name changes.
-            admin = await userManager.FindByEmailAsync("admin@alphainnovations.local");
-            if (admin is not null)
+            user = new LoginUser
             {
-                admin.Email = adminEmail;
-                admin.UserName = adminEmail;
-                await userManager.UpdateAsync(admin);
-            }
-        }
-        if (admin is null)
-        {
-            admin = new ApplicationUser
-            {
-                UserName = adminEmail,
-                Email = adminEmail,
-                EmailConfirmed = true,
-                DisplayName = "System Administrator"
-            };
-
-            var createResult = await userManager.CreateAsync(admin, adminPassword);
-            if (!createResult.Succeeded)
-            {
-                throw new InvalidOperationException(string.Join("; ", createResult.Errors.Select(x => x.Description)));
-            }
-        }
-
-        if (!await userManager.IsInRoleAsync(admin, "Admin"))
-        {
-            await userManager.AddToRoleAsync(admin, "Admin");
-        }
-
-        if (!await database.FinancialSummaries.AnyAsync())
-        {
-            database.FinancialSummaries.Add(new FinancialSummary
-            {
-                TotalMoney = 1_485_250m,
-                CurrentFyRevenue = 642_800m,
-                LastFyRevenue = 542_000m,
-                DueAmount = 18_500m,
-                IsDuePaid = false,
+                Username = username,
+                DisplayName = displayName,
+                Role = role,
+                IsActive = true,
+                CreatedAtUtc = DateTime.UtcNow,
                 UpdatedAtUtc = DateTime.UtcNow,
-                UpdatedByUserId = admin.Id
-            });
+                PasswordHash = string.Empty
+            };
+            user.PasswordHash = passwordHasher.HashPassword(user, password);
+            database.LoginUsers.Add(user);
         }
-
-        if (!await database.RevenueHistory.AnyAsync())
+        else
         {
-            database.RevenueHistory.AddRange(
-                new RevenueHistory { FinancialYear = "FY 2021–22", Revenue = 285_000m, Status = "Audited", SortOrder = 1 },
-                new RevenueHistory { FinancialYear = "FY 2022–23", Revenue = 348_500m, Status = "Audited", SortOrder = 2 },
-                new RevenueHistory { FinancialYear = "FY 2023–24", Revenue = 419_200m, Status = "Audited", SortOrder = 3 },
-                new RevenueHistory { FinancialYear = "FY 2024–25", Revenue = 476_000m, Status = "Audited", SortOrder = 4 },
-                new RevenueHistory { FinancialYear = "FY 2025–26", Revenue = 542_000m, Status = "Closed", SortOrder = 5 },
-                new RevenueHistory { FinancialYear = "FY 2026–27", Revenue = 642_800m, Status = "Active YTD", SortOrder = 6 });
+            user.DisplayName = displayName;
+            user.Role = role;
+            user.IsActive = true;
+            user.UpdatedAtUtc = DateTime.UtcNow;
         }
 
         await database.SaveChangesAsync();
