@@ -1,7 +1,7 @@
 (() => {
-  const AUTH_KEY = "ktt-demo-authenticated";
-  const RECORDS_KEY = "ktt-demo-records";
-  const LANGUAGE_KEY = "ktt-demo-language";
+  const AUTH_KEY = "kt-demo-authenticated";
+  const RECORDS_KEY = "kt-demo-records";
+  const LANGUAGE_KEY = "kt-demo-language";
   const state = { language: localStorage.getItem(LANGUAGE_KEY) || "en", records: [] };
 
   const translations = {
