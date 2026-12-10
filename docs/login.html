@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8282b">
+  <title>Demo Login - KHIT TAUK</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo-body" data-demo-page="login">
+  <header class="demo-header">
+    <a class="demo-brand" href="index.html">
+      <img src="images/logo.png" alt="KHIT TAUK logo">
+      <span><strong>KHIT TAUK TUN</strong><small>Shareholder data demo</small></span>
+    </a>
+    <div class="demo-header-actions">
+      <span class="demo-badge" data-demo-i18n="demoOnly">DEMO ONLY</span>
+      <div class="demo-language" aria-label="Language">
+        <button type="button" data-demo-language="en">EN</button><span>/</span><button type="button" data-demo-language="my">မြန်မာ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-login-shell">
+    <section class="demo-card">
+      <p class="demo-eyebrow" data-demo-i18n="demoLogin">Demo login</p>
+      <h1 data-demo-i18n="demoLoginTitle">Demo login</h1>
+      <p class="demo-copy" data-demo-i18n="demoLoginDescription">This is a visual demonstration. It does not connect to the real database or production login.</p>
+      <div class="demo-credentials">
+        <strong data-demo-i18n="demoCredentials">Demo credentials</strong><br>
+        <span data-demo-i18n="username">Username</span>: <code>demo</code><br>
+        <span data-demo-i18n="password">Password</span>: <code>demo123</code>
+      </div>
+      <form id="demo-login-form" class="demo-form">
+        <label class="demo-field"><span data-demo-i18n="username">Username</span><input id="demo-username" type="text" autocomplete="username" required></label>
+        <label class="demo-field"><span data-demo-i18n="password">Password</span><input id="demo-password" type="password" autocomplete="current-password" required></label>
+        <p id="demo-login-error" class="demo-status" hidden></p>
+        <button class="demo-button" type="submit" data-demo-i18n="signIn">Sign in to demo</button>
+      </form>
+      <p><a class="demo-link" href="index.html" data-demo-i18n="backWebsite">Back to website</a></p>
+    </section>
+  </main>
+  <script src="demo.js"></script>
+</body>
+</html>

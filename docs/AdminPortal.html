@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8282b">
+  <title>Demo AdminPortal - KHIT TAUK</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo-body" data-demo-page="admin">
+  <header class="demo-header">
+    <a class="demo-brand" href="index.html">
+      <img src="images/logo.png" alt="KHIT TAUK logo">
+      <span><strong>KHIT TAUK TUN</strong><small data-demo-i18n="portalTitle">Demo AdminPortal</small></span>
+    </a>
+    <div class="demo-header-actions">
+      <span class="demo-badge" data-demo-i18n="demoOnly">DEMO ONLY</span>
+      <a class="demo-link" href="index.html" data-demo-i18n="backWebsite">Website</a>
+      <button class="demo-button secondary small" id="demo-sign-out" type="button" data-demo-i18n="signOut">Sign out</button>
+      <div class="demo-language" aria-label="Language">
+        <button type="button" data-demo-language="en">EN</button><span>/</span><button type="button" data-demo-language="my">မြန်မာ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-shell">
+    <div class="demo-page-title">
+      <div>
+        <p class="demo-eyebrow" data-demo-i18n="portalTitle">Demo AdminPortal</p>
+        <h1 data-demo-i18n="portalTitle">Demo AdminPortal</h1>
+        <p class="demo-copy" data-demo-i18n="portalDescription">Sample shareholder records stored only in this browser.</p>
+      </div>
+      <button class="demo-button secondary small" id="demo-reset" type="button" data-demo-i18n="reset">Reset demo data</button>
+    </div>
+
+    <div class="demo-notice" data-demo-i18n="demoNotice">DEMO MODE: changes are saved in this browser only and are not real shareholder data.</div>
+    <p id="demo-status" class="demo-status" role="status"></p>
+
+    <section class="demo-panel">
+      <div class="demo-toolbar">
+        <label class="demo-field"><span data-demo-i18n="financialPeriod">Financial period</span><select id="demo-period-filter"></select></label>
+        <div class="demo-toolbar-actions"><button class="demo-button" id="demo-add-record" type="button" data-demo-i18n="addRecord">Add record</button></div>
+      </div>
+      <div class="demo-table-wrap">
+        <table class="demo-table">
+          <thead><tr><th data-demo-i18n="memberCode">Member code</th><th data-demo-i18n="name">Name</th><th data-demo-i18n="branch">Branch</th><th data-demo-i18n="financialPeriod">Financial period</th><th data-demo-i18n="totalAmount">Total amount</th><th data-demo-i18n="updatedRevenue">Updated revenue</th><th data-demo-i18n="totalRevenue">Total revenue</th><th data-demo-i18n="actions">Actions</th></tr></thead>
+          <tbody id="demo-records-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="demo-record-dialog" class="demo-dialog">
+    <form id="demo-record-form" class="demo-dialog-content">
+      <div class="demo-dialog-header"><div><p class="demo-eyebrow" data-demo-i18n="recordEditor">Record editor</p><h2 id="demo-editor-title">Record editor</h2></div><button class="demo-close" id="demo-record-close" type="button" aria-label="Close">×</button></div>
+      <input id="demo-record-id" type="hidden">
+      <div class="demo-grid">
+        <label class="demo-field"><span data-demo-i18n="memberCode">Member code</span><input id="demo-member-code" type="text" readonly required><small id="demo-member-code-hint" class="demo-copy"></small></label>
+        <label class="demo-field"><span data-demo-i18n="name">Name</span><input id="demo-name" type="text" required></label>
+        <label class="demo-field"><span data-demo-i18n="branch">Branch</span><input id="demo-branch" type="text" required></label>
+        <label class="demo-field"><span data-demo-i18n="financialPeriod">Financial period</span><input id="demo-period" type="text" placeholder="2026-04" required></label>
+        <label class="demo-field"><span data-demo-i18n="totalAmount">Total amount</span><input id="demo-total" type="number" min="0" step="0.01" required></label>
+        <label class="demo-field"><span data-demo-i18n="updatedRevenue">Updated revenue</span><input id="demo-updated" type="number" min="0" step="0.01" required></label>
+        <label class="demo-field"><span data-demo-i18n="totalRevenue">Total revenue</span><input id="demo-revenue" type="number" min="0" step="0.01" required></label>
+      </div>
+      <p id="demo-editor-error" class="demo-status" role="alert"></p>
+      <div class="demo-form-actions"><button class="demo-button secondary" id="demo-record-cancel" type="button" data-demo-i18n="cancel">Cancel</button><button class="demo-button" type="submit" data-demo-i18n="save">Save record</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="demo-history-dialog" class="demo-dialog">
+    <div class="demo-dialog-content">
+      <div class="demo-dialog-header"><div><p class="demo-eyebrow" data-demo-i18n="history">History</p><h2 id="demo-history-title">Member history</h2><p class="demo-copy" data-demo-i18n="historyDescription">All sample periods for this member.</p></div><button class="demo-close" id="demo-history-close" type="button" aria-label="Close">×</button></div>
+      <div class="demo-table-wrap demo-history"><table class="demo-table"><thead><tr><th data-demo-i18n="financialPeriod">Financial period</th><th data-demo-i18n="totalAmount">Total amount</th><th data-demo-i18n="updatedRevenue">Updated revenue</th><th data-demo-i18n="totalRevenue">Total revenue</th><th data-demo-i18n="branch">Branch</th></tr></thead><tbody id="demo-history-table"></tbody></table></div>
+      <div class="demo-form-actions"><button class="demo-button secondary" id="demo-history-cancel" type="button" data-demo-i18n="close">Close</button></div>
+    </div>
+  </dialog>
+
+  <script src="demo.js"></script>
+</body>
+</html>
