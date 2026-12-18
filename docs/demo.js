@@ -17,6 +17,14 @@
   const t = (key) => translations[state.language]?.[key] || translations.en[key] || key;
   translations.en.historyProfitBalance = "Profit balance (%)";
   translations.my.historyProfitBalance = "အမြတ်လက်ကျန်(%)";
+  translations.en.historyCalculationCapital = "Weekly profit calculation capital";
+  translations.my.historyCalculationCapital = "အမြတ်တွက်ချက်ငွေရင်း";
+  translations.en.historyProfitPayment = "Profit payment amount";
+  translations.my.historyProfitPayment = "အမြတ်ပေးငွေ";
+  translations.en.historyBalance = "Profit balance (%)";
+  translations.my.historyBalance = "အမြတ်လက်ကျန်(%)";
+  translations.en.historyDescription = "All financial-year records for this member.";
+  translations.my.historyDescription = "ဤအဖွဲ့ဝင်၏ ဘဏ္ဍာရေးနှစ်အလိုက် မှတ်တမ်းများ။";
 
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[character]));
@@ -153,12 +161,12 @@
   }
 
   function demoHistoryBalanceLabel(value) {
-    const base = t("historyProfitBalance").replace(/\s*\(%\)$/, "");
+    const base = t("historyBalance").replace(/\s*\(%\)$/, "");
     return base + demoPercentageLabel(value);
   }
 
   function updateDemoHistoryHeader() {
-    const header = $("#demo-history-dialog [data-demo-i18n='profitBalance']");
+    const header = $("#demo-history-dialog [data-demo-i18n='historyBalance']");
     if (header) header.textContent = demoHistoryBalanceLabel(state.historyRecords[0]?.calculatedPercentage);
   }
 
@@ -233,7 +241,8 @@
     state.historyRecords = records;
     state.historyMemberCode = memberCode;
     updateDemoHistoryHeader();
-    $("#demo-history-title").textContent = `${t("historyTitle")}: ${memberCode}`;
+    const member = records[0];
+    $("#demo-history-title").textContent = [memberCode, member?.name, member?.branch].filter(Boolean).join(" - ");
     $("#demo-history-table").innerHTML = records.map((record) => `<tr><td>${escapeHtml(record.financialYear)}</td><td>${formatMoney(record.totalAmount)}</td><td>${formatMoney(record.totalAmount)}</td><td>${formatMoney(record.calculatedPercentage ?? 15)}%</td><td>${formatMoney(record.updatedRevenueAmount)}</td><td>${formatMoney(record.totalRevenue)}</td></tr>`).join("") || `<tr><td class="demo-empty" colspan="6">${escapeHtml(t("noRecords"))}</td></tr>`;
     openDialog($("#demo-history-dialog"));
   }
