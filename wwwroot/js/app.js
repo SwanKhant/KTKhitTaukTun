@@ -622,7 +622,7 @@ function financialRecordHeaderLabels(selectedPeriod) {
     previous: previousPeriod
       ? `${t("recordsPreviousPaymentHeader")}(${shortFinancialPeriod(previousPeriod)})${previousPercentage}`
       : `${t("recordsPreviousPaymentHeader")}${previousPercentage}`,
-    calculationCapital: `${t("recordsCurrentCalculationCapital")}${currentPercentage}`,
+    calculationCapital: t("recordsCurrentCalculationCapital"),
     balance: `${t("recordsCurrentBalanceHeader")}${currentPercentage}`
   };
 }

@@ -155,7 +155,7 @@
     const currentPercentage = current?.calculatedPercentage ?? 15;
     const previousPercentage = previous?.calculatedPercentage ?? 15;
     return {
-      calculationCapital: `${t("calculationCapital")}${demoPercentageLabel(currentPercentage)}`,
+      calculationCapital: t("calculationCapital"),
       current: selectedPeriod
         ? `${t("currentProfitPayment")}(${shortFinancialPeriod(selectedPeriod)})${demoPercentageLabel(currentPercentage)}`
         : `${t("currentProfitPayment")}${demoPercentageLabel(currentPercentage)}`,
