@@ -91,7 +91,7 @@ body.demo-body {
 .demo-close { width: 2rem; height: 2rem; border: 0; border-radius: .45rem; background: #f2f4f7; cursor: pointer; font-size: 1.3rem; }
 .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .demo-history { margin-top: 1rem; }
-.demo-history .demo-table { min-width: 620px; }
+.demo-history .demo-table { min-width: 820px; }
 
 @media (max-width: 640px) {
   .demo-header { align-items: flex-start; }

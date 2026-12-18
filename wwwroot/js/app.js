@@ -7,7 +7,7 @@ const translations = {
     enterpriseCatalog: "Enterprise catalog", productsTitle: "Products and solutions", productsLead: "Practical tools designed for measurable outcomes.", smartGridDescription: "Monitoring and control for distributed energy systems.", ecoFabDescription: "Lower-impact materials for efficient construction.", alphaLinkDescription: "A digital workspace for connected teams.", techSecureDescription: "Security and visibility for critical operations.",
     agritech: "Agritech", livestockProducts: "Livestock products", livestockLead: "Eggs, chicken and day-old chicks raised on KT feed.", lsBroilerTitle: "Broiler Breed", lsLayerTitle: "Layer Breed", lsEthnicTitle: "Ethnic Chicken Breed", lsHychickTitle: "Hy-Chick Breed", lsBreedName: "Breed name", lsOrigin: "Origin", lsBenefits: "Benefits", lsEthnicName: "Native Chicken Breed", lsOriginUSA: "USA", lsOriginFrance: "France", lsOriginMyanmar: "Myanmar", lsBenGrowth: "Fast growth rate", lsBenFcr: "Excellent feed conversion ratio (FCR)", lsBenMeatYield: "High meat yield", lsBenBreast: "Large breast size", lsBenUniformity: "Good uniformity", lsBenLivability: "Good livability", lsBenIntensive: "Suitable for intensive farming", lsBenProcessing: "Good processing yield", lsBenEggProduction: "High egg production", lsBenEggQuality: "Good egg quality", lsBenFeedEff: "Good feed efficiency", lsBenAdapt: "Good adaptability", lsBenCalm: "Calm temperament", lsBenBrownEggs: "Large brown eggs", lsBenCycle: "Long production cycle", poultryFeed: "Poultry feed and premix", poultryFeedDescription: "Balanced nutrition for broiler and layer growth.", automatedFeeding: "Automated feeding", automatedFeedingDescription: "Reliable systems that reduce waste and labour.", farmHealth: "Farm health monitoring", farmHealthDescription: "Early signals for better farm decisions.", startConversation: "Start a conversation", agritechLead: "Call us to ask about prices and orders.", contactUs: "Contact us", getInTouch: "Get in touch", contactLead: "Call us to ask about feed, eggs, chicken and day-old chicks.", phone: "Phone", ourLocations: "Our locations", locBellin: "Bellin factory", regionMandalay: "Mandalay Region", locShwebo: "Shwebo industrial zone", regionSagaing: "Sagaing Region", secureCompanyPortal: "Secure company portal", emailAddress: "Email address", 
     securePortal: "Secure portal", signIn: "Sign in", loginDescription: "Use your company account to continue.", password: "Password", rememberMe: "Remember me", needAccess: "Need access? Contact an administrator.", financePortal: "Finance portal", changePassword: "Change password", shareholderPortal: "Shareholder portal", signOut: "Sign out", financialSummary: "Financial summary", readOnlyDescription: "Your financial information is read-only.", liveLedger: "Live ledger", totalAmountMoney: "Total amount", cumulativeFunds: "Cumulative funds", currentFyRevenue: "Current FY revenue", yearToDate: "Year to date", previousFyRevenue: "Previous FY revenue", auditedFinalized: "Audited and finalized", dueAmount: "Due amount", multiYearPerformance: "Multi-year performance", financialHistory: "Financial history", currency: "Currency", financialYear: "Financial year", revenue: "Revenue", status: "Status", importedRecords: "Imported records", myFinancialRecords: "My financial records", paid: "Paid", unpaid: "Unpaid", noData: "No data available.",
-    adminPortal: "Admin portal", manageFinancialOverview: "Manage financial overview", changesVisible: "Changes are recorded in the audit trail.", companySummary: "Company summary", editCurrentValues: "Edit current values", totalCompanyFunds: "Total company funds", markDuePaid: "Mark due paid", saveFinancialValues: "Save financial values", newAccount: "New account", createShareholder: "Create shareholder", displayName: "Display name", temporaryPassword: "Temporary password", createShareholderAccount: "Create shareholder account", csvImport: "CSV import", importFinancialData: "Import financial data", csvHelp: "Columns: Email, DisplayName, TemporaryPassword, FinancialYear, TotalMoney, Revenue, DueAmount, IsDuePaid.", downloadTemplate: "Download template", importCsv: "Import CSV", accounts: "Accounts", currentUsers: "Current users", name: "Name", role: "Role", auditTrail: "Audit trail", recentChanges: "Recent changes", time: "Time", action: "Action", details: "Details", accountSecurity: "Account security", changePasswordTitle: "Change password", currentPassword: "Current password", newPassword: "New password", confirmNewPassword: "Confirm new password", updatePassword: "Update password", accessDenied: "Access denied", accessDeniedHeading: "You do not have permission to view this page.", accessDeniedDescription: "Return to the public site or sign in with another account.", returnHome: "Return home"
+    adminPortal: "Admin portal", manageFinancialOverview: "Manage financial overview", changesVisible: "Changes are recorded in the audit trail.", companySummary: "Company summary", editCurrentValues: "Edit current values", totalCompanyFunds: "Total company funds", markDuePaid: "Mark due paid", saveFinancialValues: "Save financial values", newAccount: "New account", createShareholder: "Create shareholder", displayName: "Display name", temporaryPassword: "Temporary password", createShareholderAccount: "Create shareholder account", csvImport: "CSV or Excel import", importFinancialData: "Import financial data", csvHelp: "Columns: MemberCode, Name, Branch, FinancialYear, TotalAmount, UpdatedRevenueAmount, TotalRevenue, CalculatedPercentage.", downloadTemplate: "Download Excel template", importCsv: "Import CSV or Excel", accounts: "Accounts", currentUsers: "Current users", name: "Name", role: "Role", auditTrail: "Audit trail", recentChanges: "Recent changes", time: "Time", action: "Action", details: "Details", accountSecurity: "Account security", changePasswordTitle: "Change password", currentPassword: "Current password", newPassword: "New password", confirmNewPassword: "Confirm new password", updatePassword: "Update password", accessDenied: "Access denied", accessDeniedHeading: "You do not have permission to view this page.", accessDeniedDescription: "Return to the public site or sign in with another account.", returnHome: "Return home"
   },
   "my-MM": {
     company: "ကုမ္ပဏီ", companyFullName: "မွေးမြူရေးနှင့် ရေထွက်ကုန်ပစ္စည်း ကုမ္ပဏီလီမိတက်", contact: "ဆက်သွယ်ရန်", roadmap: "လမ်းပြမြေပုံ", futureProjects: "အနာဂတ်စီမံကိန်းများ", futureProjectsLead: "ကျွန်ုပ်တို့ နောက်ထပ်စီစဉ်နေသည်များ။", fpFeedmillTitle: "မြစ်ကြီးနား အစာစက် စီမံကိန်း", fpBreederTitle: "မြစ်ကြီးနား မျိုးကြက်ခြံ", fpHatcheryTitle: "မြစ်ကြီးနား သားဖောက်ရုံ", fpLocation: "တည်နေရာ", fpCapacity: "စက်စွမ်းအား", fpProduction: "ထုတ်လုပ်မှု", fpProducts: "ထုတ်ကုန်များ", fpQuantity: "ပမာဏ", fpBreed: "မျိုးစိတ်", fpPlaceShwePyiThar: "ရွှေပြည်သာ", fpPlaceMawPhaung: "မော်ဖောင်းကျေးရွာ", fpFeedmillCapacity: "5 ton/hr Pellet, 10 ton/hr Mesh Form", fpFeedmillProduction: "15 ton/hr", fpFeedmillProducts: "အသားတိုးကြက်စာ၊ ဥစားကြက်စာ၊ နွားစာ", fpHatcheryProduction: "265,000 DOC/month", fpHatcheryProducts: "အသားတိုးကြက်ပေါက်၊ ဥစားကြက်ပေါက်၊ တိုင်းရင်းကြက်ပေါက်", fpBreederQuantity: "8,000 × 3 ခြံ", fpBreederBreed: "ဥစားကြက် မိဘမျိုးကြက်၊ အသားတိုးကြက် မိဘမျိုးကြက်", planned: "စီစဉ်ထားသည်", inDesign: "ဒီဇိုင်းဆွဲနေသည်", concept: "စိတ်ကူးအဆင့်", futureMill: "အစာစက် တိုးချဲ့ခြင်း", futureMillDescription: "တိုးလာသော လိုအပ်ချက်အတွက် သိုလှောင်မှုနှင့် ကြိတ်ခွဲနိုင်စွမ်း တိုးမြှင့်ခြင်း။", futureFarm: "စမတ်ခြံ စောင့်ကြည့်စနစ်", futureFarmDescription: "အစာသုံးစွဲမှုနှင့် ကြက်များ၏ ကျန်းမာရေးကို ခြေရာခံနိုင်သော အာရုံခံကိရိယာနှင့် မှတ်တမ်းများ။", futureNetwork: "ဒေသအလိုက် ဖြန့်ဖြူးရေး", futureNetworkDescription: "လယ်သမားများ KT အစာကို ပိုမိုလွယ်ကူစွာ ရယူနိုင်ရန် ပို့ဆောင်ရေးနေရာများ ပိုမိုနီးကပ်စေခြင်း။", feedMillEyebrow: "KT အစာအမျိုးအစားများ", feedMillProducts: "အစာစက်ထုတ်ကုန်များ", feedMillLead: "ကျွန်ုပ်တို့၏ အစာစက်မှ နွား၊ ကြက်နှင့် ငါးအတွက် အစာများ။", askAboutProduct: "ဤထုတ်ကုန်အကြောင်း မေးရန်", catCattle: "နွား", catHiChick: "Hi-Chick", catBroiler: "အသားကြက်", catLayer: "ဥကြက်", catFish: "ငါး", p103: "အသားနွားအတွက် အာဟာရဖြည့်စာ။ ပရိုတင်း အနည်းဆုံး ၁၈%။", p211: "Hi-Chick ကြက်ငယ်များအတွက် ကြက်ငယ်စာ (Crumble)။", p212: "Hi-Chick ကြက်လတ်များအတွက် ကြက်လတ်စာ (Mini-Pellet)။", p311: "အသားတိုးကြက်ငယ်များအတွက် ကြက်ငယ်စာ (Crumble)။", p312: "အသားတိုးကြက်လတ်များအတွက် ကြက်လတ်စာ (Mini-Pellet)။", p313: "အသားတိုးကြက်ကြီးများအတွက် ကြက်ကြီးစာ (Pellet)။", p501: "ဥကြက်မ ကြက်ငယ်များအတွက် (၁ ရက်မှ ၅ ပတ်) အမှုန့်စာ။", p502: "ကြီးထွားလာသော ဥကြက်မများအတွက် (၁၀ ပတ်မှ ၁၆ ပတ်) အမှုန့်စာ။", p503: "ဥဥနေသော ကြက်မများအတွက် အမှုန့်စာ။", p503c: "ဒေသထွက် ကုန်ကြမ်းများနှင့် ရောစပ်ရန် အာဟာရဖြည့်စာ။", p504: "၅၀ ပတ်ကျော် ဥကြက်မအိုများအတွက် အမှုန့်စာ။", p514: "Rohu နှင့် Carp ငါးများအတွက် ငါးကြီးစာ။ ပရိုတင်း အနည်းဆုံး ၁၉%။", tableEggs: "စားပွဲတင် ကြက်ဥ", tableEggsDescription: "ကျွန်ုပ်တို့၏ ဥကြက်ခြံများမှ လတ်ဆတ်သော ကြက်ဥများ။", broilerChicken: "အသားကြက်", broilerChickenDescription: "KT အသားတိုးကြက်စာဖြင့် မွေးမြူထားသော အသားကြက်များ။", dayOldChicks: "ကြက်ပေါက်စ", dayOldChicksDescription: "အသားကြက်နှင့် ဥကြက်ခြံများအတွက် ကျန်းမာသော ကြက်ပေါက်စများ။", allRightsReserved: "မူပိုင်ခွင့်အားလုံး ရယူပြီး။", history: "သမိုင်း", projects: "စီမံကိန်းများ", products: "ထုတ်ကုန်များ", livestock: "မွေးမြူရေး", portalLogin: "Portal ဝင်ရန်", home: "ပင်မစာမျက်နှာ", portal: "Portal",
@@ -17,7 +17,7 @@ const translations = {
     enterpriseCatalog: "လုပ်ငန်းသုံးစာရင်း", productsTitle: "ထုတ်ကုန်နှင့် ဖြေရှင်းချက်များ", productsLead: "တိုင်းတာနိုင်သော ရလဒ်များအတွက် ဖန်တီးထားသော ကိရိယာများ။", smartGridDescription: "ဖြန့်ဝေထားသော စွမ်းအင်စနစ်များကို စောင့်ကြည့်ထိန်းချုပ်ခြင်း။", ecoFabDescription: "ထိရောက်သော ဆောက်လုပ်ရေးအတွက် သဘာဝပတ်ဝန်းကျင်ထိခိုက်မှုနည်းသော ပစ္စည်းများ။", alphaLinkDescription: "ချိတ်ဆက်အဖွဲ့များအတွက် ဒစ်ဂျစ်တယ်လုပ်ငန်းခွင်။", techSecureDescription: "အရေးကြီးလုပ်ငန်းများအတွက် လုံခြုံရေးနှင့် မြင်သာမှု။",
     agritech: "စိုက်ပျိုးမွေးမြူရေးနည်းပညာ", livestockProducts: "မွေးမြူရေးထုတ်ကုန်များ", livestockLead: "KT အစာဖြင့် မွေးမြူထားသော ကြက်ဥ၊ ကြက်သားနှင့် ကြက်ပေါက်စများ။", lsBroilerTitle: "အသားတိုးကြက်မျိုး", lsLayerTitle: "ဥစားကြက်မျိုး", lsEthnicTitle: "တိုင်းရင်းကြက်မျိုး", lsHychickTitle: "Hy-Chick ကြက်မျိုး", lsBreedName: "မျိုးစိတ်အမည်", lsOrigin: "မူလနိုင်ငံ", lsBenefits: "အားသာချက်များ", lsEthnicName: "တိုင်းရင်းကြက်မျိုး", lsOriginUSA: "အမေရိကန်", lsOriginFrance: "ပြင်သစ်", lsOriginMyanmar: "မြန်မာ", lsBenGrowth: "ကြီးထွားနှုန်း မြန်ဆန်ခြင်း", lsBenFcr: "အစာပြောင်းလဲနှုန်း (FCR) အလွန်ကောင်းမွန်ခြင်း", lsBenMeatYield: "အသားထွက်နှုန်း မြင့်မားခြင်း", lsBenBreast: "ရင်သားအသား ကြီးမားခြင်း", lsBenUniformity: "အရွယ်အစား ညီညာမှု ကောင်းမွန်ခြင်း", lsBenLivability: "အသက်ရှင်ရှင်သန်မှုနှုန်း ကောင်းမွန်ခြင်း", lsBenIntensive: "Intensive farming စနစ်နှင့် သင့်လျော်ခြင်း", lsBenProcessing: "ပြုပြင်ထုတ်လုပ်မှု ထွက်ရှိနှုန်း ကောင်းမွန်ခြင်း", lsBenEggProduction: "ဥထွက်နှုန်း မြင့်မားခြင်း", lsBenEggQuality: "ဥအရည်အသွေး ကောင်းမွန်ခြင်း", lsBenFeedEff: "အစာအသုံးချမှု ထိရောက်ခြင်း", lsBenAdapt: "ပတ်ဝန်းကျင်နှင့် လိုက်လျောညီထွေမှု ကောင်းမွန်ခြင်း", lsBenCalm: "အကျင့်စရိုက် ငြိမ်သက်ခြင်း", lsBenBrownEggs: "အညိုရောင် ဥကြီးများ ဥခြင်း", lsBenCycle: "ဥဥချိန် ကာလ ရှည်ကြာခြင်း", poultryFeed: "ကြက်စာနှင့် premix", poultryFeedDescription: "အသားစားကြက်နှင့် ဥစားကြက်များအတွက် အာဟာရမျှတမှု။", automatedFeeding: "အလိုအလျောက်အစာကျွေးစနစ်", automatedFeedingDescription: "အလေအလွင့်နှင့် လုပ်အားကို လျှော့ချနိုင်သော စနစ်များ။", farmHealth: "မွေးမြူရေးကျန်းမာရေးစောင့်ကြည့်မှု", farmHealthDescription: "မွေးမြူရေးဆုံးဖြတ်ချက်များအတွက် အစောပိုင်းအချက်ပြမှုများ။", startConversation: "ဆက်သွယ်စကားပြောရန်", agritechLead: "စျေးနှုန်းနှင့် မှာယူမှုအကြောင်း မေးမြန်းရန် ဖုန်းခေါ်ပါ။", contactUs: "ဆက်သွယ်ရန်", getInTouch: "ဆက်သွယ်ပါ", contactLead: "ကျွန်ုပ်တို့၏ အစာ၊ ကြက်ဥ၊ ကြက်သားနှင့် ကြက်ပေါက်စများအကြောင်း မေးမြန်းရန် ဖုန်းခေါ်ပါ။", phone: "ဖုန်း", ourLocations: "ကျွန်ုပ်တို့၏ တည်နေရာများ", locBellin: "ဘယ်လင်းစက်ရုံ", regionMandalay: "မန္တလေးတိုင်းဒေသကြီး", locShwebo: "ရွှေဘိုစက်မှုဇုန်", regionSagaing: "စစ်ကိုင်းတိုင်းဒေသကြီး", secureCompanyPortal: "လုံခြုံသောကုမ္ပဏီ Portal", emailAddress: "အီးမေးလ်", 
     securePortal: "လုံခြုံသော Portal", signIn: "ဝင်ရောက်ရန်", loginDescription: "ကုမ္ပဏီအကောင့်ဖြင့် ဆက်လက်လုပ်ဆောင်ပါ။", password: "စကားဝှက်", rememberMe: "မှတ်ထားရန်", needAccess: "ဝင်ရောက်ခွင့်လိုပါက စီမံခန့်ခွဲသူကို ဆက်သွယ်ပါ။", financePortal: "ဘဏ္ဍာရေး Portal", changePassword: "စကားဝှက်ပြောင်းရန်", shareholderPortal: "ရှယ်ယာရှင် Portal", signOut: "ထွက်ရန်", financialSummary: "ဘဏ္ဍာရေးအနှစ်ချုပ်", readOnlyDescription: "သင့်ဘဏ္ဍာရေးအချက်အလက်ကို ဖတ်ရှုရန်သာဖြစ်သည်။", liveLedger: "လက်ရှိမှတ်တမ်း", totalAmountMoney: "စုစုပေါင်းငွေ", cumulativeFunds: "စုစုပေါင်းရန်ပုံငွေ", currentFyRevenue: "လက်ရှိဘဏ္ဍာရေးနှစ်ဝင်ငွေ", yearToDate: "ယနေ့အထိ", previousFyRevenue: "ယခင်ဘဏ္ဍာရေးနှစ်ဝင်ငွေ", auditedFinalized: "စစ်ဆေးပြီး အတည်ပြုထားသည်", dueAmount: "ပေးရန်ငွေ", multiYearPerformance: "နှစ်စဉ်ရလဒ်များ", financialHistory: "ဘဏ္ဍာရေးမှတ်တမ်း", currency: "ငွေကြေး", financialYear: "ဘဏ္ဍာရေးနှစ်", revenue: "ဝင်ငွေ", status: "အခြေအနေ", importedRecords: "တင်သွင်းထားသောမှတ်တမ်းများ", myFinancialRecords: "ကျွန်ုပ်၏ဘဏ္ဍာရေးမှတ်တမ်းများ", paid: "ပေးပြီး", unpaid: "မပေးရသေး", noData: "အချက်အလက်မရှိပါ။",
-    adminPortal: "စီမံခန့်ခွဲသူ Portal", manageFinancialOverview: "ဘဏ္ဍာရေးအနှစ်ချုပ်စီမံရန်", changesVisible: "ပြောင်းလဲမှုများကို audit မှတ်တမ်းတွင် သိမ်းဆည်းသည်။", companySummary: "ကုမ္ပဏီအနှစ်ချုပ်", editCurrentValues: "လက်ရှိတန်ဖိုးများပြင်ရန်", totalCompanyFunds: "ကုမ္ပဏီရန်ပုံငွေစုစုပေါင်း", markDuePaid: "ပေးရန်ငွေပေးပြီးဟု မှတ်ရန်", saveFinancialValues: "ဘဏ္ဍာရေးတန်ဖိုးများသိမ်းရန်", newAccount: "အကောင့်အသစ်", createShareholder: "ရှယ်ယာရှင်ဖန်တီးရန်", displayName: "ပြသမည့်အမည်", temporaryPassword: "ယာယီစကားဝှက်", createShareholderAccount: "ရှယ်ယာရှင်အကောင့်ဖန်တီးရန်", csvImport: "CSV တင်သွင်းမှု", importFinancialData: "ဘဏ္ဍာရေးအချက်အလက်တင်သွင်းရန်", csvHelp: "ကော်လံများ: Email, DisplayName, TemporaryPassword, FinancialYear, TotalMoney, Revenue, DueAmount, IsDuePaid.", downloadTemplate: "နမူနာဒေါင်းလုဒ်", importCsv: "CSV တင်သွင်းရန်", accounts: "အကောင့်များ", currentUsers: "လက်ရှိအသုံးပြုသူများ", name: "အမည်", role: "အခန်းကဏ္ဍ", auditTrail: "Audit မှတ်တမ်း", recentChanges: "လတ်တလောပြောင်းလဲမှုများ", time: "အချိန်", action: "လုပ်ဆောင်ချက်", details: "အသေးစိတ်", accountSecurity: "အကောင့်လုံခြုံရေး", changePasswordTitle: "စကားဝှက်ပြောင်းရန်", currentPassword: "လက်ရှိစကားဝှက်", newPassword: "စကားဝှက်အသစ်", confirmNewPassword: "စကားဝှက်အသစ်အတည်ပြုရန်", updatePassword: "စကားဝှက်ပြောင်းရန်", accessDenied: "ဝင်ရောက်ခွင့်မရှိပါ", accessDeniedHeading: "ဤစာမျက်နှာကို ကြည့်ရှုခွင့်မရှိပါ။", accessDeniedDescription: "ပင်မစာမျက်နှာသို့ ပြန်သွားပါ သို့မဟုတ် အခြားအကောင့်ဖြင့် ဝင်ပါ။", returnHome: "ပင်မစာမျက်နှာသို့ပြန်ရန်"
+    adminPortal: "စီမံခန့်ခွဲသူ Portal", manageFinancialOverview: "ဘဏ္ဍာရေးအနှစ်ချုပ်စီမံရန်", changesVisible: "ပြောင်းလဲမှုများကို audit မှတ်တမ်းတွင် သိမ်းဆည်းသည်။", companySummary: "ကုမ္ပဏီအနှစ်ချုပ်", editCurrentValues: "လက်ရှိတန်ဖိုးများပြင်ရန်", totalCompanyFunds: "ကုမ္ပဏီရန်ပုံငွေစုစုပေါင်း", markDuePaid: "ပေးရန်ငွေပေးပြီးဟု မှတ်ရန်", saveFinancialValues: "ဘဏ္ဍာရေးတန်ဖိုးများသိမ်းရန်", newAccount: "အကောင့်အသစ်", createShareholder: "ရှယ်ယာရှင်ဖန်တီးရန်", displayName: "ပြသမည့်အမည်", temporaryPassword: "ယာယီစကားဝှက်", createShareholderAccount: "ရှယ်ယာရှင်အကောင့်ဖန်တီးရန်", csvImport: "CSV သို့မဟုတ် Excel တင်သွင်းမှု", importFinancialData: "ဘဏ္ဍာရေးအချက်အလက်တင်သွင်းရန်", csvHelp: "ကော်လံများ: MemberCode, Name, Branch, FinancialYear, TotalAmount, UpdatedRevenueAmount, TotalRevenue, CalculatedPercentage။", downloadTemplate: "Excel နမူနာဒေါင်းလုဒ်", importCsv: "CSV သို့မဟုတ် Excel တင်သွင်းရန်", accounts: "အကောင့်များ", currentUsers: "လက်ရှိအသုံးပြုသူများ", name: "အမည်", role: "အခန်းကဏ္ဍ", auditTrail: "Audit မှတ်တမ်း", recentChanges: "လတ်တလောပြောင်းလဲမှုများ", time: "အချိန်", action: "လုပ်ဆောင်ချက်", details: "အသေးစိတ်", accountSecurity: "အကောင့်လုံခြုံရေး", changePasswordTitle: "စကားဝှက်ပြောင်းရန်", currentPassword: "လက်ရှိစကားဝှက်", newPassword: "စကားဝှက်အသစ်", confirmNewPassword: "စကားဝှက်အသစ်အတည်ပြုရန်", updatePassword: "စကားဝှက်ပြောင်းရန်", accessDenied: "ဝင်ရောက်ခွင့်မရှိပါ", accessDeniedHeading: "ဤစာမျက်နှာကို ကြည့်ရှုခွင့်မရှိပါ။", accessDeniedDescription: "ပင်မစာမျက်နှာသို့ ပြန်သွားပါ သို့မဟုတ် အခြားအကောင့်ဖြင့် ဝင်ပါ။", returnHome: "ပင်မစာမျက်နှာသို့ပြန်ရန်"
   }
 };
 
@@ -29,7 +29,7 @@ const extraTranslations = {
     manageFinancialOverview: "Manage shareholder records",
     importFinancialData: "Import shareholder data",
     changesVisible: "Import CSV data and keep each financial-year snapshot.",
-    csvHelp: "Columns: MemberCode, Name, Branch, FinancialYear, TotalAmount, UpdatedRevenueAmount, TotalRevenue.",
+    csvHelp: "Columns: MemberCode, Name, Branch, FinancialYear, TotalAmount, UpdatedRevenueAmount, TotalRevenue, CalculatedPercentage.",
     username: "Username",
     records: "Records",
     currentRecords: "Current financial records",
@@ -53,6 +53,41 @@ const extraTranslations = {
     financialYearFilter: "Financial period",
     memberHistory: "Member history",
     memberHistoryDescription: "All financial-year records for this member.",
+    recordsMemberCode: "Member code",
+    recordsName: "Name",
+    recordsBranch: "Branch",
+    recordsPeriod: "Financial period",
+    recordsTotalAmount: "Total capital",
+    exportMemberCode: "Member code",
+    exportName: "Name",
+    exportBranch: "Branch",
+    exportPeriod: "Financial period",
+    exportTotalCapital: "Total capital",
+    historyExportName: "Name",
+    historyExportBranch: "Branch",
+    historyExportMemberCode: "MemberCode",
+    historyExportPeriod: "FY",
+    historyExportTotalAmount: "Total capital",
+    historyExportCalculationCapital: "Weekly profit calculation capital",
+    historyExportProfitPayment: "Profit payment",
+    historyExportRevenue: "Profit balance",
+    historyExportPercentage: "Calculated percentage",
+    exportHistory: "Export Excel",
+    recordsProfitBalance: "Profit balance",
+    recordsActions: "Actions",
+    recordsCurrentPaymentHeader: "Current week profit payment",
+    recordsPreviousPaymentHeader: "Previous week profit payment",
+    recordsCurrentCalculationCapital: "Current week profit calculation capital",
+    recordsCurrentBalanceHeader: "Current profit balance",
+    recordsPercentageSuffix: " (calculated percentage)",
+    exportRecords: "Export Excel",
+    searchRecords: "Search",
+    searchRecordsPlaceholder: "Name or branch",
+    historyProfitPayment: "Profit payment amount",
+    historyCalculationCapital: "Weekly profit calculation capital",
+    historyBalance: "Profit balance",
+    historyCalculatedPercentage: "Calculated percentage",
+    calculatedPercentage: "Calculated percentage",
     viewHistory: "View history",
     noFinancialYears: "No financial years"
   },
@@ -63,7 +98,7 @@ const extraTranslations = {
     manageFinancialOverview: "ရှယ်ယာရှင်မှတ်တမ်းများ စီမံရန်",
     importFinancialData: "ရှယ်ယာရှင်အချက်အလက် တင်သွင်းရန်",
     changesVisible: "CSV အချက်အလက်များကို တင်သွင်းပြီး ဘဏ္ဍာရေးနှစ်အလိုက် မှတ်တမ်းများကို သိမ်းဆည်းပါ။",
-    csvHelp: "ကော်လံများ: MemberCode, Name, Branch, FinancialYear, TotalAmount, UpdatedRevenueAmount, TotalRevenue။",
+    csvHelp: "ကော်လံများ: MemberCode, Name, Branch, FinancialYear, TotalAmount, UpdatedRevenueAmount, TotalRevenue, CalculatedPercentage။",
     username: "အသုံးပြုသူအမည်",
     records: "မှတ်တမ်းများ",
     currentRecords: "လက်ရှိဘဏ္ဍာရေးမှတ်တမ်းများ",
@@ -87,6 +122,41 @@ const extraTranslations = {
     financialYearFilter: "ဘဏ္ဍာရေးကာလ",
     memberHistory: "အဖွဲ့ဝင်မှတ်တမ်း",
     memberHistoryDescription: "ဤအဖွဲ့ဝင်၏ ဘဏ္ဍာရေးနှစ်အလိုက် မှတ်တမ်းများ။",
+    recordsMemberCode: "Member code",
+    recordsName: "အမည်",
+    recordsBranch: "Branch",
+    recordsPeriod: "အပတ်စဉ်",
+    recordsTotalAmount: "စုစုပေါင်းငွေရင်း",
+    exportMemberCode: "အဖွဲ့ဝင်ကုဒ်",
+    exportName: "အမည်",
+    exportBranch: "ဌာနခွဲ",
+    exportPeriod: "အပတ်စဉ်",
+    exportTotalCapital: "စုစုပေါင်းငွေရင်း",
+    historyExportName: "အမည်",
+    historyExportBranch: "ဌာနခွဲ",
+    historyExportMemberCode: "အဖွဲ့ဝင်ကုဒ်",
+    historyExportPeriod: "ဘဏ္ဍာရေးကာလ",
+    historyExportTotalAmount: "စုစုပေါင်းငွေရင်း",
+    historyExportCalculationCapital: "အပတ်အမြတ်တွက်ချက်ငွေရင်း",
+    historyExportProfitPayment: "အမြတ်ပေးငွေ",
+    historyExportRevenue: "အမြတ်လက်ကျန်",
+    historyExportPercentage: "တွက်ချက်ရာခိုင်နှုန်း",
+    exportHistory: "မှတ်တမ်း Excel ထုတ်ယူရန်",
+    recordsProfitBalance: "အမြတ်လက်ကျန်",
+    recordsActions: "Actions",
+    recordsCurrentPaymentHeader: "ယခုအပတ်အမြတ်ပေးငွေ",
+    recordsPreviousPaymentHeader: "ယခင်အပတ်အမြတ်ပေးငွေ",
+    recordsCurrentCalculationCapital: "ယခုအပတ်အမြတ်တွက်ချက်ငွေရင်း",
+    recordsCurrentBalanceHeader: "ယခုအမြတ်လက်ကျန်",
+    recordsPercentageSuffix: "(တွက်ချက်ရာခိုင်နှုန်း)",
+    exportRecords: "Excel ထုတ်ယူရန်",
+    searchRecords: "မှတ်တမ်းရှာရန်",
+    searchRecordsPlaceholder: "အမည် သို့မဟုတ် ဌာနခွဲဖြင့် ရှာရန်",
+    historyProfitPayment: "အမြတ်ပေးငွေ",
+    historyCalculationCapital: "အပတ်အမြတ်တွက်ချက်ငွေရင်း",
+    historyBalance: "အမြတ်လက်ကျန်",
+    historyCalculatedPercentage: "တွက်ချက်ရာခိုင်နှုန်း",
+    calculatedPercentage: "တွက်ချက်ရာခိုင်နှုန်း",
     viewHistory: "မှတ်တမ်းကြည့်ရန်",
     noFinancialYears: "ဘဏ္ဍာရေးနှစ် မရှိပါ"
   }
@@ -110,11 +180,15 @@ function applyTranslations() {
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
     element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
   });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    element.setAttribute("placeholder", t(element.dataset.i18nPlaceholder));
+  });
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.classList.toggle("active", button.dataset.language === state.culture);
   });
   const yearPlaceholder = document.querySelector("#financial-year-filter option[value='']");
   if (yearPlaceholder) yearPlaceholder.textContent = t("noFinancialYears");
+  updateFinancialRecordHeaders(selectedFinancialYear);
 }
 
 function setCulture(culture) {
@@ -145,6 +219,26 @@ async function currentUser() {
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[character]));
+}
+
+function downloadExcel(fileName, headers, rows, sheetName = "Records") {
+  if (window.XLSX) {
+    const worksheet = window.XLSX.utils.aoa_to_sheet([headers, ...rows]);
+    const workbook = window.XLSX.utils.book_new();
+    window.XLSX.utils.book_append_sheet(workbook, worksheet, sheetName.slice(0, 31));
+    window.XLSX.writeFile(workbook, fileName);
+    return;
+  }
+
+  const tableRows = [headers, ...rows].map((row) => `<tr>${row.map((value) => `<td>${escapeHtml(value)}</td>`).join("")}</tr>`).join("");
+  const fallbackHtml = `<!doctype html><html><head><meta charset="utf-8"></head><body><table>${tableRows}</table></body></html>`;
+  const fallbackName = fileName.replace(/\.xlsx$/i, ".xls");
+  const objectUrl = URL.createObjectURL(new Blob([fallbackHtml], { type: "application/vnd.ms-excel" }));
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = fallbackName;
+  link.click();
+  URL.revokeObjectURL(objectUrl);
 }
 
 function formatDate(value) {
@@ -214,6 +308,8 @@ async function requireUser(role) {
 
 let adminRecords = [];
 let selectedFinancialYear = null;
+let memberHistoryRecords = [];
+let memberHistoryMemberCode = "";
 
 async function setupAdmin() {
   if (document.body.dataset.page !== "admin") return;
@@ -224,9 +320,15 @@ async function setupAdmin() {
   if (!user) return;
 
   const financialYearFilter = document.getElementById("financial-year-filter");
-  const visibleRecords = () => selectedFinancialYear
-    ? adminRecords.filter((record) => record.financialYear === selectedFinancialYear)
-    : [];
+  const recordsSearch = document.getElementById("records-search");
+  const visibleRecords = () => {
+    const searchTerm = recordsSearch?.value.trim().toLocaleLowerCase() || "";
+    return selectedFinancialYear
+      ? adminRecords.filter((record) => record.financialYear === selectedFinancialYear && (!searchTerm ||
+          String(record.name || "").toLocaleLowerCase().includes(searchTerm) ||
+          String(record.branch || "").toLocaleLowerCase().includes(searchTerm)))
+      : [];
+  };
 
   const refreshFinancialYearFilter = () => {
     if (!financialYearFilter) return;
@@ -237,6 +339,7 @@ async function setupAdmin() {
       ? years.map((year) => `<option value="${escapeHtml(year)}">${escapeHtml(year)}</option>`).join("")
       : `<option value="">${escapeHtml(t("noFinancialYears"))}</option>`;
     financialYearFilter.value = selectedFinancialYear;
+    updateFinancialRecordHeaders(selectedFinancialYear);
   };
 
   const refreshRecords = async () => {
@@ -256,10 +359,37 @@ async function setupAdmin() {
   document.getElementById("record-modal-cancel")?.addEventListener("click", closeRecordModal);
   financialYearFilter?.addEventListener("change", (event) => {
     selectedFinancialYear = event.target.value;
+    updateFinancialRecordHeaders(selectedFinancialYear);
     renderFinancialRecords(visibleRecords());
   });
+  recordsSearch?.addEventListener("input", () => renderFinancialRecords(visibleRecords()));
   document.getElementById("member-history-close")?.addEventListener("click", closeMemberHistoryModal);
   document.getElementById("member-history-cancel")?.addEventListener("click", closeMemberHistoryModal);
+  document.getElementById("export-member-history")?.addEventListener("click", () => {
+    const headers = [
+      t("historyExportName"),
+      t("historyExportBranch"),
+      t("historyExportMemberCode"),
+      t("historyExportPeriod"),
+      t("historyExportTotalAmount"),
+      t("historyExportCalculationCapital"),
+      t("historyExportPercentage"),
+      t("historyExportProfitPayment"),
+      t("historyExportRevenue"),
+    ];
+    const rows = memberHistoryRecords.map((record) => [
+      record.name,
+      record.branch,
+      record.memberCode,
+      record.financialYear,
+      record.totalAmount,
+      record.totalAmount,
+      `${record.calculatedPercentage ?? 0}%`,
+      record.updatedRevenueAmount,
+      record.totalRevenue
+    ]);
+    downloadExcel(`history-${memberHistoryMemberCode || "member"}.xlsx`, headers, rows, "History");
+  });
   document.getElementById("member-history-table")?.addEventListener("click", (event) => {
     const editButton = event.target.closest("[data-history-edit]");
     if (!editButton) return;
@@ -328,12 +458,46 @@ async function setupAdmin() {
   });
 
   document.getElementById("csv-template").addEventListener("click", () => {
-    const csv = "MemberCode,Name,Branch,FinancialYear,TotalAmount,UpdatedRevenueAmount,TotalRevenue\nKT-0001,Example Member,Mandalay,2026-04,100000,50000,50000\nKT-0001,Example Member,Mandalay,2026-10,100000,80000,80000\n";
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    link.download = "financial-import-template.csv";
-    link.click();
-    URL.revokeObjectURL(link.href);
+    const headers = ["MemberCode", "Name", "Branch", "FinancialYear", "TotalAmount", "UpdatedRevenueAmount", "TotalRevenue", "CalculatedPercentage"];
+    const rows = [
+      ["KT-0001", "Example Member", "Mandalay", "2026-04", 100000, 50000, 50000, 15],
+      ["KT-0001", "Example Member", "Mandalay", "2026-10", 100000, 80000, 80000, 15]
+    ];
+    downloadExcel("financial-import-template.xlsx", headers, rows, "Import");
+  });
+
+  document.getElementById("export-records")?.addEventListener("click", () => {
+    const previousPeriod = previousFinancialPeriod(selectedFinancialYear);
+    const previousRecords = new Map(adminRecords
+      .filter((record) => record.financialYear === previousPeriod)
+      .map((record) => [record.memberCode, record]));
+    const headerLabels = financialRecordHeaderLabels(selectedFinancialYear);
+    const headers = [
+      t("exportMemberCode"),
+      t("exportName"),
+      t("exportBranch"),
+      t("exportPeriod"),
+      t("exportTotalCapital"),
+      headerLabels.current,
+      headerLabels.previous,
+      t("recordsCurrentCalculationCapital"),
+      headerLabels.balance
+    ];
+    const rows = visibleRecords().map((record) => {
+      const previousRecord = previousRecords.get(record.memberCode);
+      return [
+        record.memberCode,
+        record.name,
+        record.branch,
+        record.financialYear,
+        record.totalAmount,
+        record.updatedRevenueAmount,
+        previousRecord?.updatedRevenueAmount ?? "—",
+        record.totalAmount,
+        record.totalRevenue
+      ];
+    });
+    downloadExcel(`shareholder-records-${selectedFinancialYear || "selected-period"}.xlsx`, headers, rows, "Records");
   });
 }
 
@@ -352,6 +516,7 @@ async function openRecordModal(record = null) {
   document.getElementById("record-total-amount").value = record?.totalAmount ?? 0;
   document.getElementById("record-updated-revenue").value = record?.updatedRevenueAmount ?? 0;
   document.getElementById("record-total-revenue").value = record?.totalRevenue ?? 0;
+  document.getElementById("record-calculated-percentage").value = record?.calculatedPercentage ?? 15;
   document.getElementById("record-modal-title").textContent = t(record ? "editRecord" : "addRecord");
   showMessage("record-form-error", "");
   if (typeof modal.showModal === "function") modal.showModal();
@@ -384,9 +549,16 @@ function openMemberHistory(memberCode) {
   const records = adminRecords
     .filter((record) => record.memberCode === memberCode)
     .sort((left, right) => right.financialYear.localeCompare(left.financialYear, undefined, { numeric: true }));
-  const editLabel = escapeHtml(t("editRecord"));
-  document.getElementById("member-history-title").textContent = `${t("memberHistory")}: ${memberCode}`;
-  table.innerHTML = records.map((record) => `<tr><td>${escapeHtml(record.financialYear)}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.updatedRevenueAmount || 0).toLocaleString()}</td><td>${Number(record.totalRevenue || 0).toLocaleString()}</td><td>${escapeHtml(record.name)}</td><td>${escapeHtml(record.branch)}</td><td><button class="icon-button" type="button" data-history-edit="${escapeHtml(record.id)}" title="${editLabel}" aria-label="${editLabel}"><span aria-hidden="true">✎</span></button></td></tr>`).join("") || `<tr><td colspan="7">${escapeHtml(t("noData"))}</td></tr>`;
+  memberHistoryRecords = records;
+  memberHistoryMemberCode = memberCode;
+  const memberName = records[0]?.name || "";
+  const memberBranch = records[0]?.branch || "";
+  document.getElementById("member-history-title").textContent = [memberCode, memberName, memberBranch]
+    .filter(Boolean)
+    .join(" - ");
+  table.innerHTML = records.map((record) => {
+    return `<tr><td>${escapeHtml(record.financialYear)}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.calculatedPercentage || 0).toLocaleString()}%</td><td>${Number(record.updatedRevenueAmount || 0).toLocaleString()}</td><td>${Number(record.totalRevenue || 0).toLocaleString()}</td></tr>`;
+  }).join("") || `<tr><td colspan="6">${escapeHtml(t("noData"))}</td></tr>`;
   if (typeof modal.showModal === "function") modal.showModal();
   else modal.setAttribute("open", "");
 }
@@ -406,8 +578,63 @@ function readRecordForm() {
     financialYear: document.getElementById("record-financial-year").value,
     totalAmount: Number(document.getElementById("record-total-amount").value || 0),
     updatedRevenueAmount: Number(document.getElementById("record-updated-revenue").value || 0),
-    totalRevenue: Number(document.getElementById("record-total-revenue").value || 0)
+    totalRevenue: Number(document.getElementById("record-total-revenue").value || 0),
+    calculatedPercentage: Number(document.getElementById("record-calculated-percentage").value || 0)
   };
+}
+
+function shortFinancialPeriod(value) {
+  const match = /^(\d{4})-(\d{2})$/.exec(String(value || ""));
+  return match ? `${Number(match[2])}/${match[1].slice(-2)}` : String(value || "");
+}
+
+function previousFinancialPeriod(value) {
+  const match = /^(\d{4})-(\d{2})$/.exec(String(value || ""));
+  if (!match) return "";
+  let year = Number(match[1]);
+  let month = Number(match[2]) - 6;
+  if (month <= 0) {
+    month += 12;
+    year -= 1;
+  }
+  return `${year}-${String(month).padStart(2, "0")}`;
+}
+
+function storedPercentageLabel(period) {
+  const record = adminRecords.find((item) => item.financialYear === period);
+  if (!record || record.calculatedPercentage === null || record.calculatedPercentage === undefined) {
+    return t("recordsPercentageSuffix");
+  }
+  const percentage = Number(record.calculatedPercentage);
+  return Number.isFinite(percentage)
+    ? `(${percentage.toLocaleString(state.culture === "my-MM" ? "my-MM" : "en-US")}%)`
+    : t("recordsPercentageSuffix");
+}
+
+function financialRecordHeaderLabels(selectedPeriod) {
+  const previousPeriod = previousFinancialPeriod(selectedPeriod);
+  const currentPercentage = storedPercentageLabel(selectedPeriod);
+  const previousPercentage = storedPercentageLabel(previousPeriod);
+  return {
+    current: selectedPeriod
+      ? `${t("recordsCurrentPaymentHeader")}(${shortFinancialPeriod(selectedPeriod)})${currentPercentage}`
+      : `${t("recordsCurrentPaymentHeader")}${currentPercentage}`,
+    previous: previousPeriod
+      ? `${t("recordsPreviousPaymentHeader")}(${shortFinancialPeriod(previousPeriod)})${previousPercentage}`
+      : `${t("recordsPreviousPaymentHeader")}${previousPercentage}`,
+    balance: `${t("recordsCurrentBalanceHeader")}${currentPercentage}`
+  };
+}
+
+function updateFinancialRecordHeaders(selectedPeriod) {
+  const currentHeader = document.getElementById("current-profit-header");
+  const previousHeader = document.getElementById("previous-profit-header");
+  const currentBalanceHeader = document.getElementById("current-balance-header");
+  if (!currentHeader || !previousHeader || !currentBalanceHeader) return;
+  const labels = financialRecordHeaderLabels(selectedPeriod);
+  currentHeader.textContent = labels.current;
+  previousHeader.textContent = labels.previous;
+  currentBalanceHeader.textContent = labels.balance;
 }
 
 function renderFinancialRecords(records) {
@@ -416,7 +643,17 @@ function renderFinancialRecords(records) {
   const editLabel = escapeHtml(t("editRecord"));
   const deleteLabel = escapeHtml(t("deleteRecord"));
   const historyLabel = escapeHtml(t("viewHistory"));
-  table.innerHTML = records.map((record) => `<tr><td>${escapeHtml(record.memberCode)}</td><td>${escapeHtml(record.name)}</td><td>${escapeHtml(record.branch)}</td><td>${escapeHtml(record.financialYear)}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.updatedRevenueAmount || 0).toLocaleString()}</td><td>${Number(record.totalRevenue || 0).toLocaleString()}</td><td><div class="record-actions"><button class="icon-button" type="button" data-record-history="${escapeHtml(record.memberCode)}" title="${historyLabel}" aria-label="${historyLabel}"><span aria-hidden="true">◷</span></button><button class="icon-button" type="button" data-record-edit="${escapeHtml(record.id)}" title="${editLabel}" aria-label="${editLabel}"><span aria-hidden="true">✎</span></button><button class="icon-button icon-button-danger" type="button" data-record-delete="${escapeHtml(record.id)}" title="${deleteLabel}" aria-label="${deleteLabel}"><span aria-hidden="true">🗑</span></button></div></td></tr>`).join("") || `<tr><td colspan="8">${escapeHtml(t("noData"))}</td></tr>`;
+  const previousPeriod = previousFinancialPeriod(selectedFinancialYear);
+  const previousRecords = new Map(adminRecords
+    .filter((record) => record.financialYear === previousPeriod)
+    .map((record) => [record.memberCode, record]));
+  table.innerHTML = records.map((record) => {
+    const previousRecord = previousRecords.get(record.memberCode);
+    const previousBalance = previousRecord
+      ? Number(previousRecord.updatedRevenueAmount || 0).toLocaleString()
+      : "—";
+    return `<tr><td>${escapeHtml(record.memberCode)}</td><td>${escapeHtml(record.name)}</td><td>${escapeHtml(record.branch)}</td><td>${escapeHtml(record.financialYear)}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.updatedRevenueAmount || 0).toLocaleString()}</td><td>${previousBalance}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.totalRevenue || 0).toLocaleString()}</td><td><div class="record-actions"><button class="icon-button" type="button" data-record-history="${escapeHtml(record.memberCode)}" title="${historyLabel}" aria-label="${historyLabel}"><span aria-hidden="true">◷</span></button><button class="icon-button" type="button" data-record-edit="${escapeHtml(record.id)}" title="${editLabel}" aria-label="${editLabel}"><span aria-hidden="true">✎</span></button><button class="icon-button icon-button-danger" type="button" data-record-delete="${escapeHtml(record.id)}" title="${deleteLabel}" aria-label="${deleteLabel}"><span aria-hidden="true">🗑</span></button></div></td></tr>`;
+  }).join("") || `<tr><td colspan="10">${escapeHtml(t("noData"))}</td></tr>`;
 }
 
 async function setupPasswordChange() {

@@ -20,6 +20,7 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         builder.Entity<FinancialRecord>().Property(x => x.TotalAmount).HasPrecision(18, 2);
         builder.Entity<FinancialRecord>().Property(x => x.UpdatedRevenueAmount).HasPrecision(18, 2);
         builder.Entity<FinancialRecord>().Property(x => x.TotalRevenue).HasPrecision(18, 2);
+        builder.Entity<FinancialRecord>().Property(x => x.CalculatedPercentage).HasPrecision(5, 2);
         builder.Entity<FinancialRecord>()
             .HasIndex(x => new { x.MemberCode, x.FinancialYear })
             .IsUnique();

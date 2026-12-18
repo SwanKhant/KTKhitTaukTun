@@ -52,6 +52,7 @@ public static class SeedData
                     TotalAmount = 100_000m,
                     UpdatedRevenueAmount = 80_000m,
                     TotalRevenue = 80_000m,
+                    CalculatedPercentage = 15m,
                     ImportedAtUtc = DateTime.UtcNow,
                     ImportedByUserId = admin.Id
                 };
@@ -61,10 +62,27 @@ public static class SeedData
             {
                 octoberRecord.FinancialYear = "2026-10";
                 octoberRecord.Branch = "Mandalay";
+                if (octoberRecord.TotalAmount == 0)
+                {
+                    octoberRecord.TotalAmount = 100_000m;
+                }
+                if (octoberRecord.UpdatedRevenueAmount == 0)
+                {
+                    octoberRecord.UpdatedRevenueAmount = 80_000m;
+                }
+                if (octoberRecord.TotalRevenue == 0)
+                {
+                    octoberRecord.TotalRevenue = 80_000m;
+                }
+                if (octoberRecord.CalculatedPercentage == 0)
+                {
+                    octoberRecord.CalculatedPercentage = 15m;
+                }
             }
 
-            if (!await database.FinancialRecords.AnyAsync(x =>
-                    x.MemberCode == "EXAMPLE-001" && x.FinancialYear == "2026-04"))
+            var aprilRecord = await database.FinancialRecords.SingleOrDefaultAsync(x =>
+                x.MemberCode == "EXAMPLE-001" && x.FinancialYear == "2026-04");
+            if (aprilRecord is null)
             {
                 database.FinancialRecords.Add(new FinancialRecord
                 {
@@ -75,9 +93,68 @@ public static class SeedData
                     TotalAmount = 100_000m,
                     UpdatedRevenueAmount = 50_000m,
                     TotalRevenue = 50_000m,
+                    CalculatedPercentage = 15m,
                     ImportedAtUtc = DateTime.UtcNow,
                     ImportedByUserId = admin.Id
                 });
+            }
+            else
+            {
+                if (aprilRecord.TotalAmount == 0)
+                {
+                    aprilRecord.TotalAmount = 100_000m;
+                }
+                if (aprilRecord.UpdatedRevenueAmount == 0)
+                {
+                    aprilRecord.UpdatedRevenueAmount = 50_000m;
+                }
+                if (aprilRecord.TotalRevenue == 0)
+                {
+                    aprilRecord.TotalRevenue = 50_000m;
+                }
+                if (aprilRecord.CalculatedPercentage == 0)
+                {
+                    aprilRecord.CalculatedPercentage = 15m;
+                }
+            }
+
+            var secondExampleRecord = await database.FinancialRecords.SingleOrDefaultAsync(x =>
+                x.MemberCode == "EXAMPLE-002" && x.FinancialYear == "2026-10");
+            if (secondExampleRecord is null)
+            {
+                database.FinancialRecords.Add(new FinancialRecord
+                {
+                    MemberCode = "EXAMPLE-002",
+                    Name = "Second Example Member",
+                    Branch = "Yangon",
+                    FinancialYear = "2026-10",
+                    TotalAmount = 150_000m,
+                    UpdatedRevenueAmount = 120_000m,
+                    TotalRevenue = 120_000m,
+                    CalculatedPercentage = 15m,
+                    ImportedAtUtc = DateTime.UtcNow,
+                    ImportedByUserId = admin.Id
+                });
+            }
+            else
+            {
+                secondExampleRecord.Name = "Second Example Member";
+                secondExampleRecord.Branch = "Yangon";
+                if (secondExampleRecord.TotalAmount == 0)
+                {
+                    secondExampleRecord.TotalAmount = 150_000m;
+                }
+                if (secondExampleRecord.UpdatedRevenueAmount == 0)
+                {
+                    secondExampleRecord.UpdatedRevenueAmount = 120_000m;
+                }
+                if (secondExampleRecord.TotalRevenue == 0)
+                {
+                    secondExampleRecord.TotalRevenue = 120_000m;
+                }
+                secondExampleRecord.CalculatedPercentage = secondExampleRecord.CalculatedPercentage == 0
+                    ? 15m
+                    : secondExampleRecord.CalculatedPercentage;
             }
 
             await database.SaveChangesAsync();
@@ -93,6 +170,11 @@ public static class SeedData
             ADD COLUMN IF NOT EXISTS "FinancialYear" text NOT NULL DEFAULT '2026';
             ALTER TABLE "FinancialRecords"
             ADD COLUMN IF NOT EXISTS "Branch" text NOT NULL DEFAULT '';
+            ALTER TABLE "FinancialRecords"
+            ADD COLUMN IF NOT EXISTS "CalculatedPercentage" numeric(5,2) NOT NULL DEFAULT 0;
+            UPDATE "FinancialRecords"
+            SET "CalculatedPercentage" = 15
+            WHERE "CalculatedPercentage" = 0;
             UPDATE "FinancialRecords"
             SET "Branch" = 'Mandalay'
             WHERE "MemberCode" = 'EXAMPLE-001' AND COALESCE("Branch", '') = '';

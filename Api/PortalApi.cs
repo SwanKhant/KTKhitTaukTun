@@ -1,5 +1,8 @@
+using System.IO.Compression;
 using System.Globalization;
 using System.Security.Claims;
+using System.Xml;
+using System.Xml.Linq;
 using KhittoktunPortal.Data;
 using KhittoktunPortal.Models;
 using Microsoft.AspNetCore.Authentication;
@@ -256,6 +259,7 @@ public static class PortalApi
         record.TotalAmount = request.TotalAmount;
         record.UpdatedRevenueAmount = request.UpdatedRevenueAmount;
         record.TotalRevenue = request.TotalRevenue;
+        record.CalculatedPercentage = request.CalculatedPercentage;
         record.ImportedAtUtc = DateTime.UtcNow;
         record.ImportedByUserId = currentUserId.Value;
         await database.SaveChangesAsync();
@@ -338,6 +342,7 @@ public static class PortalApi
         record.TotalAmount = request.TotalAmount;
         record.UpdatedRevenueAmount = request.UpdatedRevenueAmount;
         record.TotalRevenue = request.TotalRevenue;
+        record.CalculatedPercentage = request.CalculatedPercentage;
     }
 
     private static async Task<string> NextMemberCodeAsync(ApplicationDbContext database)
@@ -373,13 +378,31 @@ public static class PortalApi
         var file = form.Files.GetFile("file");
         if (file is null || file.Length == 0)
         {
-            return Results.BadRequest(new { message = "Choose a CSV file first." });
+            return Results.BadRequest(new { message = "Choose a CSV or Excel (.xlsx) file first." });
         }
 
-        var rows = await CsvReader.ReadAsync(file.OpenReadStream());
+        var extension = Path.GetExtension(file.FileName);
+        if (!extension.Equals(".csv", StringComparison.OrdinalIgnoreCase) &&
+            !extension.Equals(".xlsx", StringComparison.OrdinalIgnoreCase))
+        {
+            return Results.BadRequest(new { message = "Only CSV and Excel (.xlsx) files are supported." });
+        }
+
+        List<Dictionary<string, string>> rows;
+        try
+        {
+            rows = extension.Equals(".xlsx", StringComparison.OrdinalIgnoreCase)
+                ? await SpreadsheetReader.ReadAsync(file.OpenReadStream())
+                : await CsvReader.ReadAsync(file.OpenReadStream());
+        }
+        catch (Exception exception) when (exception is InvalidDataException or XmlException)
+        {
+            return Results.BadRequest(new { message = $"The uploaded file could not be read: {exception.Message}" });
+        }
+
         if (rows.Count == 0)
         {
-            return Results.BadRequest(new { message = "The CSV file has no data rows." });
+            return Results.BadRequest(new { message = "The CSV or Excel file has no data rows." });
         }
 
         var currentUserId = CurrentUserId(principal);
@@ -395,10 +418,10 @@ public static class PortalApi
         {
             foreach (var row in rows)
             {
-                var memberCode = Required(row, "MemberCode", "Code", "Id");
-                var name = Required(row, "Name", "DisplayName");
-                var branch = Required(row, "Branch", "Location");
-                var financialYear = NormalizeFinancialPeriod(Required(row, "FinancialYear", "FY"));
+                var memberCode = Required(row, "MemberCode", "Code", "Id", "အဖွဲ့ဝင်ကုဒ်");
+                var name = Required(row, "Name", "DisplayName", "အမည်");
+                var branch = Required(row, "Branch", "Location", "ဌာနခွဲ");
+                var financialYear = NormalizeFinancialPeriod(Required(row, "FinancialYear", "FY", "ဘဏ္ဍာရေးကာလ", "အပတ်စဉ်"));
 
                 var record = await database.FinancialRecords.SingleOrDefaultAsync(x =>
                     x.MemberCode == memberCode &&
@@ -416,9 +439,10 @@ public static class PortalApi
 
                 record.Name = name;
                 record.Branch = branch;
-                record.TotalAmount = DecimalValue(row, "TotalAmount", "TotalMoney");
-                record.UpdatedRevenueAmount = DecimalValue(row, "UpdatedRevenueAmount", "UpdatedRevenue", "Revenue");
-                record.TotalRevenue = DecimalValue(row, "TotalRevenue", "Revenue", "OctoberRevenue");
+                record.TotalAmount = DecimalValue(row, "TotalAmount", "TotalMoney", "စုစုပေါင်းငွေ", "စုစုပေါင်းငွေရင်း");
+                record.UpdatedRevenueAmount = DecimalValue(row, "UpdatedRevenueAmount", "UpdatedRevenue", "Revenue", "အမြတ်ပေးငွေ");
+                record.TotalRevenue = DecimalValue(row, "TotalRevenue", "Revenue", "OctoberRevenue", "ဝင်ငွေစုစုပေါင်း", "အမြတ်လက်ကျန်");
+                record.CalculatedPercentage = RequiredDecimalValue(row, "CalculatedPercentage", "CalculationPercentage", "Percentage", "တွက်ချက်ရာခိုင်နှုန်း");
                 record.ImportedAtUtc = DateTime.UtcNow;
                 record.ImportedByUserId = currentUserId.Value;
                 imported++;
@@ -456,7 +480,7 @@ public static class PortalApi
         var value = Value(row, new[] { key }.Concat(aliases).ToArray());
         if (string.IsNullOrWhiteSpace(value))
         {
-            throw new InvalidOperationException($"CSV column '{key}' is required.");
+            throw new InvalidOperationException($"Import column '{key}' is required.");
         }
 
         return value.Trim();
@@ -480,7 +504,17 @@ public static class PortalApi
         var value = Value(row, keys);
         return string.IsNullOrWhiteSpace(value)
             ? 0
-            : decimal.Parse(value, NumberStyles.Number, CultureInfo.InvariantCulture);
+            : ParseDecimal(value);
+    }
+
+    private static decimal RequiredDecimalValue(IReadOnlyDictionary<string, string> row, string key, params string[] aliases)
+    {
+        return ParseDecimal(Required(row, key, aliases));
+    }
+
+    private static decimal ParseDecimal(string value)
+    {
+        return decimal.Parse(value.Trim().TrimEnd('%'), NumberStyles.Number, CultureInfo.InvariantCulture);
     }
 
     private sealed record LoginRequest(string Username, string Password, bool RememberMe = false);
@@ -492,7 +526,145 @@ public static class PortalApi
         string FinancialYear,
         decimal TotalAmount,
         decimal UpdatedRevenueAmount,
-        decimal TotalRevenue);
+        decimal TotalRevenue,
+        decimal CalculatedPercentage);
+
+    private static class SpreadsheetReader
+    {
+        public static async Task<List<Dictionary<string, string>>> ReadAsync(Stream stream)
+        {
+            using var archive = new ZipArchive(stream, ZipArchiveMode.Read);
+            var sharedStrings = await ReadSharedStringsAsync(archive);
+            var worksheet = archive.Entries.FirstOrDefault(entry =>
+                entry.FullName.StartsWith("xl/worksheets/", StringComparison.OrdinalIgnoreCase) &&
+                entry.FullName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase));
+
+            if (worksheet is null)
+            {
+                throw new InvalidDataException("The Excel workbook does not contain a worksheet.");
+            }
+
+            using var worksheetStream = worksheet.Open();
+            var document = await XDocument.LoadAsync(worksheetStream, LoadOptions.None, CancellationToken.None);
+            var rawRows = document.Descendants()
+                .Where(element => element.Name.LocalName == "row")
+                .Select(row => ReadRow(row, sharedStrings))
+                .Where(row => row.Count > 0)
+                .ToList();
+
+            if (rawRows.Count < 2)
+            {
+                return [];
+            }
+
+            var headers = rawRows[0]
+                .OrderBy(cell => cell.Key)
+                .Select(cell => (Column: cell.Key, Header: cell.Value.Trim()))
+                .Where(cell => !string.IsNullOrWhiteSpace(cell.Header))
+                .ToList();
+
+            var rows = new List<Dictionary<string, string>>();
+            foreach (var rawRow in rawRows.Skip(1))
+            {
+                var row = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var header in headers)
+                {
+                    row[header.Header] = rawRow.TryGetValue(header.Column, out var value)
+                        ? value.Trim()
+                        : string.Empty;
+                }
+
+                if (row.Values.Any(value => !string.IsNullOrWhiteSpace(value)))
+                {
+                    rows.Add(row);
+                }
+            }
+
+            return rows;
+        }
+
+        private static async Task<List<string>> ReadSharedStringsAsync(ZipArchive archive)
+        {
+            var entry = archive.Entries.FirstOrDefault(item =>
+                item.FullName.Equals("xl/sharedStrings.xml", StringComparison.OrdinalIgnoreCase));
+            if (entry is null)
+            {
+                return [];
+            }
+
+            using var stream = entry.Open();
+            var document = await XDocument.LoadAsync(stream, LoadOptions.None, CancellationToken.None);
+            return document.Descendants()
+                .Where(element => element.Name.LocalName == "si")
+                .Select(item => string.Concat(item.Descendants()
+                    .Where(element => element.Name.LocalName == "t")
+                    .Select(element => element.Value)))
+                .ToList();
+        }
+
+        private static Dictionary<int, string> ReadRow(
+            XElement row,
+            IReadOnlyList<string> sharedStrings)
+        {
+            var values = new Dictionary<int, string>();
+            var nextColumn = 0;
+
+            foreach (var cell in row.Elements().Where(element => element.Name.LocalName == "c"))
+            {
+                var column = ColumnIndex(cell.Attribute("r")?.Value) ?? nextColumn;
+                values[column] = ReadCell(cell, sharedStrings);
+                nextColumn = column + 1;
+            }
+
+            return values;
+        }
+
+        private static string ReadCell(XElement cell, IReadOnlyList<string> sharedStrings)
+        {
+            var type = cell.Attribute("t")?.Value;
+            if (string.Equals(type, "inlineStr", StringComparison.OrdinalIgnoreCase))
+            {
+                return string.Concat(cell.Descendants()
+                    .Where(element => element.Name.LocalName == "t")
+                    .Select(element => element.Value));
+            }
+
+            var value = cell.Descendants()
+                .FirstOrDefault(element => element.Name.LocalName is "v" or "t")?.Value ?? string.Empty;
+
+            if (string.Equals(type, "s", StringComparison.OrdinalIgnoreCase) &&
+                int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var sharedIndex) &&
+                sharedIndex >= 0 && sharedIndex < sharedStrings.Count)
+            {
+                return sharedStrings[sharedIndex];
+            }
+
+            return value;
+        }
+
+        private static int? ColumnIndex(string? cellReference)
+        {
+            if (string.IsNullOrWhiteSpace(cellReference))
+            {
+                return null;
+            }
+
+            var index = 0;
+            var hasLetters = false;
+            foreach (var character in cellReference)
+            {
+                if (character is < 'A' or > 'Z' && character is < 'a' or > 'z')
+                {
+                    break;
+                }
+
+                hasLetters = true;
+                index = (index * 26) + (char.ToUpperInvariant(character) - 'A' + 1);
+            }
+
+            return hasLetters ? index - 1 : null;
+        }
+    }
 
     private static class CsvReader
     {

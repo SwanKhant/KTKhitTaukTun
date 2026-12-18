@@ -10,6 +10,7 @@ public sealed class FinancialRecord
     public decimal TotalAmount { get; set; }
     public decimal UpdatedRevenueAmount { get; set; }
     public decimal TotalRevenue { get; set; }
+    public decimal CalculatedPercentage { get; set; }
     public DateTime ImportedAtUtc { get; set; }
     public int ImportedByUserId { get; set; }
     public LoginUser? ImportedByUser { get; set; }
