@@ -269,7 +269,7 @@
       record.updatedRevenueAmount,
       record.totalRevenue
     ]);
-    downloadExcel(`demo-history-${state.historyMemberCode || "member"}.xlsx`, headers, rows, "History");
+    downloadExcel(`demo-history-${state.historyMemberCode || "member"}.xlsx`, headers, rows, "MemberHistory");
   }
 
   function importValue(row, keys) {

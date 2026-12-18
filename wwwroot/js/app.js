@@ -389,7 +389,7 @@ async function setupAdmin() {
       record.updatedRevenueAmount,
       record.totalRevenue
     ]);
-    downloadExcel(`history-${memberHistoryMemberCode || "member"}.xlsx`, headers, rows, "History");
+    downloadExcel(`history-${memberHistoryMemberCode || "member"}.xlsx`, headers, rows, "MemberHistory");
   });
   document.getElementById("member-history-table")?.addEventListener("click", (event) => {
     const editButton = event.target.closest("[data-history-edit]");
