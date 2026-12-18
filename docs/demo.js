@@ -260,8 +260,11 @@
   }
 
   function exportHistory() {
-    const headers = [t("financialPeriod"), t("totalCapital"), t("calculationCapital"), t("calculatedPercentage"), t("profitPayment"), demoHistoryBalanceLabel(state.historyRecords[0]?.calculatedPercentage)];
+    const headers = [t("memberCode"), t("name"), t("branch"), t("financialPeriod"), t("totalCapital"), t("calculationCapital"), t("calculatedPercentage"), t("profitPayment"), demoHistoryBalanceLabel(state.historyRecords[0]?.calculatedPercentage)];
     const rows = state.historyRecords.map((record) => [
+      record.memberCode,
+      record.name,
+      record.branch,
       record.financialYear,
       record.totalAmount,
       record.totalAmount,

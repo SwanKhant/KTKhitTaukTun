@@ -426,9 +426,9 @@ async function setupAdmin() {
   document.getElementById("member-history-cancel")?.addEventListener("click", closeMemberHistoryModal);
   document.getElementById("export-member-history")?.addEventListener("click", () => {
     const headers = [
+      t("historyExportMemberCode"),
       t("historyExportName"),
       t("historyExportBranch"),
-      t("historyExportMemberCode"),
       t("historyExportPeriod"),
       t("historyExportTotalAmount"),
       t("historyExportCalculationCapital"),
@@ -437,9 +437,9 @@ async function setupAdmin() {
       historyBalanceHeaderLabel(memberHistoryRecords[0]?.calculatedPercentage),
     ];
     const rows = memberHistoryRecords.map((record) => [
+      record.memberCode,
       record.name,
       record.branch,
-      record.memberCode,
       record.financialYear,
       record.totalAmount,
       record.totalAmount,
