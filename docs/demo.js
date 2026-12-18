@@ -15,6 +15,8 @@
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const t = (key) => translations[state.language]?.[key] || translations.en[key] || key;
+  translations.en.historyProfitBalance = "Profit balance (%)";
+  translations.my.historyProfitBalance = "အမြတ်လက်ကျန်(%)";
 
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[character]));
@@ -23,6 +25,7 @@
   function applyLanguage() {
     document.documentElement.lang = state.language === "my" ? "my-MM" : "en";
     $$('[data-demo-i18n]').forEach((element) => { element.textContent = t(element.dataset.demoI18n); });
+    $("#demo-history-dialog [data-demo-i18n='profitBalance']")?.replaceChildren(t("historyProfitBalance"));
     $$('[data-demo-placeholder]').forEach((element) => { element.placeholder = t(element.dataset.demoPlaceholder); });
     $$('[data-demo-language]').forEach((button) => button.classList.toggle("active", button.dataset.demoLanguage === state.language));
   }
@@ -245,7 +248,7 @@
   }
 
   function exportHistory() {
-    const headers = [t("financialPeriod"), t("totalCapital"), t("calculationCapital"), t("calculatedPercentage"), t("profitPayment"), t("profitBalance")];
+    const headers = [t("financialPeriod"), t("totalCapital"), t("calculationCapital"), t("calculatedPercentage"), t("profitPayment"), t("historyProfitBalance")];
     const rows = state.historyRecords.map((record) => [
       record.financialYear,
       record.totalAmount,
