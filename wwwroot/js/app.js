@@ -77,7 +77,7 @@ const extraTranslations = {
     recordsActions: "Actions",
     recordsCurrentPaymentHeader: "Current week profit payment",
     recordsPreviousPaymentHeader: "Previous week profit payment",
-    recordsCurrentCalculationCapital: "Current week profit calculation capital",
+    recordsCurrentCalculationCapital: "Profit calculation capital",
     recordsCurrentBalanceHeader: "Current profit balance",
     recordsPercentageSuffix: " (calculated percentage)",
     exportRecords: "Export Excel",
@@ -146,7 +146,7 @@ const extraTranslations = {
     recordsActions: "Actions",
     recordsCurrentPaymentHeader: "ယခုအပတ်အမြတ်ပေးငွေ",
     recordsPreviousPaymentHeader: "ယခင်အပတ်အမြတ်ပေးငွေ",
-    recordsCurrentCalculationCapital: "ယခုအပတ်အမြတ်တွက်ချက်ငွေရင်း",
+    recordsCurrentCalculationCapital: "အမြတ်တွက်ချက်ငွေရင်း",
     recordsCurrentBalanceHeader: "ယခုအမြတ်လက်ကျန်",
     recordsPercentageSuffix: "(တွက်ချက်ရာခိုင်နှုန်း)",
     exportRecords: "Excel ထုတ်ယူရန်",
@@ -478,9 +478,9 @@ async function setupAdmin() {
       t("exportBranch"),
       t("exportPeriod"),
       t("exportTotalCapital"),
+      headerLabels.calculationCapital,
       headerLabels.current,
       headerLabels.previous,
-      t("recordsCurrentCalculationCapital"),
       headerLabels.balance
     ];
     const rows = visibleRecords().map((record) => {
@@ -491,9 +491,9 @@ async function setupAdmin() {
         record.branch,
         record.financialYear,
         record.totalAmount,
+        record.totalAmount,
         record.updatedRevenueAmount,
         previousRecord?.updatedRevenueAmount ?? "—",
-        record.totalAmount,
         record.totalRevenue
       ];
     });
@@ -622,6 +622,7 @@ function financialRecordHeaderLabels(selectedPeriod) {
     previous: previousPeriod
       ? `${t("recordsPreviousPaymentHeader")}(${shortFinancialPeriod(previousPeriod)})${previousPercentage}`
       : `${t("recordsPreviousPaymentHeader")}${previousPercentage}`,
+    calculationCapital: `${t("recordsCurrentCalculationCapital")}${currentPercentage}`,
     balance: `${t("recordsCurrentBalanceHeader")}${currentPercentage}`
   };
 }
@@ -629,11 +630,13 @@ function financialRecordHeaderLabels(selectedPeriod) {
 function updateFinancialRecordHeaders(selectedPeriod) {
   const currentHeader = document.getElementById("current-profit-header");
   const previousHeader = document.getElementById("previous-profit-header");
+  const currentCalculationCapitalHeader = document.getElementById("current-calculation-capital-header");
   const currentBalanceHeader = document.getElementById("current-balance-header");
-  if (!currentHeader || !previousHeader || !currentBalanceHeader) return;
+  if (!currentHeader || !previousHeader || !currentCalculationCapitalHeader || !currentBalanceHeader) return;
   const labels = financialRecordHeaderLabels(selectedPeriod);
   currentHeader.textContent = labels.current;
   previousHeader.textContent = labels.previous;
+  currentCalculationCapitalHeader.textContent = labels.calculationCapital;
   currentBalanceHeader.textContent = labels.balance;
 }
 
@@ -652,7 +655,7 @@ function renderFinancialRecords(records) {
     const previousBalance = previousRecord
       ? Number(previousRecord.updatedRevenueAmount || 0).toLocaleString()
       : "—";
-    return `<tr><td>${escapeHtml(record.memberCode)}</td><td>${escapeHtml(record.name)}</td><td>${escapeHtml(record.branch)}</td><td>${escapeHtml(record.financialYear)}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.updatedRevenueAmount || 0).toLocaleString()}</td><td>${previousBalance}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.totalRevenue || 0).toLocaleString()}</td><td><div class="record-actions"><button class="icon-button" type="button" data-record-history="${escapeHtml(record.memberCode)}" title="${historyLabel}" aria-label="${historyLabel}"><span aria-hidden="true">◷</span></button><button class="icon-button" type="button" data-record-edit="${escapeHtml(record.id)}" title="${editLabel}" aria-label="${editLabel}"><span aria-hidden="true">✎</span></button><button class="icon-button icon-button-danger" type="button" data-record-delete="${escapeHtml(record.id)}" title="${deleteLabel}" aria-label="${deleteLabel}"><span aria-hidden="true">🗑</span></button></div></td></tr>`;
+    return `<tr><td>${escapeHtml(record.memberCode)}</td><td>${escapeHtml(record.name)}</td><td>${escapeHtml(record.branch)}</td><td>${escapeHtml(record.financialYear)}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.totalAmount || 0).toLocaleString()}</td><td>${Number(record.updatedRevenueAmount || 0).toLocaleString()}</td><td>${previousBalance}</td><td>${Number(record.totalRevenue || 0).toLocaleString()}</td><td><div class="record-actions"><button class="icon-button" type="button" data-record-history="${escapeHtml(record.memberCode)}" title="${historyLabel}" aria-label="${historyLabel}"><span aria-hidden="true">◷</span></button><button class="icon-button" type="button" data-record-edit="${escapeHtml(record.id)}" title="${editLabel}" aria-label="${editLabel}"><span aria-hidden="true">✎</span></button><button class="icon-button icon-button-danger" type="button" data-record-delete="${escapeHtml(record.id)}" title="${deleteLabel}" aria-label="${deleteLabel}"><span aria-hidden="true">🗑</span></button></div></td></tr>`;
   }).join("") || `<tr><td colspan="10">${escapeHtml(t("noData"))}</td></tr>`;
 }
 

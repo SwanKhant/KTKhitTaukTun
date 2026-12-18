@@ -138,11 +138,48 @@
     return `${year}-${String(month).padStart(2, "0")}`;
   }
 
+  function shortFinancialPeriod(value) {
+    const match = /^(\d{4})-(\d{2})$/.exec(String(value || ""));
+    return match ? `${Number(match[2])}/${match[1].slice(-2)}` : String(value || "");
+  }
+
+  function demoPercentageLabel(value) {
+    const percentage = Number(value ?? 15);
+    return `(${Number.isFinite(percentage) ? percentage.toLocaleString(state.language === "my" ? "my-MM" : "en-US") : 15}%)`;
+  }
+
+  function demoHeaderLabels(selectedPeriod) {
+    const current = state.records.find((record) => record.financialYear === selectedPeriod);
+    const previousPeriod = previousFinancialPeriod(selectedPeriod);
+    const previous = state.records.find((record) => record.financialYear === previousPeriod);
+    const currentPercentage = current?.calculatedPercentage ?? 15;
+    const previousPercentage = previous?.calculatedPercentage ?? 15;
+    return {
+      calculationCapital: `${t("calculationCapital")}${demoPercentageLabel(currentPercentage)}`,
+      current: selectedPeriod
+        ? `${t("currentProfitPayment")}(${shortFinancialPeriod(selectedPeriod)})${demoPercentageLabel(currentPercentage)}`
+        : `${t("currentProfitPayment")}${demoPercentageLabel(currentPercentage)}`,
+      previous: previousPeriod
+        ? `${t("previousProfitPayment")}(${shortFinancialPeriod(previousPeriod)})${demoPercentageLabel(previousPercentage)}`
+        : `${t("previousProfitPayment")}${demoPercentageLabel(previousPercentage)}`,
+      balance: `${t("profitBalance")}${demoPercentageLabel(currentPercentage)}`
+    };
+  }
+
+  function updateDemoHeaders(selectedPeriod) {
+    const labels = demoHeaderLabels(selectedPeriod);
+    $("#demo-calculation-capital-header").textContent = labels.calculationCapital;
+    $("#demo-current-profit-header").textContent = labels.current;
+    $("#demo-previous-profit-header").textContent = labels.previous;
+    $("#demo-current-balance-header").textContent = labels.balance;
+  }
+
   function renderAdmin() {
     const table = $("#demo-records-table");
     if (!table) return;
     refreshPeriodFilter();
     const selectedPeriod = $("#demo-period-filter").value;
+    updateDemoHeaders(selectedPeriod);
     const searchTerm = $("#demo-records-search")?.value.trim().toLocaleLowerCase() || "";
     const previousPeriod = previousFinancialPeriod(selectedPeriod);
     const previousRecords = new Map(state.records
@@ -154,7 +191,7 @@
     const historyLabel = escapeHtml(t("history"));
     table.innerHTML = records.map((record) => {
       const previousRecord = previousRecords.get(record.memberCode);
-      return `<tr><td>${escapeHtml(record.memberCode)}</td><td>${escapeHtml(record.name)}</td><td>${escapeHtml(record.branch)}</td><td>${escapeHtml(record.financialYear)}</td><td>${formatMoney(record.totalAmount)}</td><td>${formatMoney(record.updatedRevenueAmount)}</td><td>${previousRecord ? formatMoney(previousRecord.updatedRevenueAmount) : "—"}</td><td>${formatMoney(record.totalAmount)}</td><td>${formatMoney(record.totalRevenue)}</td><td><div class="record-actions"><button class="icon-button" type="button" data-demo-action="history" data-demo-id="${escapeHtml(record.id)}" title="${historyLabel}" aria-label="${historyLabel}">◷</button><button class="icon-button" type="button" data-demo-action="edit" data-demo-id="${escapeHtml(record.id)}" title="${editLabel}" aria-label="${editLabel}">✎</button><button class="icon-button icon-button-danger" type="button" data-demo-action="delete" data-demo-id="${record.id}" title="${deleteLabel}" aria-label="${deleteLabel}">🗑</button></div></td></tr>`;
+      return `<tr><td>${escapeHtml(record.memberCode)}</td><td>${escapeHtml(record.name)}</td><td>${escapeHtml(record.branch)}</td><td>${escapeHtml(record.financialYear)}</td><td>${formatMoney(record.totalAmount)}</td><td>${formatMoney(record.totalAmount)}</td><td>${formatMoney(record.updatedRevenueAmount)}</td><td>${previousRecord ? formatMoney(previousRecord.updatedRevenueAmount) : "—"}</td><td>${formatMoney(record.totalRevenue)}</td><td><div class="record-actions"><button class="icon-button" type="button" data-demo-action="history" data-demo-id="${escapeHtml(record.id)}" title="${historyLabel}" aria-label="${historyLabel}">◷</button><button class="icon-button" type="button" data-demo-action="edit" data-demo-id="${escapeHtml(record.id)}" title="${editLabel}" aria-label="${editLabel}">✎</button><button class="icon-button icon-button-danger" type="button" data-demo-action="delete" data-demo-id="${record.id}" title="${deleteLabel}" aria-label="${deleteLabel}">🗑</button></div></td></tr>`;
     }).join("") || `<tr><td colspan="10">${escapeHtml(t("noRecords"))}</td></tr>`;
   }
 
@@ -189,15 +226,19 @@
   function exportRecords() {
     const selectedPeriod = $("#demo-period-filter").value;
     const records = state.records.filter((record) => record.financialYear === selectedPeriod);
-    const headers = [t("memberCode"), t("name"), t("branch"), t("financialPeriod"), t("totalCapital"), t("profitPayment"), t("calculationCapital"), t("profitBalance")];
+    const previousPeriod = previousFinancialPeriod(selectedPeriod);
+    const previousRecords = new Map(state.records.filter((record) => record.financialYear === previousPeriod).map((record) => [record.memberCode, record]));
+    const headerLabels = demoHeaderLabels(selectedPeriod);
+    const headers = [t("memberCode"), t("name"), t("branch"), t("financialPeriod"), t("totalCapital"), headerLabels.calculationCapital, headerLabels.current, headerLabels.previous, headerLabels.balance];
     const rows = records.map((record) => [
       record.memberCode,
       record.name,
       record.branch,
       record.financialYear,
       record.totalAmount,
-      record.updatedRevenueAmount,
       record.totalAmount,
+      record.updatedRevenueAmount,
+      previousRecords.get(record.memberCode)?.updatedRevenueAmount ?? "—",
       record.totalRevenue
     ]);
     downloadExcel(`demo-records-${selectedPeriod || "selected-period"}.xlsx`, headers, rows, "Records");
