@@ -189,6 +189,7 @@ function applyTranslations() {
   const yearPlaceholder = document.querySelector("#financial-year-filter option[value='']");
   if (yearPlaceholder) yearPlaceholder.textContent = t("noFinancialYears");
   updateFinancialRecordHeaders(selectedFinancialYear);
+  updateMemberHistoryHeader();
 }
 
 function setCulture(culture) {
@@ -375,7 +376,7 @@ async function setupAdmin() {
       t("historyExportCalculationCapital"),
       t("historyExportPercentage"),
       t("historyExportProfitPayment"),
-      t("historyExportRevenue"),
+      historyBalanceHeaderLabel(memberHistoryRecords[0]?.calculatedPercentage),
     ];
     const rows = memberHistoryRecords.map((record) => [
       record.name,
@@ -551,6 +552,7 @@ function openMemberHistory(memberCode) {
     .sort((left, right) => right.financialYear.localeCompare(left.financialYear, undefined, { numeric: true }));
   memberHistoryRecords = records;
   memberHistoryMemberCode = memberCode;
+  updateMemberHistoryHeader();
   const memberName = records[0]?.name || "";
   const memberBranch = records[0]?.branch || "";
   document.getElementById("member-history-title").textContent = [memberCode, memberName, memberBranch]
@@ -609,6 +611,19 @@ function storedPercentageLabel(period) {
   return Number.isFinite(percentage)
     ? `(${percentage.toLocaleString(state.culture === "my-MM" ? "my-MM" : "en-US")}%)`
     : t("recordsPercentageSuffix");
+}
+
+function historyBalanceHeaderLabel(percentage) {
+  const template = t("historyBalance");
+  const value = Number(percentage);
+  if (!Number.isFinite(value)) return template;
+  const base = template.replace(/\s*\(%\)$/, "");
+  return base + "(" + value.toLocaleString(state.culture === "my-MM" ? "my-MM" : "en-US") + "%)";
+}
+
+function updateMemberHistoryHeader() {
+  const header = document.querySelector("#member-history-modal th[data-i18n='historyBalance']");
+  if (header) header.textContent = historyBalanceHeaderLabel(memberHistoryRecords[0]?.calculatedPercentage);
 }
 
 function financialRecordHeaderLabels(selectedPeriod) {

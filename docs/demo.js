@@ -34,6 +34,7 @@
     state.language = language === "my" ? "my" : "en";
     localStorage.setItem(LANGUAGE_KEY, state.language);
     applyLanguage();
+    updateDemoHistoryHeader();
     if (document.body.dataset.demoPage === "admin") renderAdmin();
   }
 
@@ -151,6 +152,16 @@
     return `(${Number.isFinite(percentage) ? percentage.toLocaleString(state.language === "my" ? "my-MM" : "en-US") : 15}%)`;
   }
 
+  function demoHistoryBalanceLabel(value) {
+    const base = t("historyProfitBalance").replace(/\s*\(%\)$/, "");
+    return base + demoPercentageLabel(value);
+  }
+
+  function updateDemoHistoryHeader() {
+    const header = $("#demo-history-dialog [data-demo-i18n='profitBalance']");
+    if (header) header.textContent = demoHistoryBalanceLabel(state.historyRecords[0]?.calculatedPercentage);
+  }
+
   function demoHeaderLabels(selectedPeriod) {
     const current = state.records.find((record) => record.financialYear === selectedPeriod);
     const previousPeriod = previousFinancialPeriod(selectedPeriod);
@@ -221,6 +232,7 @@
     const records = state.records.filter((record) => record.memberCode === memberCode).sort((a, b) => b.financialYear.localeCompare(a.financialYear, undefined, { numeric: true }));
     state.historyRecords = records;
     state.historyMemberCode = memberCode;
+    updateDemoHistoryHeader();
     $("#demo-history-title").textContent = `${t("historyTitle")}: ${memberCode}`;
     $("#demo-history-table").innerHTML = records.map((record) => `<tr><td>${escapeHtml(record.financialYear)}</td><td>${formatMoney(record.totalAmount)}</td><td>${formatMoney(record.totalAmount)}</td><td>${formatMoney(record.calculatedPercentage ?? 15)}%</td><td>${formatMoney(record.updatedRevenueAmount)}</td><td>${formatMoney(record.totalRevenue)}</td></tr>`).join("") || `<tr><td class="demo-empty" colspan="6">${escapeHtml(t("noRecords"))}</td></tr>`;
     openDialog($("#demo-history-dialog"));
@@ -248,7 +260,7 @@
   }
 
   function exportHistory() {
-    const headers = [t("financialPeriod"), t("totalCapital"), t("calculationCapital"), t("calculatedPercentage"), t("profitPayment"), t("historyProfitBalance")];
+    const headers = [t("financialPeriod"), t("totalCapital"), t("calculationCapital"), t("calculatedPercentage"), t("profitPayment"), demoHistoryBalanceLabel(state.historyRecords[0]?.calculatedPercentage)];
     const rows = state.historyRecords.map((record) => [
       record.financialYear,
       record.totalAmount,
