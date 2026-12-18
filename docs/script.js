@@ -54,7 +54,36 @@ const extraTranslations = {
     memberHistory: "Member history",
     memberHistoryDescription: "All financial-year records for this member.",
     viewHistory: "View history",
-    noFinancialYears: "No financial years"
+    noFinancialYears: "No financial years",
+    connectWithUs: "Connect with us",
+    cpBreederCapacity: "70,000 (layer + broiler)",
+    cpColorBirds: "100,000",
+    cpColorDelivery: "800 live chickens delivered across Mandalay daily",
+    cpColorNote: "One of the largest color chicken farms in Upper Myanmar.",
+    cpColorTitle: "Commercial Color Chicken Farm",
+    cpHichickBirds: "100,000",
+    cpHichickDelivery: "1,000 live chickens delivered across Mandalay daily",
+    cpHichickNote: "One of the largest Hi-Chick farms in Upper Myanmar.",
+    cpHichickTitle: "Commercial Hi-Chick Farm",
+    cpMinaDelivery: "4,000 chickens delivered daily",
+    cpMinaNote: "Halal Certified.",
+    cpMinaTitle: "Mina Poultry Processing Plant",
+    fpCanProducts: "Chicken SPAM (Luncheon), chicken curry (green, red, Indian), egg",
+    fpCanTitle: "Ready-to-eat Canned Foods",
+    fpDeliProducts: "Sausage, salami, frankfurter, chicken ball",
+    fpDeliTitle: "Deli Meat, Sausage and Frozen Food",
+    fpLocationTba: "To be announced",
+    fpPetProducts: "Wet pet food, dry pet food, pet treats, litter products",
+    fpPetTitle: "Pet Food",
+    history2006Body: "Moved to the Shwe Bo Industrial Zone and established the industrial feed mill.",
+    history2006Title: "Move to the Industrial Zone",
+    history2011Body: "The Shwe Bo pellet machine was established in the Shwe Bo Industrial Zone.",
+    history2011Title: "Pellet machine",
+    history2013Body: "The breeder farm project began in OhnTaw, and commercial broiler farms were started.",
+    history2013Title: "Breeder and broiler farms",
+    videoEyebrow: "Our video",
+    videoPlay: "Play video",
+    videoTitle: "Watch our story"
   },
   "my-MM": {
     securePortal: "လုံခြုံသောကုမ္ပဏီဝင်ရောက်မှု",
@@ -88,7 +117,36 @@ const extraTranslations = {
     memberHistory: "အဖွဲ့ဝင်မှတ်တမ်း",
     memberHistoryDescription: "ဤအဖွဲ့ဝင်၏ ဘဏ္ဍာရေးနှစ်အလိုက် မှတ်တမ်းများ။",
     viewHistory: "မှတ်တမ်းကြည့်ရန်",
-    noFinancialYears: "ဘဏ္ဍာရေးနှစ် မရှိပါ"
+    noFinancialYears: "ဘဏ္ဍာရေးနှစ် မရှိပါ",
+    connectWithUs: "ဆက်သွယ်မေးမြန်းရန်",
+    cpBreederCapacity: "70,000 (ဥစားကြက် + အသားတိုးကြက်)",
+    cpColorBirds: "100,000 ကောင်",
+    cpColorDelivery: "မန္တလေးတစ်ဝန်းသို့ နေ့စဉ် ကြက်အရှင် 800 ကောင် ပို့ဆောင်ဖြန့်ဖြူးပေးသည်",
+    cpColorNote: "အထက်မြန်မာပြည်ရှိ အကြီးဆုံး အရောင်စုံကြက်ခြံကြီးများထဲမှ တစ်ခု။",
+    cpColorTitle: "စီးပွားဖြစ် အရောင်စုံကြက်ခြံ",
+    cpHichickBirds: "100,000 ကောင်",
+    cpHichickDelivery: "မန္တလေးတစ်ဝန်းသို့ နေ့စဉ် ကြက်အရှင် 1,000 ကောင် ပို့ဆောင်ဖြန့်ဖြူးပေးသည်",
+    cpHichickNote: "အထက်မြန်မာပြည်ရှိ အကြီးဆုံး Hi-Chick ကြက်ခြံကြီးများထဲမှ တစ်ခု။",
+    cpHichickTitle: "စီးပွားဖြစ် Hi-Chick ကြက်ခြံ",
+    cpMinaDelivery: "နေ့စဉ် ကြက် 4,000 ကောင် ပို့ဆောင်ဖြန့်ဖြူးပေးသည်",
+    cpMinaNote: "ဟလာလ် အသိအမှတ်ပြုလက်မှတ် ရရှိထားသည်။",
+    cpMinaTitle: "မီနာ ကြက်သားပြုပြင်ထုတ်လုပ်ရေးစက်ရုံ",
+    fpCanProducts: "ကြက်သား SPAM (Luncheon)၊ ကြက်သားဟင်း (အစိမ်း၊ အနီ၊ အိန္ဒိယ)၊ ကြက်ဥ",
+    fpCanTitle: "အသင့်စား စည်သွပ်ဘူးများ",
+    fpDeliProducts: "ဆော့ဆေ့ချ်၊ ဆလာမီ၊ ဖရန့်ဖာတာ၊ ကြက်သားလုံး",
+    fpDeliTitle: "ဒယ်လီအသား၊ ဆော့ဆေ့ချ်နှင့် ရေခဲအစားအစာများ",
+    fpLocationTba: "နောက်မှ ကြေညာပါမည်",
+    fpPetProducts: "အစိုအစာ (Wet)၊ အခြောက်အစာ (Dry)၊ ဆုမုန့်များ (Treats)၊ Litter ထုတ်ကုန်များ",
+    fpPetTitle: "အိမ်မွေးတိရစ္ဆာန်အစာ",
+    history2006Body: "ရွှေဘိုစက်မှုဇုံသို့ ရွှေ့ပြောင်းခဲ့ပြီး စက်မှုလုပ်ငန်းသုံး အစာစက်ကို တည်ထောင်ခဲ့ပါသည်။",
+    history2006Title: "စက်မှုဇုံသို့ ရွှေ့ပြောင်းခြင်း",
+    history2011Body: "ရွှေဘိုစက်မှုဇုံတွင် ရွှေဘို အစာအတောင့်စက်ကို တည်ထောင်ခဲ့ပါသည်။",
+    history2011Title: "အစာအတောင့်စက်",
+    history2013Body: "အုန်းတော မျိုးကြက်ခြံ စီမံကိန်းကို စတင်ခဲ့ပြီး စီးပွားဖြစ် အသားတိုးကြက်ခြံများလည်း စတင်ခဲ့ပါသည်။",
+    history2013Title: "မျိုးကြက်ခြံနှင့် အသားကြက်ခြံများ",
+    videoEyebrow: "ကျွန်ုပ်တို့၏ ဗီဒီယို",
+    videoPlay: "ဗီဒီယိုဖွင့်ရန်",
+    videoTitle: "ကျွန်ုပ်တို့၏ ဇာတ်လမ်းကို ကြည့်ရန်"
   }
 };
 
@@ -438,7 +496,9 @@ async function setupPasswordChange() {
 }
 
 function setupCleanSectionNavigation() {
-  const sectionLinks = [...document.querySelectorAll('a[href^="/"]')].filter((link) => {
+  const sectionLinks = [...document.querySelectorAll("a[href]")].filter((link) => {
+    const href = link.getAttribute("href") || "";
+    if (!href || href.startsWith("#") || href.includes("://")) return false;
     const path = link.getAttribute("href").replace(/^\/+|\/+$/g, "");
     return path && document.getElementById(path);
   });
@@ -464,7 +524,7 @@ function setupCleanSectionNavigation() {
 
   window.addEventListener("popstate", () => scrollToPath(window.location.pathname));
 
-  const currentPath = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  const currentPath = window.location.pathname.split("/").filter(Boolean).pop() || "home";
   if (currentPath && currentPath !== "index.html") {
     window.setTimeout(() => scrollToPath(currentPath, "auto"), 0);
   }

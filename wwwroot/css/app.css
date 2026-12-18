@@ -81,9 +81,6 @@ input[type="file"]::file-selector-button:hover { background: #c8282b; color: #ff
 .portal-panel { margin-top: 1rem; }
 .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
 .panel-heading h2 { margin-bottom: 0; }
-.panel-actions { display: flex; align-items: end; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
-.filter-control { min-width: 10rem; color: var(--muted); font-size: .78rem; }
-.filter-control select { padding: .45rem .6rem; }
 .compact-select { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .8rem; }
 .compact-select select { width: auto; padding: .45rem .6rem; }
 .table-wrap { overflow-x: auto; }
@@ -91,19 +88,6 @@ table { width: 100%; border-collapse: collapse; }
 th, td { padding: .85rem .6rem; text-align: left; border-bottom: 1px solid var(--line); }
 tbody tr:hover { background: #fff5f5; }
 th { color: var(--muted); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; }
-.record-actions { display: inline-flex; align-items: center; gap: .35rem; }
-.icon-button { display: inline-grid; width: 2.25rem; height: 2.25rem; place-items: center; padding: 0; border: 1px solid rgba(0,0,0,.3); border-radius: .5rem; color: #000; background: #fff; font-size: 1.1rem; line-height: 1; }
-.icon-button:hover { color: #fff; background: var(--brand); border-color: var(--brand); }
-.icon-button:focus-visible { outline: 3px solid rgba(200,40,43,.45); outline-offset: 2px; }
-.icon-button-danger:hover { background: var(--danger); border-color: var(--danger); }
-.record-dialog { width: min(700px, calc(100% - 2rem)); max-height: min(760px, calc(100dvh - 2rem)); padding: 0; border: 0; border-top: 4px solid #f5b82e; border-radius: 1rem; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
-.record-dialog::backdrop { background: rgba(0,0,0,.55); }
-.record-dialog-form { padding: 1.5rem; }
-.record-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
-.record-dialog-header h2 { margin: .35rem 0 0; line-height: 1.1; }
-.record-form-grid { margin-top: 0; }
-.record-dialog-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
-#member-history-modal { width: min(1000px, calc(100% - 2rem)); }
 /* Gold edge on the white cards (the warning card keeps its own border) */
 .auth-card, .portal-panel, .metric-card:not(.metric-card-warning) { border-top: 4px solid #f5b82e; }
 .notice { --accent: var(--danger); margin-top: 1rem; padding: .85rem 1rem .85rem 1.4rem; border-radius: .7rem; color: #000; background: #fff; box-shadow: inset 6px 0 0 var(--accent), 0 4px 14px rgba(0,0,0,.1); font-weight: 600; }
@@ -126,7 +110,6 @@ th { color: var(--muted); font-size: .78rem; letter-spacing: .05em; text-transfo
   .app-nav { flex-wrap: nowrap; justify-content: flex-start; gap: .25rem; margin-inline: -1.25rem; padding: .1rem 1.25rem .4rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .app-nav::-webkit-scrollbar { display: none; }
   .app-nav > a, .app-nav > .link-button, .app-nav > .user-label { flex: none; padding-block: .4rem; }
-  .record-form-grid { grid-template-columns: 1fr; }
   .language-switcher { position: absolute; top: .95rem; right: 1.25rem; margin: 0; }
   #auth-actions:empty { display: none; }
   main section[id] { scroll-margin-top: 6.75rem; }
@@ -142,7 +125,6 @@ th { color: var(--muted); font-size: .78rem; letter-spacing: .05em; text-transfo
   .auth-card { padding: 1.5rem; }
   .portal-shell { width: calc(100% - 2rem); }
   .panel-heading { align-items: flex-start; flex-direction: column; }
-  .panel-actions { width: 100%; justify-content: flex-start; }
 }
 
 /* App pages: cards rise in once when the page opens; the live dot pulses */
@@ -186,7 +168,9 @@ body[data-page="home"] #auth-actions:empty { display: none; }
 /* ---------- Hero slideshow ----------
    Slide 1 is the logo and slogan on white. Slides 2-5 show the photo full width under a dark wash, with centred text on top.
    All slides share one grid cell, so the hero is as tall as its tallest slide and does not jump between slides. */
-body[data-page="home"] #hero-slides { display: grid; min-height: 560px; }
+body[data-page="home"] #hero-slides { display: grid; height: 650px; } /* fixed height, so the hero is the same in English and Burmese; the text always fits inside it */
+@media (min-width: 380px) { body[data-page="home"] #hero-slides { height: 600px; } }
+@media (min-width: 430px) { body[data-page="home"] #hero-slides { height: 560px; } }
 body[data-page="home"] .slide-item { grid-area: 1 / 1; min-width: 0; transition: opacity .8s ease-in-out; }
 body[data-page="home"] .hero-slide { display: flex; flex-direction: column; }
 body[data-page="home"] .hero-slide:not(.hero-slide-brand) { position: relative; align-items: center; justify-content: center; }
@@ -268,15 +252,25 @@ body[data-page="home"] .slide-dot[aria-current="true"] { width: 1.5rem; backgrou
 body[data-page="home"] .hero-arrow:focus-visible, body[data-page="home"] .slide-dot:focus-visible { outline: 3px solid #f5b82e; outline-offset: 2px; }
 
 @media (min-width: 640px) {
-  body[data-page="home"] #hero-slides { min-height: 620px; }
+  body[data-page="home"] #hero-slides { height: 620px; }
   body[data-page="home"] .hero-emblem { width: 5rem; height: 5rem; }
   body[data-page="home"] .hero-kt { height: 5rem; }
 }
 @media (min-width: 1024px) {
-  body[data-page="home"] #hero-slides { min-height: 680px; }
+  body[data-page="home"] #hero-slides { height: 680px; }
   body[data-page="home"] .hero-slide-brand { padding: 3rem 2rem 5rem; }
   body[data-page="home"] .hero-emblem { width: 6rem; height: 6rem; }
   body[data-page="home"] .hero-kt { height: 6rem; }
+}
+
+/* Menu links keep the same width in English and Burmese, so the menu does not move when the language changes */
+@media (min-width: 1024px) {
+  body[data-page="home"] header nav .nav-link { display: flex; justify-content: center; box-sizing: border-box; white-space: nowrap; }
+  body[data-page="home"] header nav .nav-link:nth-child(1) { width: 7.4rem; }
+  body[data-page="home"] header nav .nav-link:nth-child(2) { width: 7.3rem; }
+  body[data-page="home"] header nav .nav-link:nth-child(3) { width: 6.3rem; }
+  body[data-page="home"] header nav .nav-link:nth-child(4) { width: 6.8rem; }
+  body[data-page="home"] header nav .nav-link:nth-child(5) { width: 6.8rem; }
 }
 
 /* ---------- Animations ---------- */
@@ -294,7 +288,7 @@ body[data-page="home"] .slide-item.opacity-100 .hero-rise > :nth-child(5) { anim
 body[data-page="home"] #scroll-progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: #f5b82e; transform: scaleX(0); transform-origin: left; pointer-events: none; }
 
 /* Section colours: deep red bands plus one dark band; text on them is white, white cards keep black text, gold is the accent */
-body[data-page="home"] :where(#history, #projects, #future, #feedmill, #livestock, #contact) { color: #fff; }
+body[data-page="home"] :where(#history, #video, #projects, #future, #feedmill, #livestock, #contact) { color: #fff; }
 body[data-page="home"] section[id] .bg-white { color: #000; }
 body[data-page="home"] #feedmill > div > div:first-child > p:first-child { color: #f5b82e; }
 
@@ -441,4 +435,27 @@ body[data-page="home"] .contact-social-btn:hover .social-icon { box-shadow: 0 0 
   body[data-page="home"] .contact-social-btn { transition: none !important; }
   body[data-page="home"] .contact-card .phone-link:hover,
   body[data-page="home"] .contact-social-btn:hover { transform: none; }
+}
+
+/* Current AdminPortal Records/History UI */
+.panel-actions { display: flex; align-items: end; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
+.filter-control { min-width: 10rem; color: var(--muted); font-size: .78rem; }
+.filter-control select { padding: .45rem .6rem; }
+.record-actions { display: inline-flex; align-items: center; gap: .35rem; }
+.icon-button { display: inline-grid; width: 2.25rem; height: 2.25rem; place-items: center; padding: 0; border: 1px solid rgba(0,0,0,.3); border-radius: .5rem; color: #000; background: #fff; font-size: 1.1rem; line-height: 1; }
+.icon-button:hover { color: #fff; background: var(--brand); border-color: var(--brand); }
+.icon-button:focus-visible { outline: 3px solid rgba(200,40,43,.45); outline-offset: 2px; }
+.icon-button-danger:hover { background: var(--danger); border-color: var(--danger); }
+.record-dialog { width: min(700px, calc(100% - 2rem)); max-height: min(760px, calc(100dvh - 2rem)); padding: 0; border: 0; border-top: 4px solid #f5b82e; border-radius: 1rem; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
+.record-dialog::backdrop { background: rgba(0,0,0,.55); }
+.record-dialog-form { padding: 1.5rem; }
+.record-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.record-dialog-header h2 { margin: .35rem 0 0; line-height: 1.1; }
+.record-form-grid { margin-top: 0; }
+.record-dialog-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
+#member-history-modal { width: min(1000px, calc(100% - 2rem)); }
+
+@media (max-width: 820px) {
+  .record-form-grid { grid-template-columns: 1fr; }
+  .panel-actions { width: 100%; justify-content: flex-start; }
 }
