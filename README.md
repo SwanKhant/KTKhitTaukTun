@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Khittoktun Portal
 
 This is a company portfolio and private shareholder portal built with a static HTML/CSS/JavaScript frontend, ASP.NET Core .NET APIs, ASP.NET Core Identity, Entity Framework Core, and PostgreSQL.
@@ -36,26 +35,24 @@ dotnet run
 
 The PostgreSQL database schema and starter data are created automatically when the application starts. The previous SQLite file in `App_Data` is not used by the application.
 
-The portal is disabled by default for the first public production release. This allows the public website to run without a database connection. Set `Portal__Enabled=true` in the environment when the login, admin dashboard, CSV import, and PostgreSQL features are ready.
-
-## Portal behavior
+## Application behavior
 
 - `/` and `/index.html` are the public static company portfolio.
-- `/login.html` is the login page.
-- `/admin.html` is the admin dashboard.
-- `/portal.html` is the shareholder dashboard.
+- `/login` is the login page.
+- `/AdminPortal` is the admin dashboard.
 - `/change-password.html` handles password changes.
 - `/api` contains the .NET JSON endpoints used by the frontend.
-- Shareholders are read-only; admins can update summaries and create accounts.
-- Admins can import financial records from CSV.
-- Every admin financial update and CSV import is recorded in the audit log.
+- The first release uses admin and super-admin accounts only.
+- Admins can view records and member history, and export Excel files.
+- Super-admins can add, edit, delete, and import financial records from CSV or Excel.
+- Record updates and imports are stored in PostgreSQL.
 
 ## CSV import
 
 Use the admin dashboard to upload a CSV with these columns:
 
 ```text
-Email,DisplayName,TemporaryPassword,FinancialYear,TotalMoney,Revenue,DueAmount,IsDuePaid
+MemberCode,Name,Branch,FinancialYear,TotalAmount,UpdatedRevenueAmount,TotalRevenue,CalculatedPercentage
 ```
 
 Existing users are updated. New users are created as shareholders when a temporary password is supplied. Each user can have one financial row per financial year, so new years preserve history.
@@ -64,12 +61,9 @@ Existing users are updated. New users are created as shareholders when a tempora
 
 1. Replace the development admin password with `KHITTOKTUN_ADMIN_PASSWORD`.
 2. Replace the public contact behavior in `wwwroot/index.html` with the company email or inquiry API.
-3. Enable HTTPS and use Azure Database for PostgreSQL in production.
+3. For Hostinger KVM 1, follow [deploy/README.md](deploy/README.md) for PostgreSQL, systemd, Nginx, HTTPS, and firewall setup.
 4. Add email delivery for invitations and password resets.
 5. Enable MFA for administrators.
 6. Review the financial data model and CSV validation rules before importing production data.
 
 The active frontend is static HTML/CSS/JavaScript. The application does not map Razor Pages.
-=======
-# KTKhitTaukTun
->>>>>>> 6f019b73c5af62e882e10f1766697b100dcc77f1

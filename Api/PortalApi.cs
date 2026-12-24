@@ -34,15 +34,15 @@ public static class PortalApi
         api.MapGet("/admin/records", (string? financialYear, string? memberCode, ApplicationDbContext database) =>
             GetRecordsAsync(financialYear, memberCode, database)).RequireAuthorization("AdminOnly");
         api.MapGet("/admin/member-code/next", (ApplicationDbContext database) =>
-            GetNextMemberCodeAsync(database)).RequireAuthorization("AdminOnly");
+            GetNextMemberCodeAsync(database)).RequireAuthorization("SuperAdminOnly");
         api.MapPost("/admin/records", (FinancialRecordRequest request, ClaimsPrincipal principal, ApplicationDbContext database) =>
-            CreateRecordAsync(request, principal, database)).RequireAuthorization("AdminOnly");
+            CreateRecordAsync(request, principal, database)).RequireAuthorization("SuperAdminOnly");
         api.MapPut("/admin/records/{id:long}", (long id, FinancialRecordRequest request, ClaimsPrincipal principal, ApplicationDbContext database) =>
-            UpdateRecordAsync(id, request, principal, database)).RequireAuthorization("AdminOnly");
+            UpdateRecordAsync(id, request, principal, database)).RequireAuthorization("SuperAdminOnly");
         api.MapDelete("/admin/records/{id:long}", (long id, ApplicationDbContext database) =>
-            DeleteRecordAsync(id, database)).RequireAuthorization("AdminOnly");
+            DeleteRecordAsync(id, database)).RequireAuthorization("SuperAdminOnly");
         api.MapPost("/admin/import-financials", (HttpRequest request, ClaimsPrincipal principal, ApplicationDbContext database) =>
-            ImportFinancialsAsync(request, principal, database)).RequireAuthorization("AdminOnly");
+            ImportFinancialsAsync(request, principal, database)).RequireAuthorization("SuperAdminOnly");
     }
 
     private static async Task<IResult> GetCurrentUserAsync(

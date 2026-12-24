@@ -8,14 +8,84 @@
   <title>KHIT TAUK TUN</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
 
+  <!-- Loading skeleton: painted straight away (even before Tailwind and the fonts arrive) and faded out once the page has loaded.
+       It lives here, not in css/app.css, because it must show before any other stylesheet is ready. -->
+  <style>
+    html::before, html::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
+    html::before {
+      background:
+    linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1)) 0 5rem/100% 1px no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 1rem 1.2rem/5rem 2.6rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 6.8rem 1.3rem/8rem 1rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 6.8rem 2.85rem/5rem .6rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(100% - 4.5rem) 1.75rem/3.5rem 1.4rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(100% - 1rem) 1.25rem/2.5rem 2.5rem no-repeat,
+    radial-gradient(circle closest-side,#e4e4e4 97%,transparent 100%) 50% 8.5rem/4rem 4rem no-repeat,
+    linear-gradient(#f1d8d9,#f1d8d9) 50% 14rem/min(86%,28rem) 2rem no-repeat,
+    linear-gradient(#f1d8d9,#f1d8d9) 50% 16.6rem/min(60%,16rem) 2rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 50% 20rem/min(80%,22rem) 1rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 50% 22rem/min(70%,17rem) .8rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 50% 23.5rem/min(50%,12rem) .8rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(50% - 5.5rem) 26rem/9rem 2.6rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(50% + 5.5rem) 26rem/9rem 2.6rem no-repeat,
+    linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)) 50% 33rem/8rem 2rem no-repeat,
+    linear-gradient(#fff,#fff) 0 5rem/100% 35rem no-repeat,
+    linear-gradient(#fff,#fff) 0 0/100% 5rem no-repeat,
+    #c8282b;
+      animation: ktSkelGone .01s linear 9s forwards; /* safety net: never stays longer than 9 seconds, even if scripts fail */
+    }
+    html::after { z-index: 2147483001; background: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 70%); transform: translateX(-100%); animation: ktSkelSweep 1.5s ease-in-out infinite, ktSkelGone .01s linear 9s forwards; }
+    @media (min-width: 1024px) { html::before {
+      background:
+    linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1)) 0 5rem/100% 1px no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 1rem 1.2rem/5rem 2.6rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 6.8rem 1.3rem/8rem 1rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 6.8rem 2.85rem/5rem .6rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(100% - 1.25rem) 1.75rem/4.5rem 1.4rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(100% - 13.2rem) 2.05rem/3.4rem .9rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(100% - 18.4rem) 2.05rem/3.4rem .9rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(100% - 23.6rem) 2.05rem/3.4rem .9rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(100% - 28.8rem) 2.05rem/3.4rem .9rem no-repeat,
+    linear-gradient(#f5b82e,#f5b82e) calc(100% - 8rem) 1.4rem/4.6rem 2.2rem no-repeat,
+    radial-gradient(circle closest-side,#e4e4e4 97%,transparent 100%) 50% 10.5rem/4rem 4rem no-repeat,
+    linear-gradient(#f1d8d9,#f1d8d9) 50% 16rem/min(86%,28rem) 2rem no-repeat,
+    linear-gradient(#f1d8d9,#f1d8d9) 50% 18.6rem/min(60%,16rem) 2rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 50% 22rem/min(80%,22rem) 1rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 50% 24rem/min(70%,17rem) .8rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) 50% 25.5rem/min(50%,12rem) .8rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(50% - 5.5rem) 28rem/9rem 2.6rem no-repeat,
+    linear-gradient(#e4e4e4,#e4e4e4) calc(50% + 5.5rem) 28rem/9rem 2.6rem no-repeat,
+    linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)) 50% 35rem/8rem 2rem no-repeat,
+    linear-gradient(#fff,#fff) 0 5rem/100% 42.5rem no-repeat,
+    linear-gradient(#fff,#fff) 0 0/100% 5rem no-repeat,
+    #c8282b;
+    } }
+    html.is-ready::before, html.is-ready::after { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+    @keyframes ktSkelSweep { to { transform: translateX(100%); } }
+    @keyframes ktSkelGone { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { html::after { display: none; } }
+  </style>
+  <noscript><style>html::before, html::after { display: none; }</style></noscript>
+  <script>
+    (function () {
+      var root = document.documentElement, done = false;
+      function ready() { if (!done) { done = true; root.classList.add('is-ready'); } }
+      if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
+      window.addEventListener('pageshow', function (e) { if (e.persisted) ready(); });
+      setTimeout(ready, 6000);
+    })();
+  </script>
+
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Fonts: Inter for English, Noto Sans Myanmar for Burmese -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <!-- Font Awesome (footer social icons) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
   <script>
     tailwind.config = {
@@ -51,9 +121,9 @@
 
       <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
         <a href="/home" class="nav-link rounded-lg bg-brand-gold px-3 py-2 text-sm font-bold text-black transition-colors hover:bg-red-50" data-i18n="home">Home</a>
-        <a href="/history" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-black transition-colors hover:bg-red-50" data-i18n="history">History</a>
-        <a href="/projects" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-black transition-colors hover:bg-red-50" data-i18n="projects">Projects</a>
         <a href="/feedmill" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-black transition-colors hover:bg-red-50" data-i18n="products">Products</a>
+        <a href="/projects" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-black transition-colors hover:bg-red-50" data-i18n="projects">Projects</a>
+        <a href="/history" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-black transition-colors hover:bg-red-50" data-i18n="history">History</a>
         <a href="/contact" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-black transition-colors hover:bg-red-50" data-i18n="contact">Contact</a>
       </nav>
 
@@ -70,9 +140,9 @@
 
     <div id="mobile-menu" class="hidden border-t border-black/10 bg-white px-4 pb-4 pt-2 lg:hidden">
       <a href="/home" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-black hover:bg-red-50" data-i18n="home">Home</a>
-      <a href="/history" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-black hover:bg-red-50" data-i18n="history">History</a>
-      <a href="/projects" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-black hover:bg-red-50" data-i18n="projects">Projects</a>
       <a href="/feedmill" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-black hover:bg-red-50" data-i18n="products">Products</a>
+      <a href="/projects" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-black hover:bg-red-50" data-i18n="projects">Projects</a>
+      <a href="/history" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-black hover:bg-red-50" data-i18n="history">History</a>
       <a href="/contact" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-black hover:bg-red-50" data-i18n="contact">Contact</a>
     </div>
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -109,7 +179,7 @@
             <div class="hero-actions"><a href="/feedmill" class="btn" data-i18n="feedMillProducts">Feed mill products</a></div>
           </div>
           <figure class="hero-photo">
-            <img src="img/hero/hero-shwebo.jpg" width="1200" height="896" alt="Shwe Bo feed mill: storage silos, tower and loaded delivery trucks" loading="lazy" decoding="async" style="--focus: 50% 30%">
+            <img src="img/hero/hero-shwebo.jpg" width="1200" height="896" alt="Shwe Bo feed mill: storage silos, tower and loaded delivery trucks" loading="lazy" decoding="async" style="--focus: 50% 30%; aspect-ratio: 1200 / 896">
           </figure>
         </div>
         <div class="slide-item hero-slide opacity-0 z-0 pointer-events-none" data-index="2" aria-hidden="true">
@@ -120,7 +190,7 @@
             <div class="hero-actions"><a href="/feedmill" class="btn" data-i18n="feedMillProducts">Feed mill products</a></div>
           </div>
           <figure class="hero-photo">
-            <img src="img/hero/hero-bellin.jpg" width="1376" height="768" alt="Aerial view of the Bellin feed mill with its silos and warehouses" loading="lazy" decoding="async" style="--focus: 42% 50%">
+            <img src="img/hero/hero-bellin.jpg" width="1376" height="768" alt="Aerial view of the Bellin feed mill with its silos and warehouses" loading="lazy" decoding="async" style="--focus: 42% 50%; aspect-ratio: 1376 / 768">
           </figure>
         </div>
         <div class="slide-item hero-slide opacity-0 z-0 pointer-events-none" data-index="3" aria-hidden="true">
@@ -131,7 +201,7 @@
             <div class="hero-actions"><a href="/livestock" class="btn" data-i18n="livestock">Livestock</a></div>
           </div>
           <figure class="hero-photo">
-            <img src="img/hero/hero-breeder.jpg" width="1376" height="768" alt="Aerial view of the breeder farm and its long poultry houses" loading="lazy" decoding="async" style="--focus: 38% 45%">
+            <img src="img/hero/hero-breeder.jpg" width="1376" height="768" alt="Aerial view of the breeder farm and its long poultry houses" loading="lazy" decoding="async" style="--focus: 38% 45%; aspect-ratio: 1376 / 768">
           </figure>
         </div>
         <div class="slide-item hero-slide opacity-0 z-0 pointer-events-none" data-index="4" aria-hidden="true">
@@ -142,7 +212,7 @@
             <div class="hero-actions"><a href="/livestock" class="btn" data-i18n="livestock">Livestock</a></div>
           </div>
           <figure class="hero-photo">
-            <img src="img/hero/hero-hatchery.jpg" width="1376" height="768" alt="Entrance gate of the hatchery with the KT sign" loading="lazy" decoding="async" style="--focus: 50% 50%">
+            <img src="img/hero/hero-hatchery.jpg" width="1376" height="768" alt="Entrance gate of the hatchery with the KT sign" loading="lazy" decoding="async" style="--focus: 50% 50%; aspect-ratio: 1376 / 768">
           </figure>
         </div>
         <div class="slide-item hero-slide opacity-0 z-0 pointer-events-none" data-index="5" aria-hidden="true">
@@ -152,7 +222,7 @@
             <div class="hero-actions"><a href="/livestock" class="btn" data-i18n="livestock">Livestock</a></div>
           </div>
           <figure class="hero-photo">
-            <img src="img/hero/hero-chicks.jpeg" width="1376" height="768" alt="Yellow and brown day-old chicks standing together on grass" loading="lazy" decoding="async" style="--focus: 50% 50%">
+            <img src="img/hero/hero-chicks.jpeg" width="1376" height="768" alt="Yellow and brown day-old chicks standing together on grass" loading="lazy" decoding="async" style="--focus: 50% 50%; aspect-ratio: 1376 / 768">
           </figure>
         </div>
       </div>
@@ -175,169 +245,382 @@
       </div>
     </section>
 
-    <!-- ============ HISTORY ============ -->
-    <section id="history" class="scroll-mt-20 bg-brand py-20 lg:py-24">
+    <!-- ============ FEED MILL PRODUCTS ============ -->
+    <section id="feedmill" class="scroll-mt-20 bg-brand-dark py-20 lg:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
-          <p class="text-xs font-bold uppercase tracking-widest" data-i18n="ourStory">Our story</p>
-          <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" data-i18n="storyTitle">History</h2>
-          <p class="mt-4 text-base sm:text-lg" data-i18n="storyLead">KT was founded in Shwe Bo by U Tin Tun Oo and his family. The purpose of the company is to give the best quality feed to Myanmar livestock farmers.</p>
+          <p class="text-xs font-bold uppercase tracking-widest" data-i18n="feedMillEyebrow">KT feed range</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" data-i18n="feedMillProducts">Feed mill products</h2>
+          <p class="mt-3 text-base sm:text-lg" data-i18n="feedMillLead">Feed for cattle, poultry and fish from our own mill.</p>
         </div>
-        <div class="fold-grid mt-14 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          <article class="group flex flex-col">
-            <div class="flex aspect-[8/5] items-center justify-center overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25">
-              <!-- No photo yet: swap this emblem for the picture when you have one. -->
-              <img src="img/hero/hero-emblem.png" width="176" height="176" alt="" loading="lazy" decoding="async" class="h-24 w-24 rounded-full">
+        <div class="mt-14 grid grid-cols-2 gap-3 min-[520px]:grid-cols-3 sm:gap-6 lg:grid-cols-4">
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-311.webp" width="614" height="900" alt="KT 311 Broiler Pre-Starter Crumble bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 614 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catBroiler">Broiler</span>
             </div>
-            <div class="mt-6 flex items-center gap-3">
-              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
-              <span class="text-3xl font-extrabold leading-none">1991</span>
-              <span class="h-px flex-1 bg-white/35 lg:-mr-8" aria-hidden="true"></span>
-            </div>
-            <h3 class="mt-5 text-xl font-bold">
-              <button type="button" class="fold-toggle" aria-controls="hist-1991">
-                <span data-i18n="history1991Title">KT is founded</span>
-                <i class="fas fa-chevron-down" aria-hidden="true"></i>
-              </button>
-            </h3>
-            <div id="hist-1991" class="fold-panel">
-              <div class="fold-inner">
-                <p class="mt-2 text-[0.95rem] leading-relaxed text-white/90" data-i18n="history1991Body">Started business in East Kwet Thit ward, Shwe Bo, as a quality dried fish supplier to livestock farmers.</p>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 311</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Broiler Pre-Starter Crumble</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p311">Pre-starter crumble for young broilers.</p>
               </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
             </div>
           </article>
-          <article class="group flex flex-col">
-            <div class="aspect-[8/5] overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25">
-              <img src="img/hero/hero-shwebo.jpg" width="1200" height="896" alt="Shwe Bo feed mill: storage silos, tower and loaded delivery trucks" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_35%] transition-transform duration-500 group-hover:scale-105">
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-312.webp" width="615" height="900" alt="KT 312 Broiler Starter Mini-Pellet bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 615 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catBroiler">Broiler</span>
             </div>
-            <div class="mt-6 flex items-center gap-3">
-              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
-              <span class="text-3xl font-extrabold leading-none">2006</span>
-              <span class="h-px flex-1 bg-white/35 lg:-mr-8" aria-hidden="true"></span>
-            </div>
-            <h3 class="mt-5 text-xl font-bold">
-              <button type="button" class="fold-toggle" aria-controls="hist-2006">
-                <span data-i18n="history2006Title">Move to the Industrial Zone</span>
-                <i class="fas fa-chevron-down" aria-hidden="true"></i>
-              </button>
-            </h3>
-            <div id="hist-2006" class="fold-panel">
-              <div class="fold-inner">
-                <p class="mt-2 text-[0.95rem] leading-relaxed text-white/90" data-i18n="history2006Body">Moved to the Shwe Bo Industrial Zone and established the industrial feed mill.</p>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 312</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Broiler Starter Mini-Pellet</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p312">Starter mini-pellet for broilers.</p>
               </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
             </div>
           </article>
-          <article class="group flex flex-col">
-            <div class="flex aspect-[8/5] items-center justify-center overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25">
-              <!-- No photo yet: swap this emblem for the picture when you have one. -->
-              <img src="img/hero/hero-emblem.png" width="176" height="176" alt="" loading="lazy" decoding="async" class="h-24 w-24 rounded-full">
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-313.webp" width="615" height="900" alt="KT 313 Broiler Grower Pellet Feed bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 615 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catBroiler">Broiler</span>
             </div>
-            <div class="mt-6 flex items-center gap-3">
-              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
-              <span class="text-3xl font-extrabold leading-none">2011</span>
-              <span class="h-px flex-1 bg-white/35" aria-hidden="true"></span>
-            </div>
-            <h3 class="mt-5 text-xl font-bold">
-              <button type="button" class="fold-toggle" aria-controls="hist-2011">
-                <span data-i18n="history2011Title">Pellet machine</span>
-                <i class="fas fa-chevron-down" aria-hidden="true"></i>
-              </button>
-            </h3>
-            <div id="hist-2011" class="fold-panel">
-              <div class="fold-inner">
-                <p class="mt-2 text-[0.95rem] leading-relaxed text-white/90" data-i18n="history2011Body">The Shwe Bo pellet machine was established in the Shwe Bo Industrial Zone.</p>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 313</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Broiler Grower Pellet Feed</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p313">Grower pellet feed for broilers.</p>
               </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
             </div>
           </article>
-          <article class="group flex flex-col">
-            <div id="history-slides" class="relative aspect-[8/5] overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25" role="group" aria-roledescription="carousel" aria-label="Hatchery and Bellin feed mill photos">
-              <div class="hist-slide absolute inset-0 z-10 opacity-100 transition-opacity duration-700 ease-in-out">
-                <img src="img/hero/hero-hatchery.jpg" width="1376" height="768" alt="Entrance gate of the hatchery with the KT sign" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_50%]">
-              </div>
-              <div class="hist-slide pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-700 ease-in-out" aria-hidden="true">
-                <img src="img/hero/hero-bellin.jpg" width="1376" height="768" alt="Aerial view of the Bellin feed mill with its silos and warehouses" loading="lazy" decoding="async" class="h-full w-full object-cover object-[45%_50%]">
-              </div>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-503C.webp" width="644" height="900" alt="KT 503(C) Layer Concentrate Feed bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 644 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
             </div>
-            <div class="mt-6 flex items-center gap-3">
-              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
-              <span class="text-3xl font-extrabold leading-none">2012</span>
-              <span class="h-px flex-1 bg-white/35 lg:-mr-8" aria-hidden="true"></span>
-            </div>
-            <h3 class="mt-5 text-xl font-bold">
-              <button type="button" class="fold-toggle" aria-controls="hist-2012">
-                <span data-i18n="history2012Title">Headquarters, Hatchery and Bellin</span>
-                <i class="fas fa-chevron-down" aria-hidden="true"></i>
-              </button>
-            </h3>
-            <div id="hist-2012" class="fold-panel">
-              <div class="fold-inner">
-                <p class="mt-2 text-[0.95rem] leading-relaxed text-white/90" data-i18n="history2012Body">The Shwe Bo headquarters opened. The hatchery started in Sagaing, and the Bellin feed mill in Kyaukse began operating.</p>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 503(C)</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Layer Concentrate Feed</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p503c">Concentrate to blend with locally sourced grain.</p>
               </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
             </div>
           </article>
-          <article class="group flex flex-col">
-            <div class="aspect-[8/5] overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25">
-              <img src="img/hero/hero-breeder.jpg" width="1376" height="768" alt="Aerial view of the breeder farm and its long poultry houses" loading="lazy" decoding="async" class="h-full w-full object-cover object-[40%_45%] transition-transform duration-500 group-hover:scale-105">
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-501.webp" width="641" height="900" alt="KT 501 S1 Layer Starter Mash bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 641 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
             </div>
-            <div class="mt-6 flex items-center gap-3">
-              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
-              <span class="text-3xl font-extrabold leading-none">2013</span>
-              <span class="h-px flex-1 bg-white/35 lg:-mr-8" aria-hidden="true"></span>
-            </div>
-            <h3 class="mt-5 text-xl font-bold">
-              <button type="button" class="fold-toggle" aria-controls="hist-2013">
-                <span data-i18n="history2013Title">Breeder and broiler farms</span>
-                <i class="fas fa-chevron-down" aria-hidden="true"></i>
-              </button>
-            </h3>
-            <div id="hist-2013" class="fold-panel">
-              <div class="fold-inner">
-                <p class="mt-2 text-[0.95rem] leading-relaxed text-white/90" data-i18n="history2013Body">The breeder farm project began in OhnTaw, and commercial broiler farms were started.</p>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 501 S1</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Layer Starter Mash</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p501">Mash for layer chicks, day 1 to week 5.</p>
               </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
             </div>
           </article>
-          <article class="group flex flex-col">
-            <div class="flex aspect-[8/5] items-center justify-center overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25">
-              <!-- No photo yet: swap this emblem for the picture when you have one. -->
-              <img src="img/hero/hero-emblem.png" width="176" height="176" alt="" loading="lazy" decoding="async" class="h-24 w-24 rounded-full">
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-502.webp" width="642" height="900" alt="KT 502 Layer Grower Mash bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 642 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
             </div>
-            <div class="mt-6 flex items-center gap-3">
-              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
-              <span class="text-3xl font-extrabold leading-none">2026</span>
-              <span class="h-px flex-1 bg-white/35" aria-hidden="true"></span>
-            </div>
-            <h3 class="mt-5 text-xl font-bold">
-              <button type="button" class="fold-toggle" aria-controls="hist-2026">
-                <span data-i18n="history2026Title">Among Myanmar’s largest</span>
-                <i class="fas fa-chevron-down" aria-hidden="true"></i>
-              </button>
-            </h3>
-            <div id="hist-2026" class="fold-panel">
-              <div class="fold-inner">
-                <p class="mt-2 text-[0.95rem] leading-relaxed text-white/90" data-i18n="history2026Body">KT is now one of the largest feed mill companies in Myanmar, competing with the international giant brands. We are based in Shwe Bo, Bellin and Myit Kyi Nar for feed mills, and in Myit Kyi Nar and Sagaing for chicks.</p>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 502</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Layer Grower Mash</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p502">Mash for growing layers, weeks 10 to 16.</p>
               </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-503.webp" width="640" height="900" alt="KT 503 Layer Feed Mash bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 640 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 503</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Layer Feed Mash</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p503">Mash for laying hens.</p>
+              </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-504.webp" width="643" height="900" alt="KT 504 Late-Layer Mash bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 643 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 504</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Late-Layer Mash</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p504">Mash for late layers, over 50 weeks.</p>
+              </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-211.webp" width="645" height="900" alt="KT 211 Hi-Chick Starter Crumble bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 645 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catHiChick">Hi-Chick</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 211</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Hi-Chick Starter Crumble</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p211">Starter crumble for Hi-Chick chicks.</p>
+              </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-212.webp" width="632" height="900" alt="KT 212 Hi-Chick Grower Mini-Pellet bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 632 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catHiChick">Hi-Chick</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 212</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Hi-Chick Grower Mini-Pellet</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p212">Grower mini-pellet for Hi-Chick birds.</p>
+              </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-103.webp" width="605" height="900" alt="KT 103 Beef Cattle Concentrate Feed bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 605 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catCattle">Cattle</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 103</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Beef Cattle Concentrate Feed</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p103">Concentrate feed for beef cattle. Crude protein min. 18%.</p>
+              </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
+              <img src="img/products/KT-514.webp" width="605" height="900" alt="KT 514 Rohu &amp; Carp Finisher Feed bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105" style="aspect-ratio: 605 / 900">
+              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catFish">Fish</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
+              <div>
+                <p class="text-[11px] font-bold sm:text-xs">KT 514</p>
+                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Rohu &amp; Carp Finisher Feed</h3>
+                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p514">Finisher feed for rohu and carp. Crude protein min. 19%.</p>
+              </div>
+              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ VIDEO ============ -->
-    <!-- Blank for now: this section stays hidden until you put a YouTube link (or the 11-character video ID) in data-video-id below.
-         It shows a thumbnail with a play button, and the video only loads when someone taps it. -->
-    <section id="video" data-video-id="" hidden class="scroll-mt-20 bg-brand-dark py-20 lg:py-24">
+    <!-- ============ LIVESTOCK PRODUCTS ============ -->
+    <section id="livestock" class="scroll-mt-20 bg-brand py-20 lg:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
-          <p class="text-xs font-bold uppercase tracking-widest" data-i18n="videoEyebrow">Our video</p>
-          <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" data-i18n="videoTitle">Watch our story</h2>
+          <p class="text-xs font-bold uppercase tracking-widest" data-i18n="agritech">Agritech</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" data-i18n="livestockProducts">Livestock products</h2>
+          <p class="mt-3 text-base sm:text-lg" data-i18n="livestockLead">Eggs, chicken and day-old chicks raised on KT feed.</p>
         </div>
-        <div class="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-white/25 shadow-lg shadow-black/25">
-          <div class="relative aspect-video bg-black">
-            <button id="video-play" type="button" class="group absolute inset-0 flex h-full w-full items-center justify-center bg-cover bg-center">
-              <span class="sr-only" data-i18n="videoPlay">Play video</span>
-              <span class="grid h-20 w-20 place-items-center rounded-full bg-brand text-white shadow-lg transition-transform duration-300 group-hover:scale-110" aria-hidden="true"><i class="fas fa-play ml-1 text-2xl"></i></span>
-            </button>
-          </div>
+        <div class="fold-grid mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative h-64 overflow-hidden bg-neutral-200">
+              <img src="img/photos/ross-308.jpg" width="1376" height="768" alt="Broiler chickens on litter in a house with hanging feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h3 class="min-h-[1.75rem] text-lg font-bold">
+                  <button type="button" class="fold-toggle" aria-controls="ls-broiler ls-broiler-cta">
+                    <span data-i18n="lsBroilerTitle">Broiler Breed</span>
+                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="ls-broiler" class="fold-panel">
+                  <div class="fold-inner">
+                    <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsBreedName">Breed name</dt>
+                        <dd>Ross 308</dd>
+                      </div>
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsOrigin">Origin</dt>
+                        <dd data-i18n="lsOriginUSA">USA</dd>
+                      </div>
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsBenefits">Benefits</dt>
+                        <dd>
+                          <ul class="mt-1 list-disc space-y-1 pl-4 marker:text-brand">
+                            <li data-i18n="lsBenGrowth">Fast growth rate</li>
+                            <li data-i18n="lsBenFcr">Excellent feed conversion ratio (FCR)</li>
+                            <li data-i18n="lsBenMeatYield">High meat yield</li>
+                            <li data-i18n="lsBenBreast">Large breast size</li>
+                            <li data-i18n="lsBenUniformity">Good uniformity</li>
+                            <li data-i18n="lsBenLivability">Good livability</li>
+                            <li data-i18n="lsBenIntensive">Suitable for intensive farming</li>
+                          </ul>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div id="ls-broiler-cta" class="fold-panel fold-panel-cta">
+                <div class="fold-inner">
+                  <a href="/contact" class="btn mt-5 w-full" data-i18n="contactUs">Contact us</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative h-64 overflow-hidden bg-neutral-200">
+              <img src="img/photos/novogen-brown.jpg" width="1376" height="768" alt="Brown layer hens standing together" loading="lazy" decoding="async" class="h-full w-full object-cover object-[55%_50%] transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h3 class="min-h-[1.75rem] text-lg font-bold">
+                  <button type="button" class="fold-toggle" aria-controls="ls-layer ls-layer-cta">
+                    <span data-i18n="lsLayerTitle">Layer Breed</span>
+                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="ls-layer" class="fold-panel">
+                  <div class="fold-inner">
+                    <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsBreedName">Breed name</dt>
+                        <dd>Novogen Brown</dd>
+                      </div>
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsOrigin">Origin</dt>
+                        <dd data-i18n="lsOriginFrance">France</dd>
+                      </div>
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsBenefits">Benefits</dt>
+                        <dd>
+                          <ul class="mt-1 list-disc space-y-1 pl-4 marker:text-brand">
+                            <li data-i18n="lsBenEggProduction">High egg production</li>
+                            <li data-i18n="lsBenEggQuality">Good egg quality</li>
+                            <li data-i18n="lsBenFeedEff">Good feed efficiency</li>
+                            <li data-i18n="lsBenAdapt">Good adaptability</li>
+                            <li data-i18n="lsBenCalm">Easy to raise (not pecking)</li>
+                            <li data-i18n="lsBenLivability">Good livability</li>
+                            <li data-i18n="lsBenCycle">Long production cycle</li>
+                          </ul>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div id="ls-layer-cta" class="fold-panel fold-panel-cta">
+                <div class="fold-inner">
+                  <a href="/contact" class="btn mt-5 w-full" data-i18n="contactUs">Contact us</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative h-64 overflow-hidden bg-neutral-200">
+              <img src="img/photos/ethnic-chicken.jpg" width="1376" height="768" alt="Black and brown native chickens walking on litter between yellow feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h3 class="min-h-[1.75rem] text-lg font-bold">
+                  <button type="button" class="fold-toggle" aria-controls="ls-ethnic ls-ethnic-cta">
+                    <span data-i18n="lsEthnicTitle">Native Chicken Breed</span>
+                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="ls-ethnic" class="fold-panel">
+                  <div class="fold-inner">
+                    <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsBreedName">Breed name</dt>
+                        <dd><span data-i18n="lsEthnicName">Native Chicken Breed</span></dd>
+                      </div>
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsOrigin">Origin</dt>
+                        <dd data-i18n="lsOriginMyanmar">Myanmar</dd>
+                      </div>
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsBenefits">Benefits</dt>
+                        <dd>
+                          <ul class="mt-1 list-disc space-y-1 pl-4 marker:text-brand">
+                            <li data-i18n="lsBenFcr">Excellent feed conversion ratio (FCR)</li>
+                            <li data-i18n="lsBenUniformity">Good uniformity</li>
+                            <li data-i18n="lsBenLivability">Good livability</li>
+                            <li data-i18n="lsBenIntensive">Suitable for intensive farming</li>
+                          </ul>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div id="ls-ethnic-cta" class="fold-panel fold-panel-cta">
+                <div class="fold-inner">
+                  <a href="/contact" class="btn mt-5 w-full" data-i18n="contactUs">Contact us</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
+            <div class="relative h-64 overflow-hidden bg-neutral-200">
+              <img src="img/photos/hychick.jpg" width="1376" height="768" alt="White chickens on litter in a farm house with yellow feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h3 class="min-h-[1.75rem] text-lg font-bold">
+                  <button type="button" class="fold-toggle" aria-controls="ls-hychick ls-hychick-cta">
+                    <span data-i18n="lsHychickTitle">Hi-Chick Breed</span>
+                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="ls-hychick" class="fold-panel">
+                  <div class="fold-inner">
+                    <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsBreedName">Breed name</dt>
+                        <dd>Hi-Chick</dd>
+                      </div>
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsOrigin">Origin</dt>
+                        <dd data-i18n="lsOriginMyanmar">Myanmar</dd>
+                      </div>
+                      <div>
+                        <dt class="font-semibold" data-i18n="lsBenefits">Benefits</dt>
+                        <dd>
+                          <ul class="mt-1 list-disc space-y-1 pl-4 marker:text-brand">
+                            <li data-i18n="lsBenFcr">Excellent feed conversion ratio (FCR)</li>
+                            <li data-i18n="lsBenUniformity">Good uniformity</li>
+                            <li data-i18n="lsBenLivability">Good livability</li>
+                            <li data-i18n="lsBenIntensive">Suitable for intensive farming</li>
+                          </ul>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div id="ls-hychick-cta" class="fold-panel fold-panel-cta">
+                <div class="fold-inner">
+                  <a href="/contact" class="btn mt-5 w-full" data-i18n="contactUs">Contact us</a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -354,7 +637,7 @@
           <!-- Blank slots: put the picture inside the grey box and the text in the title and paragraph. -->
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
             <div class="relative h-52 overflow-hidden bg-neutral-200">
-              <img src="img/hero/hero-shwebo.jpg" width="1200" height="896" alt="Shwe Bo feed mill: storage silos, tower and loaded delivery trucks" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_35%] transition-transform duration-500 group-hover:scale-105">
+              <img src="img/hero/hero-shwebo.jpg" width="1200" height="896" alt="Shwe Bo feed mill: storage silos, tower and loaded delivery trucks" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_35%] transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1200 / 896">
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
@@ -366,6 +649,10 @@
               <div id="cp-shwebo" class="fold-panel">
                 <div class="fold-inner">
                   <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
+                    <div>
+                      <dt class="font-semibold" data-i18n="cpBuilt">Built</dt>
+                      <dd>2014</dd>
+                    </div>
                     <div>
                       <dt class="font-semibold" data-i18n="fpLocation">Location</dt>
                       <dd data-i18n="cpPlaceShwebo">Shwe Bo Industrial Zone</dd>
@@ -385,7 +672,7 @@
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
             <div class="relative h-52 overflow-hidden bg-neutral-200">
-              <img src="img/hero/hero-bellin.jpg" width="1376" height="768" alt="Aerial view of the Bellin feed mill with its silos and warehouses" loading="lazy" decoding="async" class="h-full w-full object-cover object-[45%_50%] transition-transform duration-500 group-hover:scale-105">
+              <img src="img/hero/hero-bellin.jpg" width="1376" height="768" alt="Aerial view of the Bellin feed mill with its silos and warehouses" loading="lazy" decoding="async" class="h-full w-full object-cover object-[45%_50%] transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
@@ -420,12 +707,12 @@
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
             <div class="relative h-52 overflow-hidden bg-neutral-200">
-              <img src="img/hero/hero-breeder.jpg" width="1376" height="768" alt="Aerial view of the breeder farm and its long poultry houses" loading="lazy" decoding="async" class="h-full w-full object-cover object-[40%_45%] transition-transform duration-500 group-hover:scale-105">
+              <img src="img/hero/hero-breeder.jpg" width="1376" height="768" alt="Aerial view of the breeder farm and its long poultry houses" loading="lazy" decoding="async" class="h-full w-full object-cover object-[40%_45%] transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="cp-ohmdaw-breeder">
-                  <span data-i18n="cpOhmdawBreederTitle">Breeder Farm</span>
+                  <span data-i18n="cpOhmdawBreederTitle">Ohm Daw Breeder Farm (OhnTaw)</span>
                   <i class="fas fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </h3>
@@ -435,6 +722,10 @@
                     <div>
                       <dt class="font-semibold" data-i18n="cpBuilt">Built</dt>
                       <dd>2012</dd>
+                    </div>
+                    <div>
+                      <dt class="font-semibold" data-i18n="fpLocation">Location</dt>
+                      <dd data-i18n="cpPlaceSagaing">Sagaing</dd>
                     </div>
                     <div>
                       <dt class="font-semibold" data-i18n="cpDetails">Details</dt>
@@ -451,12 +742,12 @@
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
             <div class="relative h-52 overflow-hidden bg-neutral-200">
-              <img src="img/hero/hero-hatchery.jpg" width="1376" height="768" alt="Entrance gate of the hatchery with the KT sign" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_50%] transition-transform duration-500 group-hover:scale-105">
+              <img src="img/hero/hero-hatchery.jpg" width="1376" height="768" alt="Entrance gate of the hatchery with the KT sign" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_50%] transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="cp-ohmdaw-hatchery">
-                  <span data-i18n="cpOhmdawHatcheryTitle">OhnTaw Hatchery</span>
+                  <span data-i18n="cpOhmdawHatcheryTitle">Sagaing Chicken Hatchery</span>
                   <i class="fas fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </h3>
@@ -466,6 +757,14 @@
                     <div>
                       <dt class="font-semibold" data-i18n="cpBuilt">Built</dt>
                       <dd>2012</dd>
+                    </div>
+                    <div>
+                      <dt class="font-semibold" data-i18n="fpLocation">Location</dt>
+                      <dd data-i18n="cpPlaceSagaing">Sagaing</dd>
+                    </div>
+<div>
+                      <dt class="font-semibold" data-i18n="cpDetails">Details</dt>
+                      <dd data-i18n="cpOhmdawDetails">Provides healthy and strong chicks.</dd>
                     </div>
                     <div>
                       <dt class="font-semibold" data-i18n="cpCapacity">Capacity</dt>
@@ -478,12 +777,12 @@
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
             <div class="relative h-52 overflow-hidden bg-neutral-200">
-              <img src="img/photos/commercial-broiler-farm.jpg" width="1376" height="768" alt="Inside a commercial broiler house with rows of chickens and feeding lines" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+              <img src="img/photos/commercial-broiler-farm.jpg" width="1376" height="768" alt="Inside a commercial broiler house with rows of chickens and feeding lines" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="cp-broiler">
-                  <span data-i18n="cpBroilerTitle">Commercial Broiler Farm</span>
+                  <span data-i18n="cpBroilerTitle">Broiler Farm</span>
                   <i class="fas fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </h3>
@@ -496,7 +795,7 @@
                     </div>
                     <div>
                       <dt class="font-semibold" data-i18n="cpBirds">Birds raised</dt>
-                      <dd data-i18n="cpBroilerBirds">250,000</dd>
+                      <dd data-i18n="cpBroilerBirds">300,000</dd>
                     </div>
                     <div>
                       <dt class="font-semibold" data-i18n="cpDelivery">Delivery</dt>
@@ -510,12 +809,12 @@
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
             <div class="relative h-52 overflow-hidden bg-neutral-200">
-              <img src="img/photos/commercial-layer-farm.jpg" width="1376" height="768" alt="Aisle between caged layer hens inside a commercial layer house" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+              <img src="img/photos/commercial-layer-farm.jpg" width="1376" height="768" alt="Aisle between caged layer hens inside a commercial layer house" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="cp-layer">
-                  <span data-i18n="cpLayerTitle">Commercial Layer Farm</span>
+                  <span data-i18n="cpLayerTitle">Layer Farm</span>
                   <i class="fas fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </h3>
@@ -541,11 +840,11 @@
             </div>
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-52 overflow-hidden bg-neutral-200"><img src="img/photos/hychick.jpg" width="1376" height="768" alt="White chickens on litter in a farm house with yellow feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"></div>
+            <div class="relative h-52 overflow-hidden bg-neutral-200"><img src="img/photos/hychick.jpg" width="1376" height="768" alt="White chickens on litter in a farm house with yellow feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768"></div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="cp-hichick">
-                  <span data-i18n="cpHichickTitle">Commercial Hi-Chick Farm</span>
+                  <span data-i18n="cpHichickTitle">Hi-Chick Farm</span>
                   <i class="fas fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </h3>
@@ -571,11 +870,11 @@
             </div>
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-52 overflow-hidden bg-neutral-200"><img src="img/photos/ethnic-chicken.jpg" width="1376" height="768" alt="Black and brown color chickens on litter between yellow feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"></div>
+            <div class="relative h-52 overflow-hidden bg-neutral-200"><img src="img/photos/ethnic-chicken.jpg" width="1376" height="768" alt="Black and brown color chickens on litter between yellow feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768"></div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="cp-color">
-                  <span data-i18n="cpColorTitle">Commercial Color Chicken Farm</span>
+                  <span data-i18n="cpColorTitle">Native Chicken Farm</span>
                   <i class="fas fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </h3>
@@ -595,13 +894,13 @@
                       <dd data-i18n="cpColorDelivery">800 live chickens delivered across Mandalay daily</dd>
                     </div>
                   </dl>
-                  <p class="mt-3 text-sm font-semibold" data-i18n="cpColorNote">One of the largest color chicken farms in Upper Myanmar.</p>
+                  <p class="mt-3 text-sm font-semibold" data-i18n="cpColorNote">One of the largest native chicken farms in Upper Myanmar.</p>
                 </div>
               </div>
             </div>
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-52 overflow-hidden bg-neutral-200"><img src="img/photos/mina-processing-plant.jpg" width="1376" height="774" alt="Workers processing chicken on conveyor lines in a poultry processing plant" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"></div>
+            <div class="relative h-52 overflow-hidden bg-neutral-200"><img src="img/photos/mina-processing-plant.jpg" width="1376" height="774" alt="Workers processing chicken on conveyor lines in a poultry processing plant" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 774"></div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="cp-mina">
@@ -642,7 +941,7 @@
           <!-- Blank slots: put the picture inside the grey box and the text in the title and paragraph. -->
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
             <div class="relative h-56 overflow-hidden bg-neutral-200">
-              <img src="img/photos/myit-kyi-nar-feedmill.jpg" width="1376" height="768" alt="Aerial view of the planned Myit Kyi Nar feed mill compound with sheds and silos" loading="lazy" decoding="async" class="h-full w-full object-cover object-[75%_50%] transition-transform duration-500 group-hover:scale-105">
+              <img src="img/photos/myit-kyi-nar-feedmill.jpg" width="1376" height="768" alt="Aerial view of the planned Myit Kyi Nar feed mill compound with sheds and silos" loading="lazy" decoding="async" class="h-full w-full object-cover object-[75%_50%] transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
@@ -677,7 +976,7 @@
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
             <div class="relative h-56 overflow-hidden bg-neutral-200">
-              <img src="img/photos/myit-kyi-nar-breeder.jpeg" width="1376" height="768" alt="Inside a breeder poultry house with feeders, nest boxes and hens" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+              <img src="img/photos/myit-kyi-nar-breeder.jpeg" width="1376" height="768" alt="Inside a breeder poultry house with feeders, nest boxes and hens" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
@@ -708,7 +1007,7 @@
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
             <div class="relative h-56 overflow-hidden bg-neutral-200">
-              <img src="img/photos/myit-kyi-nar-hatchery.jpg" width="1376" height="768" alt="Aerial view of the Myit Kyi Nar hatchery building with the KT Hatchery sign" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+              <img src="img/photos/myit-kyi-nar-hatchery.jpg" width="1376" height="768" alt="Aerial view of the Myit Kyi Nar hatchery building with the KT Hatchery sign" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
@@ -738,7 +1037,7 @@
             </div>
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-56 overflow-hidden bg-neutral-200"><img src="img/photos/pet-food-factory.jpg" width="1376" height="768" alt="Pet food factory with a canning line and stainless steel tanks" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"></div>
+            <div class="relative h-56 overflow-hidden bg-neutral-200"><img src="img/photos/pet-food-factory.jpg" width="1376" height="768" alt="Pet food factory with a canning line and stainless steel tanks" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768"></div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="fp-pet">
@@ -751,11 +1050,11 @@
                   <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
                     <div>
                       <dt class="font-semibold" data-i18n="fpLocation">Location</dt>
-                      <dd data-i18n="fpLocationTba">To be announced</dd>
+                      <dd data-i18n="fpLocationMdy">Pyigyitagon Township, Mandalay Region</dd>
                     </div>
                     <div>
                       <dt class="font-semibold" data-i18n="fpProducts">Products</dt>
-                      <dd data-i18n="fpPetProducts">Wet pet food, dry pet food, pet treats, litter products</dd>
+                      <dd data-i18n="fpPetProducts">Wet pet food, dry pet food, treats, litter products</dd>
                     </div>
                   </dl>
                 </div>
@@ -763,7 +1062,7 @@
             </div>
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-56 overflow-hidden bg-neutral-200"><img src="img/photos/deli-meat.jpg" width="1376" height="774" alt="Workers making sausages and chicken nuggets on a deli meat production line" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"></div>
+            <div class="relative h-56 overflow-hidden bg-neutral-200"><img src="img/photos/deli-meat.jpg" width="1376" height="774" alt="Workers making sausages and chicken nuggets on a deli meat production line" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 774"></div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="fp-deli">
@@ -776,7 +1075,7 @@
                   <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
                     <div>
                       <dt class="font-semibold" data-i18n="fpLocation">Location</dt>
-                      <dd data-i18n="fpLocationTba">To be announced</dd>
+                      <dd data-i18n="fpLocationMdy">Pyigyitagon Township, Mandalay Region</dd>
                     </div>
                     <div>
                       <dt class="font-semibold" data-i18n="fpProducts">Products</dt>
@@ -788,7 +1087,7 @@
             </div>
           </article>
           <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-56 overflow-hidden bg-neutral-200"><img src="img/photos/canned-food.jpg" width="1376" height="774" alt="Workers filling cans with cooked chicken on a canning line" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"></div>
+            <div class="relative h-56 overflow-hidden bg-neutral-200"><img src="img/photos/canned-food.jpg" width="1376" height="774" alt="Workers filling cans with cooked chicken on a canning line" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 774"></div>
             <div class="p-5">
               <h3 class="text-lg font-bold">
                 <button type="button" class="fold-toggle" aria-controls="fp-canned">
@@ -801,11 +1100,11 @@
                   <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
                     <div>
                       <dt class="font-semibold" data-i18n="fpLocation">Location</dt>
-                      <dd data-i18n="fpLocationTba">To be announced</dd>
+                      <dd data-i18n="fpLocationMdy">Pyigyitagon Township, Mandalay Region</dd>
                     </div>
                     <div>
                       <dt class="font-semibold" data-i18n="fpProducts">Products</dt>
-                      <dd data-i18n="fpCanProducts">Chicken SPAM (Luncheon), chicken curry (green, red, Indian), egg</dd>
+                      <dd data-i18n="fpCanProducts">Chicken SPAM (Luncheon), ready-to-cook curry paste, egg</dd>
                     </div>
                   </dl>
                 </div>
@@ -816,383 +1115,143 @@
       </div>
     </section>
 
-    <!-- ============ FEED MILL PRODUCTS ============ -->
-    <section id="feedmill" class="scroll-mt-20 bg-brand-dark py-20 lg:py-24">
+    <!-- ============ HISTORY ============ -->
+    <section id="history" class="scroll-mt-20 bg-brand py-12 lg:py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
-          <p class="text-xs font-bold uppercase tracking-widest" data-i18n="feedMillEyebrow">KT feed range</p>
-          <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" data-i18n="feedMillProducts">Feed mill products</h2>
-          <p class="mt-3 text-base sm:text-lg" data-i18n="feedMillLead">Feed for cattle, poultry and fish from our own mill.</p>
+          <p class="text-xs font-bold uppercase tracking-widest" data-i18n="ourStory">Our story</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" data-i18n="storyTitle">History</h2>
+          <p class="mt-4 text-base sm:text-lg" data-i18n="storyLead">KT was founded in Shwe Bo by U Tin Tun Oo with his friends and family. The purpose of the company is to give the best quality feed to Myanmar livestock farmers.</p>
         </div>
-        <div class="mt-14 grid grid-cols-2 gap-3 min-[520px]:grid-cols-3 sm:gap-6 lg:grid-cols-4">
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-311.webp" width="614" height="900" alt="KT 311 Broiler Pre-Starter Crumble bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catBroiler">Broiler</span>
+        <div class="fold-grid mt-9 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+          <article class="group flex flex-col">
+            <div class="aspect-[16/9] overflow-hidden bg-[#e5e5e5] rounded-2xl border border-white/25 shadow-lg shadow-black/25">
+              <img src="img/photos/1991.jpg" width="2436" height="904" alt="KHIT TAUK TUN 1991 founding illustration with logo and farm" loading="lazy" decoding="async" class="h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 2436 / 904">
             </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 311</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Broiler Pre-Starter Crumble</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p311">Pre-starter crumble for young broilers.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
+            <div class="mt-4 flex items-center gap-2.5">
+              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
+              <span class="text-2xl font-extrabold leading-none">1991</span>
+              <span class="h-px flex-1 bg-white/35 lg:-mr-6" aria-hidden="true"></span>
             </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-312.webp" width="615" height="900" alt="KT 312 Broiler Starter Mini-Pellet bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catBroiler">Broiler</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 312</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Broiler Starter Mini-Pellet</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p312">Starter mini-pellet for broilers.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-313.webp" width="615" height="900" alt="KT 313 Broiler Grower Pellet Feed bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catBroiler">Broiler</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 313</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Broiler Grower Pellet Feed</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p313">Grower pellet feed for broilers.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-503C.webp" width="644" height="900" alt="KT 503(C) Layer Concentrate Feed bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 503(C)</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Layer Concentrate Feed</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p503c">Concentrate to blend with locally sourced grain.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-501.webp" width="641" height="900" alt="KT 501 S1 Layer Starter Mash bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 501 S1</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Layer Starter Mash</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p501">Mash for layer chicks, day 1 to week 5.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-502.webp" width="642" height="900" alt="KT 502 Layer Grower Mash bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 502</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Layer Grower Mash</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p502">Mash for growing layers, weeks 10 to 16.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-503.webp" width="640" height="900" alt="KT 503 Layer Feed Mash bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 503</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Layer Feed Mash</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p503">Mash for laying hens.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-504.webp" width="643" height="900" alt="KT 504 Late-Layer Mash bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catLayer">Layer</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 504</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Late-Layer Mash</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p504">Mash for late layers, over 50 weeks.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-211.webp" width="645" height="900" alt="KT 211 Hi-Chick Starter Crumble bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catHiChick">Hi-Chick</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 211</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Hi-Chick Starter Crumble</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p211">Starter crumble for Hi-Chick chicks.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-212.webp" width="632" height="900" alt="KT 212 Hi-Chick Grower Mini-Pellet bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catHiChick">Hi-Chick</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 212</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Hi-Chick Grower Mini-Pellet</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p212">Grower mini-pellet for Hi-Chick birds.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-103.webp" width="605" height="900" alt="KT 103 Beef Cattle Concentrate Feed bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catCattle">Cattle</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 103</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Beef Cattle Concentrate Feed</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p103">Concentrate feed for beef cattle. Crude protein min. 18%.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50 sm:aspect-[5/6]">
-              <img src="img/products/KT-514.webp" width="605" height="900" alt="KT 514 Rohu &amp; Carp Finisher Feed bag" loading="lazy" class="absolute inset-0 h-full w-full object-contain p-1.5 drop-shadow-md sm:p-4 transition-transform duration-300 group-hover:scale-105">
-              <span class="absolute left-2 top-2 rounded-md border border-black bg-white px-1.5 py-0.5 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-2 sm:text-xs" data-i18n="catFish">Fish</span>
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-              <div>
-                <p class="text-[11px] font-bold sm:text-xs">KT 514</p>
-                <h3 class="mt-0.5 text-sm font-bold leading-snug sm:text-base">Rohu &amp; Carp Finisher Feed</h3>
-                <p class="mt-1 text-xs leading-snug text-neutral-800 sm:mt-1.5 sm:text-sm sm:leading-normal" data-i18n="p514">Finisher feed for rohu and carp. Crude protein min. 19%.</p>
-              </div>
-              <a href="/contact" class="btn btn-sm mt-3 w-full sm:mt-4" data-i18n="contactUs">Contact us</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ LIVESTOCK PRODUCTS ============ -->
-    <section id="livestock" class="scroll-mt-20 bg-brand py-20 lg:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-3xl text-center">
-          <p class="text-xs font-bold uppercase tracking-widest" data-i18n="agritech">Agritech</p>
-          <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" data-i18n="livestockProducts">Livestock products</h2>
-          <p class="mt-3 text-base sm:text-lg" data-i18n="livestockLead">Eggs, chicken and day-old chicks raised on KT feed.</p>
-        </div>
-        <div class="fold-grid mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-64 overflow-hidden bg-neutral-200">
-              <img src="img/photos/ross-308.jpg" width="1376" height="768" alt="Broiler chickens on litter in a house with hanging feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <h3 class="min-h-[1.75rem] text-lg font-bold">
-                  <button type="button" class="fold-toggle" aria-controls="ls-broiler ls-broiler-cta">
-                    <span data-i18n="lsBroilerTitle">Broiler Breed</span>
-                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                  </button>
-                </h3>
-                <div id="ls-broiler" class="fold-panel">
-                  <div class="fold-inner">
-                    <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsBreedName">Breed name</dt>
-                        <dd>Ross 308</dd>
-                      </div>
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsOrigin">Origin</dt>
-                        <dd data-i18n="lsOriginUSA">USA</dd>
-                      </div>
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsBenefits">Benefits</dt>
-                        <dd>
-                          <ul class="mt-1 list-disc space-y-1 pl-4 marker:text-brand">
-                            <li data-i18n="lsBenGrowth">Fast growth rate</li>
-                            <li data-i18n="lsBenFcr">Excellent feed conversion ratio (FCR)</li>
-                            <li data-i18n="lsBenMeatYield">High meat yield</li>
-                            <li data-i18n="lsBenBreast">Large breast size</li>
-                            <li data-i18n="lsBenUniformity">Good uniformity</li>
-                            <li data-i18n="lsBenLivability">Good livability</li>
-                            <li data-i18n="lsBenIntensive">Suitable for intensive farming</li>
-                            <li data-i18n="lsBenProcessing">Good processing yield</li>
-                          </ul>
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-              <div id="ls-broiler-cta" class="fold-panel fold-panel-cta">
-                <div class="fold-inner">
-                  <a href="/contact" class="btn mt-5 w-full" data-i18n="contactUs">Contact us</a>
-                </div>
+            <h3 class="mt-2.5 text-lg font-bold">
+              <button type="button" class="fold-toggle" aria-controls="hist-1991">
+                <span data-i18n="history1991Title">KT is founded</span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+            </h3>
+            <div id="hist-1991" class="fold-panel">
+              <div class="fold-inner">
+                <p class="mt-1.5 text-sm leading-relaxed text-white/90" data-i18n="history1991Body">Started business in East Kwet Thit ward, Shwe Bo, as a quality dried fish supplier to livestock farmers.</p>
               </div>
             </div>
           </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-64 overflow-hidden bg-neutral-200">
-              <img src="img/photos/novogen-brown.jpg" width="1376" height="768" alt="Brown layer hens standing together" loading="lazy" decoding="async" class="h-full w-full object-cover object-[55%_50%] transition-transform duration-500 group-hover:scale-105">
+          <article class="group flex flex-col">
+            <div class="aspect-[16/9] overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25">
+              <img src="img/hero/hero-shwebo.jpg" width="1200" height="896" alt="Shwe Bo feed mill: storage silos, tower and loaded delivery trucks" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_35%] transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1200 / 896">
             </div>
-            <div class="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <h3 class="min-h-[1.75rem] text-lg font-bold">
-                  <button type="button" class="fold-toggle" aria-controls="ls-layer ls-layer-cta">
-                    <span data-i18n="lsLayerTitle">Layer Breed</span>
-                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                  </button>
-                </h3>
-                <div id="ls-layer" class="fold-panel">
-                  <div class="fold-inner">
-                    <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsBreedName">Breed name</dt>
-                        <dd>Novogen Brown</dd>
-                      </div>
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsOrigin">Origin</dt>
-                        <dd data-i18n="lsOriginFrance">France</dd>
-                      </div>
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsBenefits">Benefits</dt>
-                        <dd>
-                          <ul class="mt-1 list-disc space-y-1 pl-4 marker:text-brand">
-                            <li data-i18n="lsBenEggProduction">High egg production</li>
-                            <li data-i18n="lsBenEggQuality">Good egg quality</li>
-                            <li data-i18n="lsBenFeedEff">Good feed efficiency</li>
-                            <li data-i18n="lsBenAdapt">Good adaptability</li>
-                            <li data-i18n="lsBenCalm">Calm temperament</li>
-                            <li data-i18n="lsBenLivability">Good livability</li>
-                            <li data-i18n="lsBenBrownEggs">Large brown eggs</li>
-                            <li data-i18n="lsBenCycle">Long production cycle</li>
-                          </ul>
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-              <div id="ls-layer-cta" class="fold-panel fold-panel-cta">
-                <div class="fold-inner">
-                  <a href="/contact" class="btn mt-5 w-full" data-i18n="contactUs">Contact us</a>
-                </div>
+            <div class="mt-4 flex items-center gap-2.5">
+              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
+              <span class="text-2xl font-extrabold leading-none">2006</span>
+              <span class="h-px flex-1 bg-white/35 lg:-mr-6" aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-2.5 text-lg font-bold">
+              <button type="button" class="fold-toggle" aria-controls="hist-2006">
+                <span data-i18n="history2006Title">Move to the Industrial Zone</span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+            </h3>
+            <div id="hist-2006" class="fold-panel">
+              <div class="fold-inner">
+                <p class="mt-1.5 text-sm leading-relaxed text-white/90" data-i18n="history2006Body">Moved to the Shwe Bo Industrial Zone and established the industrial feed mill.</p>
               </div>
             </div>
           </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-64 overflow-hidden bg-neutral-200">
-              <img src="img/photos/ethnic-chicken.jpg" width="1376" height="768" alt="Black and brown native chickens walking on litter between yellow feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+          <article class="group flex flex-col">
+            <div class="aspect-[16/9] overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25">
+              <img src="img/photos/2012.jpeg" width="1105" height="895" alt="KT livestock pellet feed mill building with yellow KT signboard" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_40%] transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1105 / 895">
             </div>
-            <div class="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <h3 class="min-h-[1.75rem] text-lg font-bold">
-                  <button type="button" class="fold-toggle" aria-controls="ls-ethnic ls-ethnic-cta">
-                    <span data-i18n="lsEthnicTitle">Ethnic Color Chicken Breed</span>
-                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                  </button>
-                </h3>
-                <div id="ls-ethnic" class="fold-panel">
-                  <div class="fold-inner">
-                    <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsBreedName">Breed name</dt>
-                        <dd><span data-i18n="lsEthnicName">Native Chicken Breed</span></dd>
-                      </div>
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsOrigin">Origin</dt>
-                        <dd data-i18n="lsOriginMyanmar">Myanmar</dd>
-                      </div>
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsBenefits">Benefits</dt>
-                        <dd>
-                          <ul class="mt-1 list-disc space-y-1 pl-4 marker:text-brand">
-                            <li data-i18n="lsBenFcr">Excellent feed conversion ratio (FCR)</li>
-                            <li data-i18n="lsBenUniformity">Good uniformity</li>
-                            <li data-i18n="lsBenLivability">Good livability</li>
-                            <li data-i18n="lsBenIntensive">Suitable for intensive farming</li>
-                            <li data-i18n="lsBenProcessing">Good processing yield</li>
-                          </ul>
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-              <div id="ls-ethnic-cta" class="fold-panel fold-panel-cta">
-                <div class="fold-inner">
-                  <a href="/contact" class="btn mt-5 w-full" data-i18n="contactUs">Contact us</a>
-                </div>
+            <div class="mt-4 flex items-center gap-2.5">
+              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
+              <span class="text-2xl font-extrabold leading-none">2011</span>
+              <span class="h-px flex-1 bg-white/35" aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-2.5 text-lg font-bold">
+              <button type="button" class="fold-toggle" aria-controls="hist-2011">
+                <span data-i18n="history2011Title">Pellet machine</span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+            </h3>
+            <div id="hist-2011" class="fold-panel">
+              <div class="fold-inner">
+                <p class="mt-1.5 text-sm leading-relaxed text-white/90" data-i18n="history2011Body">The Shwe Bo pellet machine was established in the Shwe Bo Industrial Zone.</p>
               </div>
             </div>
           </article>
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg">
-            <div class="relative h-64 overflow-hidden bg-neutral-200">
-              <img src="img/photos/hychick.jpg" width="1376" height="768" alt="White chickens on litter in a farm house with yellow feeders" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <h3 class="min-h-[1.75rem] text-lg font-bold">
-                  <button type="button" class="fold-toggle" aria-controls="ls-hychick ls-hychick-cta">
-                    <span data-i18n="lsHychickTitle">Hi-Chick Breed</span>
-                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                  </button>
-                </h3>
-                <div id="ls-hychick" class="fold-panel">
-                  <div class="fold-inner">
-                    <dl class="mt-3 space-y-2.5 text-sm text-neutral-800">
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsBreedName">Breed name</dt>
-                        <dd>Hychick</dd>
-                      </div>
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsOrigin">Origin</dt>
-                        <dd data-i18n="lsOriginMyanmar">Myanmar</dd>
-                      </div>
-                      <div>
-                        <dt class="font-semibold" data-i18n="lsBenefits">Benefits</dt>
-                        <dd>
-                          <ul class="mt-1 list-disc space-y-1 pl-4 marker:text-brand">
-                            <li data-i18n="lsBenFcr">Excellent feed conversion ratio (FCR)</li>
-                            <li data-i18n="lsBenUniformity">Good uniformity</li>
-                            <li data-i18n="lsBenLivability">Good livability</li>
-                            <li data-i18n="lsBenIntensive">Suitable for intensive farming</li>
-                            <li data-i18n="lsBenProcessing">Good processing yield</li>
-                          </ul>
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
+          <article class="group flex flex-col">
+            <div id="history-slides" class="relative aspect-[16/9] overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25" role="group" aria-roledescription="carousel" aria-label="Hatchery and Bellin feed mill photos">
+              <div class="hist-slide absolute inset-0 z-10 opacity-100 transition-opacity duration-700 ease-in-out">
+                <img src="img/hero/hero-hatchery.jpg" width="1376" height="768" alt="Entrance gate of the hatchery with the KT sign" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_50%]" style="aspect-ratio: 1376 / 768">
               </div>
-              <div id="ls-hychick-cta" class="fold-panel fold-panel-cta">
-                <div class="fold-inner">
-                  <a href="/contact" class="btn mt-5 w-full" data-i18n="contactUs">Contact us</a>
-                </div>
+              <div class="hist-slide pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-700 ease-in-out" aria-hidden="true">
+                <img src="img/hero/hero-bellin.jpg" width="1376" height="768" alt="Aerial view of the Bellin feed mill with its silos and warehouses" loading="lazy" decoding="async" class="h-full w-full object-cover object-[45%_50%]" style="aspect-ratio: 1376 / 768">
+              </div>
+            </div>
+            <div class="mt-4 flex items-center gap-2.5">
+              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
+              <span class="text-2xl font-extrabold leading-none">2012</span>
+              <span class="h-px flex-1 bg-white/35 lg:-mr-6" aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-2.5 text-lg font-bold">
+              <button type="button" class="fold-toggle" aria-controls="hist-2012">
+                <span data-i18n="history2012Title">Headquarter, Breeder Farm and Bellin Feedmill</span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+            </h3>
+            <div id="hist-2012" class="fold-panel">
+              <div class="fold-inner">
+                <p class="mt-1.5 text-sm leading-relaxed text-white/90" data-i18n="history2012Body">The Shwe Bo headquarter was opened. The Breeder Farm was also started in Sagaing, and the Bellin feed mill in Kyaukse began operating.</p>
+              </div>
+            </div>
+          </article>
+          <article class="group flex flex-col">
+            <div class="aspect-[16/9] overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25">
+              <img src="img/hero/hero-breeder.jpg" width="1376" height="768" alt="Aerial view of the breeder farm and its long poultry houses" loading="lazy" decoding="async" class="h-full w-full object-cover object-[40%_45%] transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1376 / 768">
+            </div>
+            <div class="mt-4 flex items-center gap-2.5">
+              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
+              <span class="text-2xl font-extrabold leading-none">2013</span>
+              <span class="h-px flex-1 bg-white/35 lg:-mr-6" aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-2.5 text-lg font-bold">
+              <button type="button" class="fold-toggle" aria-controls="hist-2013">
+                <span data-i18n="history2013Title">Hatchery and commercial Closed-house farms</span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+            </h3>
+            <div id="hist-2013" class="fold-panel">
+              <div class="fold-inner">
+                <p class="mt-1.5 text-sm leading-relaxed text-white/90" data-i18n="history2013Body">The hatchery project began in Sagaing and Closed-house commercial farms were stared in other parts of Sagaing region.</p>
+              </div>
+            </div>
+          </article>
+          <article class="group flex flex-col">
+            <div class="aspect-[16/9] overflow-hidden bg-neutral-200 rounded-2xl border border-white/25 shadow-lg shadow-black/25">
+              <img src="img/photos/2026.jpg" width="1310" height="736" alt="Aerial view of the KT feed mill with three storage silos in 2026" loading="lazy" decoding="async" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="aspect-ratio: 1310 / 736">
+            </div>
+            <div class="mt-4 flex items-center gap-2.5">
+              <span class="h-4 w-4 shrink-0 rounded-full bg-brand-gold ring-4 ring-white/25" aria-hidden="true"></span>
+              <span class="text-2xl font-extrabold leading-none">2026</span>
+              <span class="h-px flex-1 bg-white/35" aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-2.5 text-lg font-bold">
+              <button type="button" class="fold-toggle" aria-controls="hist-2026">
+                <span data-i18n="history2026Title">Among Myanmar’s largest</span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+            </h3>
+            <div id="hist-2026" class="fold-panel">
+              <div class="fold-inner">
+                <p class="mt-1.5 text-sm leading-relaxed text-white/90" data-i18n="history2026Body">KT is now one of the largest feed mill companies in Myanmar, competing with the international giant brands. We are based in Shwe Bo, Bellin and Myit Kyi Nar for feed mills, and in Myit Kyi Nar and Sagaing for chicks, and continue moving forward with our future plans.</p>
               </div>
             </div>
           </article>
@@ -1211,7 +1270,7 @@
 
         <div class="contact-card mx-auto mt-14 grid max-w-5xl overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm lg:grid-cols-5">
           <div class="relative h-56 sm:h-72 lg:col-span-2 lg:h-auto">
-            <img src="img/photos/cp2.jpg" width="1800" height="1237" loading="lazy" alt="KHIT TAUK factory behind the main gate" class="absolute inset-0 h-full w-full object-cover object-[center_60%]">
+            <img src="img/photos/cp2.jpg" width="1800" height="1237" loading="lazy" alt="KHIT TAUK factory behind the main gate" class="absolute inset-0 h-full w-full object-cover object-[center_60%]" style="aspect-ratio: 1800 / 1237">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
             <p class="absolute bottom-4 left-5 right-5 text-sm font-semibold text-white">KHIT TAUK TUN Livestock and Marine Products Co., Ltd.</p>
           </div>
@@ -1221,15 +1280,15 @@
               <h3 class="text-lg font-extrabold" data-i18n="phone">Phone</h3>
               <ul class="mt-3 grid gap-3 sm:grid-cols-2">
                 <li>
-                  <a href="tel:+959978559505" class="phone-link flex items-center gap-3 rounded-xl border-2 border-black bg-white px-4 py-3 text-lg font-extrabold tabular-nums transition-colors hover:bg-red-50">
+                  <a href="tel:+959971495075" class="phone-link flex items-center gap-3 rounded-xl border-2 border-black bg-white px-4 py-3 text-lg font-extrabold tabular-nums transition-colors hover:bg-red-50">
                     <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black text-white"><i class="fas fa-phone text-sm" aria-hidden="true"></i></span>
-                    09 978 559 505
+                    09 971 495 075
                   </a>
                 </li>
                 <li>
-                  <a href="tel:+95943012853" class="phone-link flex items-center gap-3 rounded-xl border-2 border-black bg-white px-4 py-3 text-lg font-extrabold tabular-nums transition-colors hover:bg-red-50">
+                  <a href="tel:+959954006103" class="phone-link flex items-center gap-3 rounded-xl border-2 border-black bg-white px-4 py-3 text-lg font-extrabold tabular-nums transition-colors hover:bg-red-50">
                     <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black text-white"><i class="fas fa-phone text-sm" aria-hidden="true"></i></span>
-                    09 430 12853
+                    09 954 006 103
                   </a>
                 </li>
               </ul>
@@ -1266,6 +1325,20 @@
                   <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-gold text-black"><i class="fas fa-location-dot text-sm" aria-hidden="true"></i></span>
                   <span>
                     <span class="block font-bold" data-i18n="locShwebo">Shwebo industrial zone</span>
+                    <span class="block text-sm text-neutral-800" data-i18n="regionSagaing">Sagaing Region</span>
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-gold text-black"><i class="fas fa-location-dot text-sm" aria-hidden="true"></i></span>
+                  <span>
+                    <span class="block font-bold" data-i18n="locMandalayOffice">Mandalay Office</span>
+                    <span class="block text-sm text-neutral-800" data-i18n="regionMandalay">Mandalay Region</span>
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-gold text-black"><i class="fas fa-location-dot text-sm" aria-hidden="true"></i></span>
+                  <span>
+                    <span class="block font-bold" data-i18n="locShweboOffice">Shwe Bo Office</span>
                     <span class="block text-sm text-neutral-800" data-i18n="regionSagaing">Sagaing Region</span>
                   </span>
                 </li>
@@ -1309,11 +1382,21 @@
   </footer>
 
   <!-- Site logic: language switch, portal button -->
-  <script src="js/app.js?v=founder-story-fix"></script>
+  <script src="js/app.js?v=role-permissions-2"></script>
 
   <!-- Page behaviour: slideshow, mobile menu, active nav link, scroll progress, reveal on scroll -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // ---------- Pictures still loading show a soft shimmer ----------
+      document.querySelectorAll('main img').forEach(img => {
+        if (img.complete) return;
+        const box = img.parentElement;
+        box.classList.add('skel');
+        const done = () => box.classList.remove('skel');
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      });
+
       // ---------- Hero slideshow ----------
       const slides = [...document.querySelectorAll('.slide-item')];
       const dots = [...document.querySelectorAll('.slide-dot')];
@@ -1385,86 +1468,85 @@
         hShow(0); hStart();
       }
 
-      // ---------- Phones: Current projects, Future projects and Livestock products ----------
-      // Cards show a picture and title, two per row. Tapping a title opens that card across the full row.
-      const foldGrids = [...document.querySelectorAll('.fold-grid')];
-      if (foldGrids.length) {
-        const foldPhone = window.matchMedia('(max-width: 639px)');
-        // Walk the cards row by row. A closed card with no closed partner would leave a gap, so it stretches across the row.
-        function foldLayout(grid) {
-          const cards = [...grid.children].filter(el => el.tagName === 'ARTICLE');
-          cards.forEach(card => card.classList.remove('is-wide'));
-          if (!foldPhone.matches) return;
-          let i = 0;
-          while (i < cards.length) {
-            if (cards[i].classList.contains('is-open')) { i += 1; continue; }
-            const next = cards[i + 1];
-            if (next && !next.classList.contains('is-open')) { i += 2; continue; }
-            if (cards[i].querySelector('.fold-toggle')) cards[i].classList.add('is-wide'); // an empty slot is left as it is
-            i += 1;
-          }
-        }
-        function foldSync() {
-          foldGrids.forEach(grid => {
-            grid.querySelectorAll('.fold-toggle').forEach(btn => {
-              if (foldPhone.matches) {
-                btn.disabled = false;
-                btn.setAttribute('aria-expanded', String(btn.closest('article').classList.contains('is-open')));
-              } else {
-                btn.disabled = true; // wider screens show everything, so the title is plain text
-                btn.removeAttribute('aria-expanded');
-              }
-            });
-            foldLayout(grid);
+      // ---------- Phones: card sections become swipe carousels ----------
+      // History, Current projects, Future projects, Feed mill products and Livestock products. From 640px up the normal grids stay.
+      const carPhone = window.matchMedia('(max-width: 639px)');
+      const carGrids = [...document.querySelectorAll('.fold-grid'), ...document.querySelectorAll('#feedmill .grid')];
+      carGrids.forEach(grid => {
+        const cards = [...grid.children].filter(el => el.tagName === 'ARTICLE');
+        if (cards.length < 2) return;
+        const ctrl = document.createElement('div');
+        ctrl.className = 'kt-car-ctrl';
+        const prev = document.createElement('button');
+        prev.type = 'button'; prev.className = 'kt-car-btn'; prev.setAttribute('aria-label', 'Previous');
+        prev.innerHTML = '<i class="fas fa-chevron-left" aria-hidden="true"></i>';
+        const next = document.createElement('button');
+        next.type = 'button'; next.className = 'kt-car-btn'; next.setAttribute('aria-label', 'Next');
+        next.innerHTML = '<i class="fas fa-chevron-right" aria-hidden="true"></i>';
+        const mid = document.createElement('div');
+        let dots = [], count = null;
+        if (cards.length <= 9) {
+          mid.className = 'kt-car-dots';
+          dots = cards.map((_, i) => {
+            const d = document.createElement('button');
+            d.type = 'button'; d.className = 'kt-car-dot'; d.setAttribute('aria-label', (i + 1) + ' / ' + cards.length);
+            d.addEventListener('click', () => go(i));
+            mid.appendChild(d);
+            return d;
           });
+        } else {
+          mid.className = 'kt-car-count';
+          count = mid;
         }
-        // After a card opens it can land below the screen or under the sticky header, so scroll it into view.
-        function foldReveal(card) {
-          const header = document.querySelector('header');
-          const limit = (header ? header.getBoundingClientRect().height : 64) + 12;
-          const box = card.getBoundingClientRect();
-          if (box.top < limit || box.bottom > window.innerHeight) {
-            const delta = box.top < limit ? box.top - limit : Math.min(box.bottom - window.innerHeight + 16, box.top - limit);
-            window.scrollBy({ top: delta, behavior: reduceMotion ? 'auto' : 'smooth' });
-          }
+        ctrl.append(prev, mid, next);
+        grid.after(ctrl);
+        let cur = 0;
+        function go(i) {
+          i = Math.max(0, Math.min(cards.length - 1, i));
+          grid.scrollTo({ left: cards[i].offsetLeft - (grid.clientWidth - cards[i].offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
         }
-        foldGrids.forEach(grid => {
-          grid.classList.add('fold-js');
-          grid.addEventListener('click', event => {
-            const btn = event.target.closest('.fold-toggle');
-            if (!btn || btn.disabled) return;
-            const card = btn.closest('article');
-            const open = card.classList.toggle('is-open');
-            btn.setAttribute('aria-expanded', String(open));
-            foldLayout(grid);
-            if (open) setTimeout(() => foldReveal(card), 340);
-          });
+        function update() {
+          const left = grid.scrollLeft;
+          cur = 0;
+          let best = Infinity;
+          cards.forEach((card, i) => { const d = Math.abs(card.offsetLeft - (grid.clientWidth - card.offsetWidth) / 2 - left); if (d < best) { best = d; cur = i; } });
+          if (grid.scrollWidth - grid.clientWidth - left < 4) cur = cards.length - 1;
+          dots.forEach((d, i) => { if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+          if (count) count.textContent = (cur + 1) + ' / ' + cards.length;
+          prev.disabled = cur === 0;
+          next.disabled = cur === cards.length - 1;
+        }
+        // Tapping a title opens that card's details in place
+        grid.addEventListener('click', event => {
+          const btn = event.target.closest('.fold-toggle');
+          if (!btn || btn.disabled) return;
+          const card = btn.closest('article');
+          const open = card.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+          if (open) setTimeout(() => {
+            const header = document.querySelector('header');
+            const limit = (header ? header.getBoundingClientRect().height : 64) + 12;
+            const box = card.getBoundingClientRect();
+            if (box.bottom > window.innerHeight - 70) window.scrollBy({ top: Math.min(box.bottom - window.innerHeight + 90, box.top - limit), behavior: reduceMotion ? 'auto' : 'smooth' });
+          }, 340);
         });
-        if (foldPhone.addEventListener) foldPhone.addEventListener('change', foldSync); else foldPhone.addListener(foldSync);
-        foldSync();
-      }
-
-      // ---------- Video section: stays hidden until data-video-id is filled in ----------
-      const videoBox = document.getElementById('video');
-      if (videoBox) {
-        const raw = (videoBox.dataset.videoId || '').trim();
-        const found = raw.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/) || raw.match(/^([\w-]{11})$/);
-        if (found) {
-          const id = found[1];
-          const playBtn = document.getElementById('video-play');
-          playBtn.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
-          videoBox.hidden = false;
-          playBtn.addEventListener('click', () => {
-            const frame = document.createElement('iframe');
-            frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-            frame.title = document.getElementById('video').querySelector('h2').textContent;
-            frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-            frame.allowFullscreen = true;
-            frame.className = 'absolute inset-0 h-full w-full';
-            playBtn.replaceWith(frame);
+        prev.addEventListener('click', () => go(cur - 1));
+        next.addEventListener('click', () => go(cur + 1));
+        let tick = null;
+        grid.addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => { tick = null; update(); }); }, { passive: true });
+        function sync() {
+          const phone = carPhone.matches;
+          grid.querySelectorAll('.fold-toggle').forEach(btn => {
+            btn.disabled = !phone; // wider screens show every detail, so the title is plain text
+            if (phone) btn.setAttribute('aria-expanded', String(btn.closest('article').classList.contains('is-open'))); else btn.removeAttribute('aria-expanded');
           });
+          if (phone) { grid.classList.add('kt-car'); grid.setAttribute('role', 'group'); grid.setAttribute('aria-roledescription', 'carousel'); update(); }
+          else { grid.classList.remove('kt-car'); grid.removeAttribute('role'); grid.removeAttribute('aria-roledescription'); grid.scrollLeft = 0; }
         }
-      }
+        if (carPhone.addEventListener) carPhone.addEventListener('change', sync); else carPhone.addListener(sync);
+        window.addEventListener('resize', update);
+        sync();
+      });
 
       // ---------- Mobile menu ----------
       const menuBtn = document.getElementById('mobile-menu-btn');

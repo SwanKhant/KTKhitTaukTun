@@ -187,42 +187,61 @@ body[data-page="home"] .hero-photo { position: absolute; inset: 0; margin: 0; ov
 body[data-page="home"] .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--focus, 50% 50%); transform: scale(1); transition: transform 0s linear .9s; }
 body[data-page="home"] .slide-item.opacity-100 .hero-photo img { transform: scale(1.08); transition: transform 8s ease-out; }
 body[data-page="home"] .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(15,23,42,.8), rgba(15,23,42,.6), rgba(15,23,42,.5)); }
-/* Phones (under 640px): Current projects, Future projects and Livestock products show a picture and title, two cards per row.
-   Tapping a title opens that card across the full row (JS adds .fold-js to the grid, .is-open to the card, .is-wide to a closed card that would leave a gap).
-   From 640px up nothing changes: every card shows all its details and the title is plain text. */
-body[data-page="home"] .fold-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .75rem; margin: -.5rem 0; padding: .5rem 0; text-align: left; cursor: default; }
+/* Phones (under 640px): History, Current projects, Future projects, Feed mill products and Livestock products become swipe carousels.
+   JS adds .kt-car to the grid and a controls row (arrows + dots) after it. From 640px up nothing changes: the normal grids stay. */
+body[data-page="home"] .fold-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .75rem; margin: 0; padding: 0; text-align: left; cursor: default; }
 body[data-page="home"] .fold-toggle:disabled { color: inherit; }
 body[data-page="home"] .fold-toggle i { display: none; }
 body[data-page="home"] .fold-panel-cta > .fold-inner { display: flex; flex-direction: column; }
+body[data-page="home"] .kt-car-ctrl { display: none; }
 @media (max-width: 639px) {
-  body[data-page="home"] .fold-js { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  body[data-page="home"] .fold-js > article { min-width: 0; }
-  body[data-page="home"] .fold-js > article.is-open, body[data-page="home"] .fold-js > article.is-wide { grid-column: 1 / -1; }
-  body[data-page="home"] .fold-js > article > div:first-child { height: 8rem; transition: height .3s ease; }
-  body[data-page="home"] .fold-js > article.is-wide > div:first-child { height: 9.5rem; }
-  body[data-page="home"] .fold-js > article.is-open > div:first-child { height: 13rem; }
-  body[data-page="home"] .fold-js > article > div:last-child:not(.fold-panel) { padding: .75rem; }
-  body[data-page="home"] .fold-js > article.is-open > div:last-child:not(.fold-panel), body[data-page="home"] .fold-js > article.is-wide > div:last-child:not(.fold-panel) { padding: 1.25rem; }
-  body[data-page="home"] .fold-js .fold-toggle { cursor: pointer; font-size: .875rem; line-height: 1.25rem; }
-  body[data-page="home"] .fold-js > article.is-open .fold-toggle, body[data-page="home"] .fold-js > article.is-wide .fold-toggle { font-size: 1.125rem; line-height: 1.75rem; }
-  body[data-page="home"] .fold-js .fold-toggle i { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: rgba(200,40,43,.1); color: #c8282b; font-size: .65rem; transition: transform .3s ease; }
-  body[data-page="home"] .fold-js > article.is-open .fold-toggle i, body[data-page="home"] .fold-js > article.is-wide .fold-toggle i { width: 1.9rem; height: 1.9rem; font-size: .75rem; }
-  body[data-page="home"] .fold-js .fold-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
-  body[data-page="home"] .fold-js .fold-toggle:focus-visible { outline: 3px solid #f5b82e; outline-offset: 4px; border-radius: .25rem; }
-  body[data-page="home"] .fold-js .fold-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
-  body[data-page="home"] .fold-js > article.is-open .fold-panel { grid-template-rows: 1fr; }
-  body[data-page="home"] .fold-js .fold-inner { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear .3s; }
-  body[data-page="home"] .fold-js > article.is-open .fold-inner { visibility: visible; transition-delay: 0s; }
-  /* History sits on the red background and has a year row, so it gets its own spacing and a white chevron */
-  body[data-page="home"] #history .fold-js { column-gap: 1rem; row-gap: 1.75rem; }
-  body[data-page="home"] #history .fold-js > article > div:nth-child(2) { margin-top: .75rem; gap: .5rem; }
-  body[data-page="home"] #history .fold-js > article > div:nth-child(2) > span:nth-child(2) { font-size: 1.5rem; }
-  body[data-page="home"] #history .fold-js > article > h3 { margin-top: .5rem; }
-  body[data-page="home"] #history .fold-js > article.is-open > div:nth-child(2), body[data-page="home"] #history .fold-js > article.is-wide > div:nth-child(2) { margin-top: 1.5rem; gap: .75rem; }
-  body[data-page="home"] #history .fold-js > article.is-open > div:nth-child(2) > span:nth-child(2), body[data-page="home"] #history .fold-js > article.is-wide > div:nth-child(2) > span:nth-child(2) { font-size: 1.875rem; }
-  body[data-page="home"] #history .fold-js > article.is-open > h3, body[data-page="home"] #history .fold-js > article.is-wide > h3 { margin-top: 1.25rem; }
-  body[data-page="home"] #history .fold-js > article.is-open .fold-toggle, body[data-page="home"] #history .fold-js > article.is-wide .fold-toggle { font-size: 1.25rem; line-height: 1.75rem; }
-  body[data-page="home"] #history .fold-js .fold-toggle i { background: rgba(255,255,255,.2); color: #fff; }
+  body[data-page="home"] .kt-car { position: relative; display: flex; gap: .75rem; margin-left: -1rem; margin-right: -1rem; /* edge to edge */ padding: .25rem 7vw 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+  body[data-page="home"] .kt-car::-webkit-scrollbar { display: none; }
+  body[data-page="home"] .kt-car > article { flex: 0 0 86vw; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+  body[data-page="home"] #feedmill .kt-car { padding-left: 14vw; padding-right: 14vw; }
+  body[data-page="home"] #feedmill .kt-car > article { flex-basis: 72vw; }
+  body[data-page="home"] .kt-car-ctrl { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-top: .25rem; }
+  body[data-page="home"] .kt-car-btn { display: inline-flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: rgba(255,255,255,.2); color: #fff; font-size: .85rem; cursor: pointer; transition: background-color .2s ease, opacity .2s ease; }
+  body[data-page="home"] .kt-car-btn:hover { background: rgba(255,255,255,.34); }
+  body[data-page="home"] .kt-car-btn:disabled { opacity: .35; cursor: default; }
+  body[data-page="home"] .kt-car-btn:focus-visible, body[data-page="home"] .kt-car-dot:focus-visible { outline: 3px solid #f5b82e; outline-offset: 3px; }
+  body[data-page="home"] .kt-car-dots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem; max-width: 15rem; }
+  body[data-page="home"] .kt-car-dot { display: inline-flex; width: 1.25rem; height: 1.5rem; align-items: center; justify-content: center; border: 0; background: none; padding: 0; cursor: pointer; }
+  body[data-page="home"] .kt-car-dot::before { content: ""; width: .5rem; height: .5rem; border-radius: 999px; background: rgba(255,255,255,.4); transition: width .25s ease, background-color .25s ease; }
+  body[data-page="home"] .kt-car-dot[aria-current="true"]::before { width: 1.1rem; background: #f5b82e; }
+  body[data-page="home"] .kt-car-count { min-width: 3.5rem; text-align: center; font-size: .9rem; font-weight: 700; }
+  body[data-page="home"] #history .kt-car > article > div:nth-child(2) { margin-top: 1rem; }
+  /* Same picture height and a two-line title area, so every closed card is the same height */
+  body[data-page="home"] :where(#history, #projects, #future, #livestock) .kt-car > article > div:first-child { height: 10.5rem; aspect-ratio: auto; flex: none; }
+  body[data-page="home"] :where(#history, #projects, #future, #livestock) .kt-car .fold-toggle { min-height: 4.75rem; }
+  /* Feed mill: no drop-down, so every card stretches to the tallest one and "Contact us" lines up at the bottom */
+  body[data-page="home"] #feedmill .kt-car { align-items: stretch; }
+  body[data-page="home"] #feedmill .kt-car > article > div:first-child { height: 11.5rem; aspect-ratio: auto; flex: none; }
+  body[data-page="home"] #feedmill .kt-car > article > div:last-child { padding: .9rem; }
+  body[data-page="home"] #feedmill .kt-car > article h3 { font-size: .95rem; }
+  body[data-page="home"] #feedmill .kt-car > article p { font-size: .8rem; }
+  /* Tighter sections on phones so each carousel section is not so long */
+  body[data-page="home"] :where(#history, #projects, #future, #feedmill, #livestock) { padding-top: 3rem; padding-bottom: 3rem; }
+  body[data-page="home"] :where(#history, #projects, #future, #feedmill, #livestock) .kt-car { margin-top: 1.75rem; padding-bottom: .75rem; }
+  body[data-page="home"] .kt-car-ctrl { margin-top: 0; }
+  /* Drop-down inside each slide: the title opens the details */
+  body[data-page="home"] .kt-car { align-items: flex-start; }
+  body[data-page="home"] .kt-car .fold-toggle { margin: -.5rem 0; padding: .5rem 0; cursor: pointer; }
+  body[data-page="home"] .kt-car .fold-toggle i { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border-radius: 999px; background: rgba(200,40,43,.1); color: #c8282b; font-size: .75rem; transition: transform .3s ease; }
+  body[data-page="home"] #history .kt-car .fold-toggle i { background: rgba(255,255,255,.2); color: #fff; }
+  body[data-page="home"] .kt-car .fold-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+  body[data-page="home"] .kt-car .fold-toggle:focus-visible { outline: 3px solid #f5b82e; outline-offset: 4px; border-radius: .25rem; }
+  body[data-page="home"] .kt-car .fold-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  body[data-page="home"] .kt-car > article.is-open .fold-panel { grid-template-rows: 1fr; }
+  body[data-page="home"] .kt-car .fold-inner { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear .3s; }
+  body[data-page="home"] .kt-car > article.is-open .fold-inner { visibility: visible; transition-delay: 0s; }
+}
+/* Tablets and desktop: in Current and Future projects the bold note sits at the bottom of every card, so neighbouring cards line up */
+@media (min-width: 640px) {
+  body[data-page="home"] :where(#projects, #future) .fold-grid > article > div:last-child { display: flex; flex: 1; flex-direction: column; }
+  body[data-page="home"] :where(#projects, #future) .fold-grid > article .fold-panel { display: flex; flex: 1; flex-direction: column; }
+  body[data-page="home"] :where(#projects, #future) .fold-grid > article .fold-inner { display: flex; flex: 1; flex-direction: column; }
+  body[data-page="home"] :where(#projects, #future) .fold-grid > article .fold-inner > p.font-semibold:last-child { margin-top: auto; padding-top: .75rem; }
 }
 /* History: the 2012 photo slideshow reuses the hero look (slow zoom on the visible photo) */
 body[data-page="home"] .hist-slide img { transition: transform 8s ease-out; }
@@ -273,6 +292,12 @@ body[data-page="home"] .hero-arrow:focus-visible, body[data-page="home"] .slide-
   body[data-page="home"] header nav .nav-link:nth-child(5) { width: 6.8rem; }
 }
 
+/* Picture boxes shimmer while their photo is still loading (index.html adds .skel until the image arrives) */
+@keyframes skelShimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+body[data-page="home"] .skel { background-image: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 70%); background-size: 250% 100%; background-repeat: no-repeat; animation: skelShimmer 1.4s linear infinite; }
+body[data-page="home"] .hero-photo.skel { background-image: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.14) 50%, rgba(255,255,255,0) 70%); }
+@media (prefers-reduced-motion: reduce) { body[data-page="home"] .skel { animation: none; } }
+
 /* ---------- Animations ---------- */
 
 /* Hero: the text rises in one line at a time while its slide is showing. */
@@ -317,10 +342,9 @@ body[data-page="home"] .phone-link:focus-visible { outline: 3px solid #000; outl
   html { scroll-behavior: auto !important; }
   body[data-page="home"] .slide-item,
   body[data-page="home"] .hist-slide,
-  body[data-page="home"] .fold-panel,
-  body[data-page="home"] .fold-inner,
-  body[data-page="home"] .fold-toggle i,
-  body[data-page="home"] .fold-js > article > div:first-child,
+  body[data-page="home"] .kt-car { scroll-behavior: auto; }
+  body[data-page="home"] .kt-car .fold-panel, body[data-page="home"] .kt-car .fold-inner, body[data-page="home"] .kt-car .fold-toggle i { transition: none !important; }
+  body[data-page="home"] .kt-car-btn, body[data-page="home"] .kt-car-dot::before,
   body[data-page="home"] .btn,
   body[data-page="home"] img { transition: none !important; }
   body[data-page="home"] .hero-rise > *, body[data-page="home"] .phone-link .fa-phone { animation: none !important; }

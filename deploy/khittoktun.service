@@ -1,0 +1,18 @@
+[Unit]
+Description=Khit Tauk Tun ASP.NET Core portal
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+WorkingDirectory=/var/www/khittoktun-publish
+ExecStart=/usr/bin/dotnet /var/www/khittoktun-publish/KhittoktunPortal.dll
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=khittoktun
+User=www-data
+Environment=ASPNETCORE_ENVIRONMENT=Production
+EnvironmentFile=/etc/khittoktun/khittoktun.env
+
+[Install]
+WantedBy=multi-user.target
